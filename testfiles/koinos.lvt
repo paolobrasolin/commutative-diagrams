@@ -1,0 +1,171 @@
+% The common macros: commutative-diagrams.koinos.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.koinos}
+
+\newtoks\INPUT
+\newtoks\OUTPUT
+
+% \APPEND{<tokens>}{<more tokens>}: log both token lists, and the first one after \kDAppend adds the second one to it.
+\def\APPEND#1#2{%
+  \INPUT{#2}%
+  \OUTPUT{#1}%
+  \kDAppend\INPUT\OUTPUT
+  \TYPE{[\detokenize{#1}] + [\the\INPUT] -> [\the\OUTPUT]}%
+}
+
+% \TRIM<macro>{<tokens>}: log a token list before and after <macro>, which changes a token register.
+\def\TRIM#1#2{%
+  \INPUT{#2}%
+  \OUTPUT{#2}%
+  #1\OUTPUT
+  \TYPE{[\the\INPUT] -> [\the\OUTPUT]}%
+}
+
+% \GOBBLE<macro>{<tokens>}: log a token list, and what is left of it after <macro> expands at its start.
+\def\GOBBLE#1#2{%
+  \INPUT{#2}%
+  \expandafter\OUTPUT\expandafter\expandafter\expandafter{\expandafter#1\the\INPUT}%
+  \TYPE{[\the\INPUT] -> [\the\OUTPUT]}%
+}
+
+% \PEEK<macro><token>{<tokens>}: log which of its two branches <macro> takes when it looks for <token> at the start of <tokens>. Both branches then gobble what they find.
+\def\PEEK#1#2#3{%
+  \def\BRANCH{none}%
+  #1#2{\def\BRANCH{true}\kDGobbleHardTok}{\def\BRANCH{false}\kDGobbleHardTok}#3%
+  \TYPE{\detokenize{#2} in [\detokenize{#3}]: \BRANCH}%
+}
+
+% \FETCH{<macro><tokens>}: log the options and the group that \kDFetchOptAndGrpThen reads from <tokens>, before it runs <macro>.
+\def\FETCH#1{%
+  \kDFetchOptAndGrpThen#1%
+  \TYPE{\detokenize{#1} -> [\the\kDOptTok] [\the\kDGrpTok]}%
+}
+
+\BODY
+
+\START
+
+\TEST{kDEscapecharDisable and kDEscapecharEnable}{
+  \edef\foo{\string\bar}
+  \TYPE{default: [\meaning\foo]}
+  \kDEscapecharDisable
+  \edef\foo{\string\bar}
+  \TYPE{disabled: [\meaning\foo]}
+  \kDEscapecharEnable
+  \edef\foo{\string\bar}
+  \TYPE{enabled: [\meaning\foo]}
+}
+
+% NOTE: \TEST would read its argument before the category codes change.
+\BEGINTEST{kDStoreCatcodeOf and kDRestoreCatcodeOf, with a character}
+\TYPE{default @: \the\catcode`@}
+\kDStoreCatcodeOf @
+\catcode`@=11
+\TYPE{changed @: \the\catcode`@}
+\kDRestoreCatcodeOf @
+\TYPE{restored @: \the\catcode`@}
+\ENDTEST
+
+\BEGINTEST{kDStoreCatcodeOf and kDRestoreCatcodeOf, with an escaped character}
+\TYPE{default \string\%: \the\catcode`\%}
+\kDStoreCatcodeOf\%
+\catcode`\%=10
+\TYPE{changed \string\%: \the\catcode`\%}
+\kDRestoreCatcodeOf\%
+\TYPE{restored \string\%: \the\catcode`\%}
+\ENDTEST
+
+\TEST{kDBlankSpace is a blank space}{
+  \TYPE{[\meaning\kDBlankSpace]}
+}
+
+\TEST{kDGobbleHardTok gobbles a token, and the spaces before it}{
+  \GOBBLE\kDGobbleHardTok{foo}
+  \GOBBLE\kDGobbleHardTok{ foo}
+  \GOBBLE\kDGobbleHardTok{\foo\bar}
+  \GOBBLE\kDGobbleHardTok{ \foo\bar}
+}
+
+\TEST{kDGobbleSoftTok gobbles spaces only}{
+  \GOBBLE\kDGobbleSoftTok{ foo}
+  \GOBBLE\kDGobbleSoftTok{  foo}
+  \GOBBLE\kDGobbleSoftTok{ \foo}
+  \GOBBLE\kDGobbleSoftTok{  \foo}
+}
+
+% NOTE: the comparisons use \ifx, so any undefined macro matches any other, such as \UNDEFINED and \kD.
+
+\TEST{kDIfNextHardCh ignores spaces}{
+  \PEEK\kDIfNextHardCh*{*}
+  \PEEK\kDIfNextHardCh*{ *}
+  \PEEK\kDIfNextHardCh\relax{\kD}
+  \PEEK\kDIfNextHardCh\relax{ \kD}
+  \PEEK\kDIfNextHardCh\UNDEFINED{\kD}
+  \PEEK\kDIfNextHardCh\UNDEFINED{ \kD}
+}
+
+\TEST{kDIfNextSoftCh does not ignore spaces}{
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{*}
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{ *}
+  \PEEK\kDIfNextSoftCh*{*}
+  \PEEK\kDIfNextSoftCh*{ *}
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{\kD}
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{ \kD}
+  \PEEK\kDIfNextSoftCh\relax{\kD}
+  \PEEK\kDIfNextSoftCh\relax{ \kD}
+  \PEEK\kDIfNextSoftCh\UNDEFINED{\kD}
+  \PEEK\kDIfNextSoftCh\UNDEFINED{ \kD}
+}
+
+\TEST{kDAppend}{
+  \APPEND{foo}{bar}
+  \APPEND{\foo}{bar}
+  \APPEND{foo}{\bar}
+  \APPEND{\foo}{\bar}
+}
+
+% NOTE: koinos-no-group.lvt and koinos-no-semicolon.lvt have the input that it can't read.
+
+\TEST{kDFetchOptAndGrpThen reads options and a group, up to a semicolon}{
+  \FETCH{\relax{};}
+  \FETCH{\relax foo{};}
+  \FETCH{\relax\foo{};}
+  \FETCH{\relax{}{};}
+  \FETCH{\relax{foo};}
+  \FETCH{\relax{\foo};}
+  \FETCH{\relax{{}};}
+}
+
+\TEST{kDFetchOptAndGrpThen runs the macro}{
+  \kDFetchOptAndGrpThen\HALT{};
+}
+
+\TEST{kDTrimLeadingSpace}{
+  \TRIM\kDTrimLeadingSpace{}
+  \TRIM\kDTrimLeadingSpace{ }
+  \TRIM\kDTrimLeadingSpace{  }
+  \TRIM\kDTrimLeadingSpace{foo}
+  \TRIM\kDTrimLeadingSpace{ foo}
+  \TRIM\kDTrimLeadingSpace{  foo}
+  \TRIM\kDTrimLeadingSpace{\foo}
+  \TRIM\kDTrimLeadingSpace{ \foo}
+  \TRIM\kDTrimLeadingSpace{  \foo}
+}
+
+% NOTE: it needs all the macros in the token list to be defined: koinos-undefined.lvt has one that is not.
+
+\TEST{kDTrimTrailingSpace}{
+  \let\foo\relax
+  \TRIM\kDTrimTrailingSpace{}
+  \TRIM\kDTrimTrailingSpace{ }
+  \TRIM\kDTrimTrailingSpace{  }
+  \TRIM\kDTrimTrailingSpace{foo}
+  \TRIM\kDTrimTrailingSpace{foo }
+  \TRIM\kDTrimTrailingSpace{foo  }
+  \TRIM\kDTrimTrailingSpace{\foo}
+  \TRIM\kDTrimTrailingSpace{\foo }
+  \TRIM\kDTrimTrailingSpace{\foo  }
+}
+
+\END

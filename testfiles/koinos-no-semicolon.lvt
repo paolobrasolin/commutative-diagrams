@@ -1,0 +1,13 @@
+% \kDFetchOptAndGrpThen needs a semicolon after the group.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.koinos}
+
+\BODY
+
+\START
+\EXPECTERROR
+
+\kDFetchOptAndGrpThen\relax{}\STOP
+
+\END

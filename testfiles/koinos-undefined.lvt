@@ -1,0 +1,17 @@
+% \kDTrimTrailingSpace needs all the macros in the token list to be defined. It searches for its undefined terminator with \ifx, so it stops at any other undefined macro.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.koinos}
+
+\newtoks\OUTPUT
+
+\BODY
+
+\START
+\EXPECTERROR
+
+\OUTPUT{\UNDEFINED}
+% NOTE: the log quotes this line, and old versions of LuaTeX cut long lines in another place, so keep it short.
+\kDTrimTrailingSpace\OUTPUT
+
+\END
