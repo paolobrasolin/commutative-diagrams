@@ -108,3 +108,16 @@ function update_tag(filename, content, tagname, tagdate)
 	content = string.gsub(content, "<YEAR>", (string.sub(tagdate, 1, 4)))
 	return content
 end
+
+-- NOTE: `l3build upload <version>` validates the upload with CTAN, then asks before submitting it.
+uploadconfig = {
+	author = "Paolo Brasolin",
+	uploader = "Paolo Brasolin",
+	email = "paolo.brasolin@gmail.com",
+	license = "mit",
+	summary = "CoDi: Commutative Diagrams for TeX",
+	ctanPath = "/graphics/pgf/contrib/commutative-diagrams",
+	home = "https://paolobrasolin.github.io/commutative-diagrams/",
+	repository = "https://github.com/paolobrasolin/commutative-diagrams",
+	bugtracker = "https://github.com/paolobrasolin/commutative-diagrams/issues",
+}
