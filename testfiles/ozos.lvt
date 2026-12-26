@@ -1,0 +1,37 @@
+% The parser of objects: commutative-diagrams.ozos.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.ozos}
+
+% \PARSE{<code>}: draw a picture with \kDOzos<code>; and log the options and the content that the library passes to \kDDump, in this order.
+% NOTE: the picture is a group, so each case starts from the same \kDDump.
+\def\PARSE#1{%
+  \def\kDDump##1{\def\kDDump####1{\TYPE{\detokenize{#1} -> ##1, ####1}}}%
+  \setbox0\hbox{\tikz\kDOzos#1;}%
+}
+
+\BODY
+
+\START
+
+\TEST{kDOzos reads the options and the content}{
+  \PARSE{{foo}}
+  \PARSE{[red]{}}
+  \PARSE{[red]{foo}}
+}
+
+\TEST{kDOzos runs the content}{
+  \PARSE{{\HALT}}
+}
+
+\TEST{kDOzos passes the options to TikZ}{
+  \LOGERRORS
+  \PARSE{[HALT]{}}
+}
+
+\TEST{kDOzos applies the style of every node}{
+  \pgfkeys{/ozos/every node/.code={\HALT}}
+  \PARSE{{}}
+}
+
+\END

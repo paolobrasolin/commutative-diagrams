@@ -1,0 +1,29 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: kDOzos reads the options and the content
+============================================================
+{foo} -> options: '', content: 'foo'
+[red]{} -> options: '[red]', content: ''
+[red]{foo} -> options: '[red]', content: 'foo'
+============================================================
+============================================================
+TEST 2: kDOzos runs the content
+============================================================
+{\HALT } -> options: '', content: '\HALT '
+HALT
+============================================================
+============================================================
+TEST 3: kDOzos passes the options to TikZ
+============================================================
+[HALT]{} -> options: '[HALT]', content: ''
+ERROR: I do not know the key '/tikz/HALT' and I am going to ignore it. Perhaps you misspelled it
+============================================================
+============================================================
+TEST 4: kDOzos applies the style of every node
+============================================================
+{} -> options: '', content: ''
+HALT
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0
