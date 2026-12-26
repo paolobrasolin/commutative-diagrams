@@ -40,7 +40,7 @@ Run `l3build` inside the development shell (`nix develop`, or direnv).
 - `l3build features` installs the package in `build/texmf` and points `TEXMFHOME` there, so it never uses the TeX tree of the user.
 - To run one feature, run `l3build features` first, then `TEXMFHOME=$PWD/build/texmf TEXMFVAR=$PWD/build/texmf-var FLAVOUR=pdflatex cucumber features/generic/velos/velos.feature`. After a change to `src/`, `l3build install --texmfhome $PWD/build/texmf` updates the package there.
 - The sources have `<VERSION>`, `<DATE>` and `<YEAR>` where `l3build tag` puts the real values. It edits the files in place, so run it only on a copy: `nix build .#ctan` does that.
-- Only the release workflow still uses the `Makefile`.
+- Nothing uses the `Makefile` any more.
 
 ## Code Structure
 
@@ -65,6 +65,24 @@ The Cucumber features test each component, with nine flavours of TeX: etex, pdft
 
 `nix flake check` runs the features on the current TeX Live, and on the final ones of 2023 and 2024. The `nixpkgs-texlive-*` inputs of the flake pin those. ConTeXt doesn't work in the one of 2023, so it isn't tested there.
 
-CI (`.github/workflows/ci.yml`) runs `nix flake check` for each push.
+CI (`.github/workflows/ci.yml`) runs `nix flake check` for each push. For pull requests and release tags it does so on Linux on Intel, Linux on ARM and macOS, and checks that all three make the same zip.
 
 There are no l3build regression tests yet. The `l3` branch has a sketch of them.
+
+## Releasing
+
+Only a version tag publishes. There are no pre-releases: each run of CI keeps the zip for CTAN as an artifact.
+
+1. Prepare a release commit:
+   - Set `version` in `flake.nix` to the new version, for example `1.2.0`.
+   - Move the `[Unreleased]` entries of `CHANGELOG.md` to a section for the new version, and update the links at the bottom.
+   - If CTAN should announce the release, start that section with a short summary, before its first `###` heading. CTAN only announces major upgrades. Without a summary, it announces nothing.
+2. Tag the commit with the version and the prefix `v`, for example `v1.2.0`, and push the tag. CI then does these steps in order:
+   1. It builds and checks the tag on the three platforms.
+   2. It checks that the tag matches `flake.nix`, and that the changelog has notes for it.
+   3. It validates the upload with CTAN, and treats warnings as failures.
+   4. It publishes a GitHub release with the notes of the changelog.
+   5. It uploads the zip to CTAN.
+
+   CI does steps 4 and 5 only if steps 1 to 3 pass. If a step fails, fix the cause and run the job again. If the upload to CTAN failed, first look for the confirmation email of CTAN: the upload can be complete in spite of the failure.
+3. Set `version` in `flake.nix` to the next minor version with `-dev`, such as `1.3.0-dev`.

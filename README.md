@@ -4,7 +4,7 @@
 
 [ctan-shield]: https://img.shields.io/ctan/v/commutative-diagrams?label=CTAN
 [ctan-link]: https://ctan.org/pkg/commutative-diagrams
-[release-shield]: https://img.shields.io/github/v/release/paolobrasolin/commutative-diagrams?display_name=release&include_prereleases
+[release-shield]: https://img.shields.io/github/v/release/paolobrasolin/commutative-diagrams?display_name=release
 [release-link]: https://github.com/paolobrasolin/commutative-diagrams/releases/
 [tests-shield]: https://img.shields.io/github/actions/workflow/status/paolobrasolin/commutative-diagrams/ci.yml?branch=main&label=tests
 [tests-link]: https://github.com/paolobrasolin/commutative-diagrams/actions/workflows/ci.yml?query=branch%3Amain
