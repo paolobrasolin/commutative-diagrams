@@ -6,10 +6,9 @@ DATE    = $(shell date +"%Y/%m/%d")
 VERSION = UNRELEASED
 SKIP_DOC = 0
 
-INTERPOLATIONS  = s@<<FILE>>@$(@F)@g;
-INTERPOLATIONS += s@<<DATE>>@$(DATE)@g;
-INTERPOLATIONS += s@<<YEAR>>@$(YEAR)@g;
-INTERPOLATIONS += s/<<VERSION>>/$(VERSION)/g;
+INTERPOLATIONS  = s@<DATE>@$(DATE)@g;
+INTERPOLATIONS += s@<YEAR>@$(YEAR)@g;
+INTERPOLATIONS += s/<VERSION>/$(VERSION)/g;
 
 define safe-cp
 mkdir -p $(@D)
@@ -29,11 +28,11 @@ clobber: clean
 
 ##[ BUILD | Sourcecode ]########################################################
 
-build/%.tex: src/HEADER src/%.tex 
+build/%.tex: src/%.tex
 	mkdir -p build
 	cat $^ | sed "$(INTERPOLATIONS)" > $@
 
-build/%.sty: src/HEADER src/%.sty
+build/%.sty: src/%.sty
 	mkdir -p build
 	cat $^ | sed "$(INTERPOLATIONS)" > $@
 
@@ -42,9 +41,9 @@ build/%.sty: src/HEADER src/%.sty
 build/README: doc/README
 	$(safe-cp)
 
-build/$(PKG)-doc.tex: doc/main.tex src/HEADER $(wildcard doc/*.tex)
+build/$(PKG)-doc.tex: doc/main.tex $(wildcard doc/*.tex)
 	mkdir -p build
-	cat src/HEADER $< \
+	cat $< \
 	| awk -F '[{}]' '/^\\input{.*}$$/{system("cat $(<D)/"$$2".tex"); next}1' \
 	| awk -F '[{}]' '/^\\input{.*}$$/{system("cat $(<D)/"$$2".tex"); next}1' \
 	| sed "$(INTERPOLATIONS)" \
