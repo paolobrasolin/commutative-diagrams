@@ -4,15 +4,14 @@ This guide is for work on the package itself. For ideas and bug reports, use the
 
 ## Development environment
 
-The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3build and all the dependencies, and the Ruby gems of the tests. [direnv](https://direnv.net/) does the same through `.envrc`.
+The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3build and all the dependencies. [direnv](https://direnv.net/) does the same through `.envrc`.
 
 | Command | What it does |
 | --- | --- |
 | `nix run .#watch` | Build the manual again each time the sources change |
 | `l3build doc` | Build the manual, as `build/manual/commutative-diagrams-doc.pdf` |
 | `l3build check` | Run the regression tests with every flavour of TeX |
-| `l3build features` | Run the Cucumber features with every flavour of TeX |
-| `l3build features pdflatex context` | Run them with some flavours only |
+| `l3build check -c config-latex -e pdftex` | Run them with one flavour only |
 | `nix flake check` | Build everything and run all the checks |
 | `nix build .#ctan` | Build the zip to upload to CTAN |
 | `nix build` | Build the TeX Live package, for use with `texlive.withPackages` |
@@ -20,7 +19,6 @@ The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3
 | `nix run .#serve-site` | Build the project site and serve it at http://127.0.0.1:8000/ |
 | `nix run .#check-demo` | Compile the examples of the live demo in a headless browser |
 | `nix run .#update-deps` | Write the lists of TeX Live dependencies again |
-| `nix run .#update-gems` | Update the Ruby gems of the tests |
 
 Run `l3build` commands inside the development shell.
 
@@ -49,10 +47,6 @@ The sources have `<VERSION>`, `<DATE>` and `<YEAR>` where `l3build tag` puts the
 
 ## Tests
 
-The tests are moving from Cucumber to l3build, one library at a time. Write new tests for l3build. The features stay until all of them have moved.
-
-### Regression tests
-
 The regression tests in `testfiles/` record what the package does. `l3build check` runs them, and compares their logs with the `.tlg` files. There is one configuration for each format:
 
 | Configuration | Engines | Flavours of TeX |
@@ -75,25 +69,11 @@ When you add a test or change what one logs, read the new log, then save it:
 2. Run `l3build check`. The formats must agree, so change the test if TeX and LaTeX log different things.
 3. If only ConTeXt differs, run `l3build save -c config-context -e luametatex <test>`. This writes a `.luametatex.tlg` file for ConTeXt alone. Don't leave out `-e`.
 
-### Cucumber features
-
-The Cucumber features in `features/` test each library. The Ruby code in `features/support/` writes a document for each scenario, compiles it, and compares its log with what the scenario expects.
-
-`l3build features` runs them with nine flavours of TeX: etex, pdftex, xetex, luatex, latex, pdflatex, xelatex, lualatex and context. It installs the package in `build/texmf` and tells TeX to look there, so it never uses your own TeX tree.
-
-To run one feature:
-
-1. Run `l3build features` one time. This makes the format of ConTeXt too.
-2. After each change to `src/`, run `l3build install --texmfhome $PWD/build/texmf`.
-3. Run `TEXMFHOME=$PWD/build/texmf TEXMFVAR=$PWD/build/texmf-var FLAVOUR=pdflatex cucumber features/generic/velos/velos.feature`.
-
-`nix flake check` runs the features on the current TeX Live, and on the final ones of 2023 and 2024.
+`nix flake check` runs the tests on the current TeX Live, and on the final ones of 2023 and 2024, against the same `.tlg` files.
 
 - Each past TeX Live comes from a nixpkgs input of the flake, pinned by commit.
 - ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
 - The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When it does, pin the year that it leaves behind in the same way.
-
-`nix run .#update-gems` updates `Gemfile.lock` and `gemset.nix`. Always change them together, since Nix reads the second.
 
 ## Documentation
 

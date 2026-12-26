@@ -22,16 +22,3 @@ build/
 
 # AucTeX
 **/auto/
-
-#===[ ruby ]====================================================================
-
-# /InstalledFiles
-# /pkg/
-# /spec/reports/
-# /spec/examples.txt
-# /test/tmp/
-# /test/version_tmp/
-# /tmp/
-
-# Used by dotenv library to load environment variables.
-# .env

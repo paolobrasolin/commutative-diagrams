@@ -47,17 +47,9 @@
           ps: map (name: ps.${name}) (runtimeTLPackages ++ buildTLPackages ++ devTLPackages)
         );
 
-        # The gems of the Cucumber features. NOTE: gemset.nix comes from Gemfile.lock: write both again with `nix run .#update-gems`.
-        gems = pkgs.bundlerEnv {
-          name = "commutative-diagrams-gems";
-          gemfile = ./Gemfile;
-          lockfile = ./Gemfile.lock;
-          gemset = ./gemset.nix;
-        };
-
         devShell = pkgs.mkShell {
           # NOTE: the manual needs ps2pdf from Ghostscript, and l3build uploads to CTAN with curl.
-          packages = [texlive gems gems.wrappedRuby pkgs.ghostscript pkgs.curl];
+          packages = [texlive pkgs.ghostscript pkgs.curl];
         };
 
         formatter = pkgs.alejandra;
@@ -221,44 +213,58 @@
           '';
         };
 
-        # The checks that run the features on the TeX Live of a nixpkgs, one for each flavour of TeX.
-        featuresChecks = name: nixpkgsOfTeXLive: flavours: let
-          # NOTE: this leaves out the packages of the manual, so the features also check that the runtime list is complete.
-          texliveOfFeatures = nixpkgsOfTeXLive.legacyPackages.${system}.texliveInfraOnly.withPackages (
+        # The checks that run the regression tests on the TeX Live of a nixpkgs, one for each flavour of TeX.
+        testsChecks = name: nixpkgsOfTeXLive: flavours: let
+          # NOTE: this leaves out the packages of the manual, so the tests also check that the runtime list is complete.
+          texliveOfTests = nixpkgsOfTeXLive.legacyPackages.${system}.texliveInfraOnly.withPackages (
             ps: map (name: ps.${name}) (runtimeTLPackages ++ devTLPackages)
           );
         in
-          lib.listToAttrs (map (flavour:
+          lib.mapAttrs' (flavour: options:
             lib.nameValuePair "${name}-${flavour}" (
-              pkgs.runCommand "commutative-diagrams-${name}-${flavour}" {
-                src = lib.fileset.toSource {
-                  root = ./.;
-                  fileset = lib.fileset.unions [
-                    ./build.lua
-                    ./cucumber.yml
-                    ./features
-                    ./src
-                  ];
-                };
-                nativeBuildInputs = [texliveOfFeatures gems pkgs.writableTmpDirAsHomeHook];
-              } ''
+              pkgs.runCommand "commutative-diagrams-${name}-${flavour}" ({
+                  src = lib.fileset.toSource {
+                    root = ./.;
+                    fileset = lib.fileset.unions [
+                      ./build.lua
+                      ./config-context.lua
+                      ./config-latex.lua
+                      ./config-tex.lua
+                      ./src
+                      ./testfiles
+                    ];
+                  };
+                  nativeBuildInputs = [texliveOfTests pkgs.writableTmpDirAsHomeHook];
+                }
+                # NOTE: l3build resets TEXMFCNF, which breaks the formats of TeX and LaTeX in the past nixpkgs (nixpkgs#352194). ConTeXt doesn't need this, since it finds its files in its own way.
+                // lib.optionalAttrs (nixpkgsOfTeXLive.outPath != nixpkgs.outPath && flavour != "context") {
+                  TEXMF = "${texliveOfTests}/";
+                }) ''
                 cp -r $src/. .
                 chmod -R u+w .
-                # NOTE: Nix runs many checks at once and offers all the cores to each, so each takes four at most.
-                export PARALLEL_TEST_PROCESSORS=$((NIX_BUILD_CORES < 4 ? NIX_BUILD_CORES : 4))
-                l3build features ${flavour}
+                l3build check --halt-on-error ${options}
                 mkdir $out
               ''
             ))
-          flavours);
+          flavours;
 
-        flavours = ["etex" "pdftex" "xetex" "luatex" "latex" "pdflatex" "xelatex" "lualatex" "context"];
+        flavours = {
+          pdftex = "-c config-tex -e pdftex";
+          etex = "-c config-tex -e etex";
+          xetex = "-c config-tex -e xetex";
+          luatex = "-c config-tex -e luatex";
+          pdflatex = "-c config-latex -e pdftex";
+          latex = "-c config-latex -e etex";
+          xelatex = "-c config-latex -e xetex";
+          lualatex = "-c config-latex -e luatex";
+          context = "-c config-context";
+        };
 
         checks =
-          featuresChecks "features" nixpkgs flavours
+          testsChecks "tests" nixpkgs flavours
           # NOTE: the ConTeXt of 2023 doesn't work in this nixpkgs: it stops with an error in its own scripts, even on an empty document.
-          // featuresChecks "features-2023" nixpkgs-texlive-2023 (lib.remove "context" flavours)
-          // featuresChecks "features-2024" nixpkgs-texlive-2024 flavours
+          // testsChecks "tests-2023" nixpkgs-texlive-2023 (removeAttrs flavours ["context"])
+          // testsChecks "tests-2024" nixpkgs-texlive-2024 flavours
           // {
             # NOTE: building the site checks it too: the showcase compiles, the page lists exactly the examples of site/showcase, and the whole package merges into one file.
             inherit site;
@@ -343,16 +349,6 @@
             TEXLIVE_NAMES=${pkgs.writeText "texlive-names" (lib.concatLines (lib.attrNames pkgs.texlivePackages))} bash ${./dev/update-deps.sh}
           '';
         };
-
-        # NOTE: the platform of the gems is always ruby, since gemset.nix only covers that one.
-        update-gems = pkgs.writeShellApplication {
-          name = "commutative-diagrams-update-gems";
-          runtimeInputs = [pkgs.ruby pkgs.bundix];
-          text = ''
-            BUNDLE_FORCE_RUBY_PLATFORM=true bundle lock --update
-            bundix
-          '';
-        };
       }
     );
   in {
@@ -386,11 +382,6 @@
           type = "app";
           program = lib.getExe s.check-demo;
           meta.description = "Compile the examples of the live demo in a headless browser, with TikZJax";
-        };
-        update-gems = {
-          type = "app";
-          program = lib.getExe s.update-gems;
-          meta.description = "Update the gems of the Cucumber features";
         };
       })
       perSystem;
