@@ -1,7 +1,9 @@
 context
+dvisvgm
 etex
 l3build
 latex-bin
+lm
 luatex
 pdftex
 tex

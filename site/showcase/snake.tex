@@ -1,0 +1,20 @@
+\newcommand\coker{\mathop{\mathrm{coker}}}
+\begin{codi}[tetragonal]
+  \obj{          & \ker a   & \ker b   & \ker c   &   \\
+                 & A        & B        & C        & 0 \\
+        |(0')| 0 & A'       & B'       & C'       &   \\
+                 & \coker a & \coker b & \coker c &   \\ };
+
+  \mor   (ker a) ->   (ker b) ->   (ker c);
+  \mor (coker a) -> (coker b) -> (coker c);
+  \mor       A  f :-> B  g :-> C -> 0;
+  \mor 0' -> A' f':-> B' g':-> C';
+
+  \mor[near start] (ker a) -> A a:-> A' -> (coker a);
+  \mor[near start] (ker b) -> B b:-> B' -> (coker b);
+  \mor[near start] (ker c) -> C c:-> C' -> (coker c);
+
+  \draw[/codi/arrows/crossing over, ->, rounded corners, >=stealth]
+    (ker c) -- ++( 0.6,0) -- ++(0,-1.55)
+            -- ++(-3.2,0) -- ++(0,-1.45) -- (coker a);
+\end{codi}

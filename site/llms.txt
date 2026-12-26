@@ -1,0 +1,91 @@
+# commutative-diagrams
+
+> commutative-diagrams is a TikZ library that draws commutative diagrams in LaTeX, plain TeX and ConTeXt. You write the objects in a table, and the morphisms as chains of arrows between the names of the objects. This summary is for version {{version}}.
+
+Load the package with `\usepackage{commutative-diagrams}`. The package loads TikZ. A diagram is a `codi` environment, which is a `tikzpicture` with the `codi` key. It has two commands, `\obj` for objects and `\mor` for morphisms. All the commands and keys of TikZ also operate in it.
+
+The package is not `tikz-cd`: do not use `\arrow`, `\ar` or the `tikzcd` environment in a `codi` environment.
+
+## Reference
+
+### Load the package
+
+- LaTeX: `\usepackage{commutative-diagrams}`, then `\begin{codi} ... \end{codi}`.
+- Plain TeX: `\input{commutative-diagrams}`, then `\codi ... \endcodi`.
+- ConTeXt: `\usemodule[commutative-diagrams]`, then `\startcodi ... \stopcodi`.
+- As a TikZ library: load TikZ, then `\usetikzlibrary{commutative-diagrams}`, and give the `codi` key to a picture, as in `\begin{tikzpicture}[codi]`. Use this form with the `external` library of TikZ.
+- `\usepackage{kodi}` loads the package under its old name, with warnings. Do not use it in new documents.
+
+### Objects
+
+- `\obj {<math>};` draws one object. The content is in math mode: write `{A}`, not `{$A$}`. End each `\obj` and each `\mor` with a semicolon.
+- `\obj { A & B \\ C & D \\ };` draws a layout, which is a table of objects. The `\\` is necessary after each row, also after the last one. Without it, the content is one object.
+- Give the same number of cells to all the rows of a layout. A cell can be empty.
+- `\obj [<keys>] (<name>) at (<coordinate>) {...};` takes the options of a TikZ node, or of a TikZ matrix for a layout. In a layout, `|[<keys>] (<name>)|` before the content of a cell gives options to its object, as in `|(pb)| A \times_Z B`.
+- `& [<length>]` and `\\ [<length>]` add space between two columns or two rows.
+- If a layout has a name, as in `\obj (M) {...};`, then `M-1-2` is the object in row 1 and column 2.
+
+### Names of objects
+
+- An object without an explicit name gets its name from its own code. The characters `(`, `)`, `,`, `.`, `:` and `\` are removed. Thus `{\lim F}` has the name `lim F`, and `{A'}` has the name `A'`. TeX puts a space after the name of a command, so `{\mathbb{Z}}` has the name `mathbb {Z}`: write `\mor (mathbb {Z}) -> A;`, or give the object a short name.
+- The label of a morphism is also a node with a name of the same type. Thus a morphism can start or end at a label: `\mor f \alpha:-> g;`.
+- If two objects have the same code, give an explicit name to one of them, as in `|(A2)| A`.
+- `expand=none`, `expand=once` or `expand=full` tells if macros are expanded before they become a name. The default is `none`. Use `full` or `once` for objects in a `\foreach`.
+- `overwrite=false`, `overwrite=alias` or `overwrite=true` tells what occurs if an object also has an explicit name. With `false`, the default, only the explicit name applies. With `alias`, the two names apply. With `true`, only the generated name applies.
+- `remove characters=<characters>`, `remove character=<character>`, `replace character=<character> with <character>`, `remove charcode=<code>` and `replace charcode=<code> with <character>` change the characters of a name.
+- `prompter` on a diagram shows the name of each node. Use it to find the correct names, then remove it.
+
+### Morphisms
+
+- `\mor <object> <morphism> <object>;` draws one morphism. Spaces are necessary around each morphism.
+- A morphism is an arrow, with an optional label and a colon before it: `->`, `f:->`, `"f g":->`, `["f", swap]:->`.
+- Write an object by its name. If the name contains a space, put it in parentheses, as in `(lim F)`.
+- If a label contains a space, put it in quotation marks, as in `"f g":->`. If a label has keys, put it in brackets with quotation marks, as in `["f", near start]:->`. A morphism can have more than one label in brackets.
+- If an arrow has more than one key, put its keys in brackets, as in `f:[->, dashed]`. The keys are the keys of a TikZ edge, such as `->`, `>->`, `dashed`, `bend left` and `loop above`.
+- `\mor A f:-> B g:-> C;` draws a chain. Each morphism starts at the end of the one before it.
+- `\mor [<label keys>]:[<arrow keys>] A f:-> B;` gives keys to all the labels and all the arrows of the chain. Each part is optional: `\mor [swap] ...` is only for labels, and `\mor :[bend left] ...` is only for arrows.
+- `*` as the first object is the first object of the previous chain. `*` as a target is the last object of the previous chain. Thus `\mor A -> B -> D; \mor * -> C -> *;` draws a square.
+- `+` is the opposite: as the first object it is the last object of the previous chain, and as a target it is the first object of the previous chain. Thus `\mor B -> C; \mor A -> + -> D;` makes the chain longer.
+
+### Keys of arrows and labels
+
+- `mid` on a label puts it in the middle of its arrow. `swap` puts a label on the other side of the arrow.
+- `crossing over` on an arrow makes a gap in the arrows below it. Draw the arrow after the arrows that it crosses. To set the gap, use `/codi/arrows/crossing over/clearance=<length>` and `/codi/arrows/crossing over/color=<color>`.
+- `slide=<length>` moves an arrow along its direction. `shove=<length>` moves an arrow to the side: a negative length moves it to the left of its direction. Use two arrows with opposite `shove` for a parallel pair.
+
+### Grids
+
+These keys go on a diagram, as in `\begin{codi}[hexagonal]`, or on one layout, as in `\obj[square=3em] {...};`.
+
+- `tetragonal=base <length> height <length>`. The default is `base 4.5em height 2.8em`.
+- `square=<length>`. The default is `4.5em`, and a layout is square if you give no key.
+- `golden=<length>`. The height is 0.618 of the base.
+- `hexagonal=horizontal side <length> angle <angle>` or `hexagonal=vertical side <length> angle <angle>`. The default is `horizontal side 4.5em angle 60`.
+
+On a diagram, these keys also set the units of the coordinates and the distances of `above=of`, `right=of`, `above left=of` and the other keys of the `positioning` library, which the package loads.
+
+### Styles
+
+- `/codi/every diagram`, `/codi/every layout`, `/codi/every object`, `/codi/every arrow` and `/codi/every label` are the default styles. Add to them, as in `\pgfkeys{/codi/every label/.append style={red}}`.
+- Put your own styles in `/codi/diagrams/`, `/codi/layouts/`, `/codi/objects/`, `/codi/arrows/` and `/codi/labels/`, as in `\pgfkeys{/codi/arrows/fat/.style={/tikz/.cd, ->, ultra thick}}`. Then `\mor A f:fat B;` finds the style. Start the style with `/tikz/.cd`: without it, the keys of TikZ in the style are unknown. For one diagram, `\begin{codi}[fat/.style={->, ultra thick}]` is shorter.
+- To give one key to all the arrows or labels, use `/codi/every arrow` or `/codi/every label`.
+- To use the arrows of `tikz-cd`, load `tikz-cd`, then write `\pgfqkeys{/codi}{every arrow/.append style={/ektropi/add=/tikz/commutative diagrams}}`.
+
+## Showcase
+
+The page {{site_url}} shows these examples, and compiles them in the browser.
+
+<!-- showcase -->
+
+## Examples of the manual
+
+These examples are in the order of the manual, {{site_url}}commutative-diagrams-doc.pdf. The manual loads `mathtools`, `amsfonts`, `amssymb` and `tikz-cd`, and defines `\coker` with `\DeclareMathOperator{\coker}{coker}`. The example of the associahedron also needs the two characters that its comment defines. The hammock needs `\catcode`~=12` before it. The example with the name `DOTSI prodop slimits@ F` needs the `libertinust1math` package, which the manual loads.
+
+<!-- manual examples -->
+
+## Links
+
+- Manual: {{site_url}}commutative-diagrams-doc.pdf
+- The package for LaTeX in one file: {{site_url}}commutative-diagrams.sty
+- CTAN: https://ctan.org/pkg/commutative-diagrams
+- Source and issue tracker: https://github.com/paolobrasolin/commutative-diagrams

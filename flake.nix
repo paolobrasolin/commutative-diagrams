@@ -154,6 +154,52 @@
           };
         };
 
+        # The project site: a few examples, rendered and editable, with the manual itself.
+        site = pkgs.stdenvNoCC.mkDerivation {
+          pname = "commutative-diagrams-site";
+          inherit version;
+
+          src = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./doc
+              ./site
+            ];
+          };
+
+          nativeBuildInputs = [
+            texlive
+            pkgs.poppler-utils
+            pkgs.writableTmpDirAsHomeHook
+          ];
+
+          env = {
+            SOURCE_DATE_EPOCH = toString self.lastModified;
+            FORCE_SOURCE_DATE = "1";
+          };
+
+          dontConfigure = true;
+          dontFixup = true;
+
+          # NOTE: from the TDS tree of the CTAN upload, so the site has the same package and manual as the release.
+          buildPhase = ''
+            runHook preBuild
+            texlua site/generate.lua ${ctan.tds} build $out ${version}
+            runHook postBuild
+          '';
+
+          dontInstall = true;
+        };
+
+        serve-site = pkgs.writeShellApplication {
+          name = "commutative-diagrams-serve-site";
+          runtimeInputs = [pkgs.python3];
+          text = ''
+            echo "Serving the site at http://127.0.0.1:8000/"
+            python3 -m http.server --bind 127.0.0.1 --directory ${site} 8000
+          '';
+        };
+
         # The checks that run the features on the TeX Live of a nixpkgs, one for each flavour of TeX.
         featuresChecks = name: nixpkgsOfTeXLive: flavours: let
           # NOTE: this leaves out the packages of the manual, so the features also check that the runtime list is complete.
@@ -193,6 +239,9 @@
           // featuresChecks "features-2023" nixpkgs-texlive-2023 (lib.remove "context" flavours)
           // featuresChecks "features-2024" nixpkgs-texlive-2024 flavours
           // {
+            # NOTE: building the site checks it too: the showcase compiles, the page lists exactly the examples of site/showcase, and the whole package merges into one file.
+            inherit site;
+
             # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
             with-packages =
               pkgs.runCommand "commutative-diagrams-with-packages" {
@@ -259,7 +308,7 @@
   in {
     packages =
       lib.mapAttrs (_: s: {
-        inherit (s) ctan commutative-diagrams;
+        inherit (s) ctan commutative-diagrams site;
         default = s.commutative-diagrams;
       })
       perSystem;
@@ -277,6 +326,11 @@
           type = "app";
           program = lib.getExe s.update-deps;
           meta.description = "Regenerate the lists of TeX Live dependencies";
+        };
+        serve-site = {
+          type = "app";
+          program = lib.getExe s.serve-site;
+          meta.description = "Build the site and serve it locally";
         };
         update-gems = {
           type = "app";

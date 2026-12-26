@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  The template of the site: site/generate.lua fills in {{…}}, and turns the showcase
+  comment below into tabs, one per line: <name> | <tab> | <caption> | <alt text>,
+  where <name> is site/showcase/<name>.tex, and the caption may hold HTML.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>commutative-diagrams: commutative diagrams in TeX with TikZ</title>
+<meta name="description" content="commutative-diagrams is a TikZ library that draws commutative diagrams in LaTeX, plain TeX and ConTeXt. You write the objects in a table, and the morphisms as chains of arrows between the names of the objects.">
+<link rel="canonical" href="{{site_url}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site_url}}">
+<meta property="og:title" content="commutative-diagrams">
+<meta property="og:description" content="Commutative diagrams in TeX, drawn with TikZ.">
+<meta property="og:image" content="{{site_url}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name commutative-diagrams above the diagram of a pullback.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "commutative-diagrams",
+  "description": "A TikZ library that draws commutative diagrams.",
+  "url": "{{site_url}}",
+  "codeRepository": "https://github.com/paolobrasolin/commutative-diagrams",
+  "programmingLanguage": "TeX",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "{{version}}",
+  "author": { "@type": "Person", "name": "Paolo Brasolin" }
+}
+</script>
+<script type="application/json" id="site-data">{{site_data}}</script>
+<script src="playground.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <h1>commutative-diagrams</h1>
+  <p class="tagline">Commutative diagrams in TeX, drawn with TikZ.</p>
+  <p class="lede">You write the objects in a table. Then you write the morphisms as chains of arrows. The objects get their names from their own code, so you can use them immediately: <code>\mor A f:-&gt; B;</code> draws <em>f</em> from <em>A</em> to <em>B</em>.</p>
+  <nav class="links">
+    <a href="commutative-diagrams-doc.pdf">Manual</a>
+    <a href="https://ctan.org/pkg/commutative-diagrams">CTAN</a>
+    <a href="https://github.com/paolobrasolin/commutative-diagrams">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="showcase" id="demo">
+    <h2>Live demo</h2>
+    <p class="js-only" hidden>You can change the code of each example. Click <em>Compile</em> to draw the picture again. TeX operates in your browser.</p>
+    <!-- showcase
+      pullback | Pullback | Two maps from Q that agree on Z go through the pullback, along one map u. | A commutative square with corners A times B over Z, B, A and Z, and an object Q above it. Curved arrows go from Q to A and to B, and a dashed arrow u goes from Q to the pullback.
+      snake | Snake lemma | The long arrow connects the kernels to the cokernels. | Four rows of objects: the kernels of a, b and c; A, B, C and 0; 0, A prime, B prime and C prime; the cokernels of a, b and c. A long arrow leaves the kernel of c, winds between the two middle rows and ends at the cokernel of a.
+      braid | Braid | Each color is a long exact sequence of homology groups. | Homology groups of X, Y, Z and of their pairs, in three rows. Four sequences of blue, green, cyan and red arrows weave through them like the strands of a braid.
+    -->
+  </section>
+
+  <section id="start">
+    <h2>Getting started</h2>
+    <p>The package is on CTAN and in TeX Live. Put this line in the preamble of your document. The package loads TikZ.</p>
+    <pre class="code"><code>\usepackage{commutative-diagrams}</code></pre>
+    <p>You can also put <a href="commutative-diagrams.sty" download>commutative-diagrams.sty</a> in the folder of your document. This file contains all of the package for LaTeX. The <em>Open in Overleaf</em> buttons do this.</p>
+    <p>A diagram is a <code>codi</code> environment. It has two commands. The <code>\obj</code> command draws one object or a table of objects. The <code>\mor</code> command draws one morphism or a chain of morphisms. The label of a morphism comes before the colon, and its arrow comes after the colon. In a chain, <code>*</code> and <code>+</code> refer to the ends of the previous chain. All the keys of TikZ operate on objects, arrows and labels.</p>
+    <p>The package also operates in plain TeX and in ConTeXt:</p>
+    <ul class="docs">
+      <li>In plain TeX, write <code>\input{commutative-diagrams}</code>. Put the diagram between <code>\codi</code> and <code>\endcodi</code>.</li>
+      <li>In ConTeXt, write <code>\usemodule[commutative-diagrams]</code>. Put the diagram between <code>\startcodi</code> and <code>\stopcodi</code>.</li>
+    </ul>
+  </section>
+
+  <section id="documentation">
+    <h2>Documentation</h2>
+    <ul class="docs">
+      <li><a href="commutative-diagrams-doc.pdf">The manual</a> (PDF) starts with one object, shows each key, and ends with a gallery.</li>
+      <li><a href="llms.txt">llms.txt</a> gives a summary of the package and its examples in plain text, for AI assistants.</li>
+      <li><a href="https://github.com/paolobrasolin/commutative-diagrams/blob/main/CHANGELOG.md">The changelog</a> shows the changes in each version.</li>
+      <li>Send questions, ideas and bugs to the <a href="https://github.com/paolobrasolin/commutative-diagrams/issues">issue tracker</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>commutative-diagrams {{version}} · <a href="https://opensource.org/licenses/MIT">MIT License</a> · Paolo Brasolin · TeX in the browser by <a href="https://github.com/drgrice1/tikzjax">TikZJax</a></p>
+</footer>
+</body>
+</html>
