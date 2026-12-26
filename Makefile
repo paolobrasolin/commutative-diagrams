@@ -1,4 +1,4 @@
-# NOTE: only the release and tests workflows still use this Makefile. For anything else, use l3build: see build.lua.
+# NOTE: only the release workflow still uses this Makefile. For anything else, use l3build: see build.lua.
 
 PKG     = commutative-diagrams
 SHELL   = bash

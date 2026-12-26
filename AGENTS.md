@@ -40,7 +40,7 @@ Run `l3build` inside the development shell (`nix develop`, or direnv).
 - `l3build features` installs the package in `build/texmf` and points `TEXMFHOME` there, so it never uses the TeX tree of the user.
 - To run one feature, run `l3build features` first, then `TEXMFHOME=$PWD/build/texmf TEXMFVAR=$PWD/build/texmf-var FLAVOUR=pdflatex cucumber features/generic/velos/velos.feature`. After a change to `src/`, `l3build install --texmfhome $PWD/build/texmf` updates the package there.
 - The sources have `<VERSION>`, `<DATE>` and `<YEAR>` where `l3build tag` puts the real values. It edits the files in place, so run it only on a copy: `nix build .#ctan` does that.
-- Only the workflows in `.github/` still use the `Makefile`.
+- Only the release workflow still uses the `Makefile`.
 
 ## Code Structure
 
@@ -64,5 +64,7 @@ The library dependency structure is dynamic, with each component potentially dep
 The Cucumber features test each component, with nine flavours of TeX: etex, pdftex, xetex, luatex, latex, pdflatex, xelatex, lualatex and context. The Ruby code in `features/support/` writes a document for each scenario, compiles it, and compares its log with what the scenario expects.
 
 `nix flake check` runs the features on the current TeX Live, and on the final ones of 2023 and 2024. The `nixpkgs-texlive-*` inputs of the flake pin those. ConTeXt doesn't work in the one of 2023, so it isn't tested there.
+
+CI (`.github/workflows/ci.yml`) runs `nix flake check` for each push.
 
 There are no l3build regression tests yet. The `l3` branch has a sketch of them.

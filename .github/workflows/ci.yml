@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# NOTE: this only builds and checks. The release workflow publishes.
+# NOTE: actions are pinned to commit SHAs, since tags can be moved to point at other code.
+jobs:
+  build:
+    strategy:
+      matrix:
+        # NOTE: ARM and macOS runners are slower or scarcer, so pushes to branches build on Intel Linux alone, and pull requests build everywhere.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      # NOTE: the Cachix step uploads what Nix builds, so CI builds each commit only once. Pull requests from forks get no token, so they only download.
+      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        with:
+          name: paolobrasolin
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - run: nix flake check --print-build-logs
+      - run: |
+          nix build .#ctan --print-build-logs
+          cp result commutative-diagrams-ctan.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ctan-${{ matrix.os }}
+          path: commutative-diagrams-ctan.zip
+
+  # NOTE: artifacts are platform independent, so they must be bit-for-bit identical across platforms.
+  reproducibility:
+    if: github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - run: |
+          sha256sum ctan-*/commutative-diagrams-ctan.zip
+          for zip in ctan-*/commutative-diagrams-ctan.zip; do
+            cmp ctan-ubuntu-latest/commutative-diagrams-ctan.zip "$zip"
+          done
