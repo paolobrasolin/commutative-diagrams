@@ -55,6 +55,22 @@ function doc(names)
 end
 target_list.doc.func = doc
 
+-- The regression tests: `l3build check` runs them with each format of TeX, and with all the engines of each format.
+
+checkconfigs = { "config-tex", "config-latex", "config-context" }
+
+-- NOTE: this ends the log of each test with the exit status of TeX. So errors count even before the test starts, as when the package does not load.
+recordstatus = true
+
+-- NOTE: the l3build of TeX Live 2023 and 2024 records a failure as 256, and later ones as 1, so record 1 with all of them.
+local rewrite_log_with_status = rewrite_log
+function rewrite_log(source, result, engine, errorlevels)
+	for run, errorlevel in pairs(errorlevels) do
+		errorlevels[run] = errorlevel == 0 and 0 or 1
+	end
+	return rewrite_log_with_status(source, result, engine, errorlevels)
+end
+
 -- `l3build features`: run the Cucumber features on the package, with every flavour of TeX or only with the ones named after the target.
 
 local flavours = { "etex", "pdftex", "xetex", "luatex", "latex", "pdflatex", "xelatex", "lualatex", "context" }

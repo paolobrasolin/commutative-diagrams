@@ -1,0 +1,77 @@
+% Shared setup of the regression tests: `\input cd-test.tex\relax` at the top of each test.
+%
+% The tests run with plain TeX, LaTeX and ConTeXt, so this file gives one name to what each of them writes in its own way:
+%
+%   \USE{<package>}: load a package or a module.
+%   \BODY: start the body of the document.
+%   \INSIDE{<environment>}{<options>} and \OUTSIDE{<environment>}: start and end an environment.
+%   \EXPECTERROR: put this right after \START in a test that makes a TeX error. Such a test has a file of its own, since ConTeXt stops at the error.
+%
+% No test may end with an emergency stop, since the engines report it in different ways: put \STOP after input that reads too far.
+%
+% Load the library under test before \START, so that the files it reads don't reach the part of the log compared with the .tlg files. If an error occurs there, the exit status at the end of the log shows it.
+\input regression-test.tex\relax
+
+\ifdefined\contextversion
+  \def\USE#1{\usemodule[#1]}
+  \let\BODY\starttext
+  \def\INSIDE#1#2{\csname start#1\endcsname#2}
+  \def\OUTSIDE#1{\csname stop#1\endcsname}
+  % NOTE: ConTeXt adds the source of the test to the error, in a form that changes between versions, so leave the error out: the exit status still records that there was one.
+  \let\EXPECTERROR\OMIT
+\else
+  \let\EXPECTERROR\relax
+  \ifdefined\documentclass
+    \documentclass{article}
+    \def\USE#1{\usepackage{#1}}
+    % NOTE: LaTeX logs the math fonts when it first uses them, so use them before \START.
+    \def\BODY{\begin{document}\setbox0\hbox{$x$}}
+    \def\INSIDE#1#2{\begin{#1}#2}
+    \def\OUTSIDE#1{\end{#1}}
+  \else
+    \def\USE#1{\input #1\relax}
+    \let\BODY\relax
+    \def\INSIDE#1#2{\csname#1\endcsname#2}
+    \def\OUTSIDE#1{\csname end#1\endcsname}
+  \fi
+\fi
+
+% NOTE: TikZ typesets with a font that has no characters, and the engines report each lost character in different ways.
+\tracinglostchars=0
+
+% \HALT: a mark for code that a test wants to see run, or not run.
+\def\HALT{\TYPE{HALT}}
+
+% \STOP: the end of the input of a macro that reads too far. A macro can't take it in an argument, so TeX reports an error there, and then goes on.
+% NOTE: ConTeXt no longer has \outer, so there the macro reads the rest of the file, which is an error too.
+\outer\def\STOP{\TYPE{stopped}}
+
+\begingroup
+\catcode`\@=11
+\catcode`\^=7
+
+% \LOGERRORS: from here on, log the errors of pgf and pgfkeys as `ERROR: <message>`, and go on without them. Each format prints them in its own way, and ConTeXt stops there.
+\gdef\LOGERRORS{%
+  \def\pgfkeys@error##1{\TYPE{ERROR: ##1}\AFTERERROR}%
+  \def\pgfutil@packageerror##1##2##3{\TYPE{ERROR: ##2}\AFTERERROR}%
+}
+\global\let\AFTERERROR\relax
+
+% \STOPATERROR: as \LOGERRORS, but end the test at the first error. Use it in a file of its own, when the code that follows the error is read wrong.
+\gdef\STOPATERROR{%
+  \LOGERRORS
+  \def\AFTERERROR{\LONGTYPEOUT{^^JEND-TEST-LOG^^J}\@@@end}%
+}
+
+% \IFNODE{<name>}: expand to `node` if a node has this name, and to `no node` if not.
+\gdef\IFNODE#1{\expandafter\ifx\csname pgf@sh@ns@\detokenize{#1}\endcsname\relax no node\else node\fi}
+
+% \NODE{<name>}: log whether a node has this name.
+\gdef\NODE#1{\TYPE{\detokenize{#1}: \IFNODE{#1}}}
+
+% \FORGET{<name>}: forget the node with this name. TikZ remembers the names of nodes across pictures and groups, so do this between cases that use the same names.
+\gdef\FORGET#1{%
+  \global\expandafter\let\csname pgf@sh@ns@\detokenize{#1}\endcsname\relax
+}
+
+\endgroup

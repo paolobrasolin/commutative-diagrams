@@ -10,6 +10,7 @@ The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3
 | --- | --- |
 | `nix run .#watch` | Build the manual again each time the sources change |
 | `l3build doc` | Build the manual, as `build/manual/commutative-diagrams-doc.pdf` |
+| `l3build check` | Run the regression tests with every flavour of TeX |
 | `l3build features` | Run the Cucumber features with every flavour of TeX |
 | `l3build features pdflatex context` | Run them with some flavours only |
 | `nix flake check` | Build everything and run all the checks |
@@ -48,6 +49,32 @@ The sources have `<VERSION>`, `<DATE>` and `<YEAR>` where `l3build tag` puts the
 
 ## Tests
 
+The tests are moving from Cucumber to l3build, one library at a time. Write new tests for l3build. The features stay until all of them have moved.
+
+### Regression tests
+
+The regression tests in `testfiles/` record what the package does. `l3build check` runs them, and compares their logs with the `.tlg` files. There is one configuration for each format:
+
+| Configuration | Engines | Flavours of TeX |
+| --- | --- | --- |
+| `config-tex` | `pdftex`, `etex`, `xetex`, `luatex` | pdftex, etex, xetex, luatex |
+| `config-latex` | `pdftex`, `etex`, `xetex`, `luatex` | pdflatex, latex, xelatex, lualatex |
+| `config-context` | `luametatex` | context |
+
+To run one test with one flavour, name all three: `l3build check -c config-latex -e pdftex koinos`.
+
+Each test starts from `testfiles/support/cd-test.tex`, which gives one name to what each format writes in its own way. A library has one test, which loads that library alone. A test that makes a TeX error has a file of its own, since ConTeXt stops at the error.
+
+The prefix `TBC:` in the title of a test marks behavior that is not yet confirmed as intended, or a test that may not check what it should. A comment above the test has the open question.
+
+When you add a test or change what one logs, read the new log, then save it:
+
+1. Run `l3build save -c config-tex <test>`. This writes the `.tlg` file that all the formats share.
+2. Run `l3build check`. The formats must agree, so change the test if TeX and LaTeX log different things.
+3. If only ConTeXt differs, run `l3build save -c config-context -e luametatex <test>`. This writes a `.luametatex.tlg` file for ConTeXt alone. Don't leave out `-e`.
+
+### Cucumber features
+
 The Cucumber features in `features/` test each library. The Ruby code in `features/support/` writes a document for each scenario, compiles it, and compares its log with what the scenario expects.
 
 `l3build features` runs them with nine flavours of TeX: etex, pdftex, xetex, luatex, latex, pdflatex, xelatex, lualatex and context. It installs the package in `build/texmf` and tells TeX to look there, so it never uses your own TeX tree.
@@ -63,8 +90,6 @@ To run one feature:
 - Each past TeX Live comes from a nixpkgs input of the flake, pinned by commit.
 - ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
 - The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When it does, pin the year that it leaves behind in the same way.
-
-There are no l3build regression tests yet. The `l3` branch has a sketch of them.
 
 `nix run .#update-gems` updates `Gemfile.lock` and `gemset.nix`. Always change them together, since Nix reads the second.
 

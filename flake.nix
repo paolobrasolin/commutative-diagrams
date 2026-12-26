@@ -71,8 +71,12 @@
 
           src = lib.fileset.toSource {
             root = ./.;
+            # NOTE: `l3build ctan` starts the tests, so it needs their configurations. It gets no tests here, so it runs none.
             fileset = lib.fileset.unions [
               ./build.lua
+              ./config-context.lua
+              ./config-latex.lua
+              ./config-tex.lua
               ./doc
               ./src
             ];
