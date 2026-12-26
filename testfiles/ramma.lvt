@@ -1,0 +1,28 @@
+% The user interface: commutative-diagrams.ramma.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.katharizo}
+\usetikzlibrary{commutative-diagrams.bapto}
+\usetikzlibrary{commutative-diagrams.ramma}
+
+\BODY
+
+\START
+
+% NOTE: each test also logs a name that no node has.
+
+\TEST{self naming: a node takes its name from {foo}}{
+  \FORGET{foo}\FORGET{bar}
+  \setbox0\hbox{\tikz\node[/codi/self naming, node contents={foo}];}
+  \NODE{foo}
+  \NODE{bar}
+}
+
+\TEST{self naming: a node takes its name from {$\sum x_i$}, without the backslash}{
+  \FORGET{$sum x_i$}\FORGET{$\sum x_i$}
+  \setbox0\hbox{\tikz\node[/codi/self naming, node contents={$\sum x_i$}];}
+  \NODE{$sum x_i$}
+  \NODE{$\sum x_i$}
+}
+
+\END

@@ -1,0 +1,16 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: self naming: a node takes its name from {foo}
+============================================================
+foo: node
+bar: no node
+============================================================
+============================================================
+TEST 2: self naming: a node takes its name from {$\sum x_i$}, without the backslash
+============================================================
+$sum x_i$: node
+$\sum x_i$: no node
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0
