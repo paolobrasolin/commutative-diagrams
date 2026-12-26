@@ -3,12 +3,17 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # NOTE: the final release of each past TeX Live we support, at the same commits as in string-diagrams; pinned by commit, so that they never move.
+    nixpkgs-texlive-2023.url = "github:NixOS/nixpkgs/e52b38ae97ac6683b81bed7fc07f5d896186e4b3";
+    nixpkgs-texlive-2024.url = "github:NixOS/nixpkgs/43d524e00e8299f0d0003cf956151bfc5b66b9ee";
     systems.url = "github:nix-systems/default";
   };
 
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-texlive-2023,
+    nixpkgs-texlive-2024,
     systems,
   }: let
     inherit (nixpkgs) lib;
@@ -184,6 +189,9 @@
 
         checks =
           featuresChecks "features" nixpkgs flavours
+          # NOTE: the ConTeXt of 2023 doesn't work in this nixpkgs: it stops with an error in its own scripts, even on an empty document.
+          // featuresChecks "features-2023" nixpkgs-texlive-2023 (lib.remove "context" flavours)
+          // featuresChecks "features-2024" nixpkgs-texlive-2024 flavours
           // {
             # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
             with-packages =

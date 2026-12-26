@@ -63,4 +63,6 @@ The library dependency structure is dynamic, with each component potentially dep
 
 The Cucumber features test each component, with nine flavours of TeX: etex, pdftex, xetex, luatex, latex, pdflatex, xelatex, lualatex and context. The Ruby code in `features/support/` writes a document for each scenario, compiles it, and compares its log with what the scenario expects.
 
+`nix flake check` runs the features on the current TeX Live, and on the final ones of 2023 and 2024. The `nixpkgs-texlive-*` inputs of the flake pin those. ConTeXt doesn't work in the one of 2023, so it isn't tested there.
+
 There are no l3build regression tests yet. The `l3` branch has a sketch of them.
