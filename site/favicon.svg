@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The two ways round a commutative square. The gaps are the objects where they start and end. The edges are on whole pixels at 16 pixels. -->
   <style>
-    path { fill: none; stroke: #000; stroke-width: 2.5; }
+    path { fill: none; stroke: #000; stroke-width: 4; }
     @media (prefers-color-scheme: dark) { path { stroke: #fff; } }
   </style>
-  <path d="M4 6h22M20 1l6 5-6 5M6 12v14M1 20l5 6 5-6M12 14l14 14M26 19v9h-9"/>
+  <path d="M10 4h18v18M4 10v18h18"/>
 </svg>
