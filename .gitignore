@@ -3,6 +3,7 @@
 dist/
 build/
 /result*
+/check-demo/
 
 *.zip
 *.curlopt

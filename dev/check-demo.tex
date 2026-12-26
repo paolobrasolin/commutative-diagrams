@@ -1,0 +1,100 @@
+% Cases that dev/check-demo.mjs compiles in the live demo of the site, after its showcase.
+% Each case starts with a line "%% CASE: <name>".
+% A line "%% ERROR: <text>" after it says that TeX must stop with an error whose message has <text>.
+% The demo loads amssymb.
+
+%% CASE: a cube, with arrows that cross
+\begin{codi}[tetragonal=base 5em height 4em]
+  \obj{ A & B \\ C & D \\ };
+  \obj[above right=.5 of A] {A'};
+  \obj[above right=.5 of B] {B'};
+  \obj[above right=.5 of C] {C'};
+  \obj[above right=.5 of D] {D'};
+  \mor A' -> B' -> D';
+  \mor A' -> C' -> D';
+  \mor :[crossing over] A -> B -> D;
+  \mor A -> C -> D;
+  \mor A -> A';
+  \mor B -> B';
+  \mor C -> C';
+  \mor D -> D';
+\end{codi}
+
+%% CASE: every form of a label
+\begin{codi}
+  \obj { A & B & C \\ F & E & D \\ };
+  \mor A -> B;
+  \mor B f:-> C;
+  \mor C \hat g:-> D;
+  \mor D "h i":-> E;
+  \mor E ["L", above]:-> F;
+  \mor F ["m", near start]["n", swap]["o", near end]:-> A;
+\end{codi}
+
+%% CASE: chains that start and end at the previous one
+\begin{codi}[square=3em]
+  \obj { A & B \\ C & D \\ };
+  \mor A -> B -> D;
+  \mor * -> C -> *;
+\end{codi}
+
+%% CASE: a morphism between two morphisms
+\begin{codi}
+  \obj{ X & Y \\ };
+  \mor[swap]:[bend right] X f:-> Y;
+  \mor      :[bend left]  X g:-> Y;
+  \mor f \alpha:-> g;
+\end{codi}
+
+%% CASE: names that expand, in a foreach
+\begin{codi}
+  \foreach [count=\r] \l in {A,B,C}
+    \foreach [count=\c] \n in {n-1,n,n+1}
+      \obj [expand=full] at (3em*\c,-2em*\r) {\l_{\n}};
+  \mor (A_{n}) -> (B_{n+1}) -> (C_{n}) -> (B_{n-1}) -> (A_{n});
+\end{codi}
+
+%% CASE: names shown by the prompter
+\begin{codi}[prompter]
+  \obj{ A & \lim A \\ };
+  \mor A f:-> (lim A);
+\end{codi}
+
+%% CASE: arrows that slide and shove
+\begin{codi}
+  \obj { A & B \\ };
+  \mor :[shove=-.3em, red] A -> B;
+  \mor A -> B;
+  \mor :[shove=+.3em, blue] A -> B;
+\end{codi}
+
+%% CASE: a style of the user, and blackboard letters
+\pgfkeys{/codi/arrows/fat/.style={/tikz/.cd, ->, ultra thick}}
+\begin{codi}
+  \obj { \mathbb{Z} & \mathbb{Q} \\ };
+  \mor (mathbb {Z}) i:fat (mathbb {Q});
+\end{codi}
+
+%% CASE: an equation of two diagrams
+\begin{codi}
+  \obj { A & B \\ };
+  \mor A f:-> B;
+\end{codi}
+$=$
+\begin{codi}
+  \obj { A & B \\ };
+  \mor A g:-> B;
+\end{codi}
+
+%% CASE: a picture of TikZ with the codi key
+\begin{tikzpicture}[codi]
+  \obj { A & B \\ };
+  \mor A f:-> B;
+\end{tikzpicture}
+
+%% CASE: an object that doesn't exist
+%% ERROR: No shape named `C' is known
+\begin{codi}
+  \obj { A & B \\ };
+  \mor A f:-> C;
+\end{codi}
