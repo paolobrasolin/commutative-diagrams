@@ -1,0 +1,60 @@
+% Names of nodes: commutative-diagrams.bapto.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.bapto}
+
+% \LABEL{<behaviour>}{<options>}: log whether a node with these options gets the names foo and bar, after <behaviour> sets up bapto. With no behaviour, bapto keeps its default.
+% NOTE: the group makes TeX forget the behaviour, but not the names of nodes, which are global.
+\def\LABEL#1#2{%
+  \begingroup
+  \FORGET{foo}%
+  \FORGET{bar}%
+  \pgfkeys{/bapto/trigger/.forward to=/bapto/dispatcher}%
+  \def\BEHAVIOUR{#1}%
+  \ifx\BEHAVIOUR\empty
+    \def\BEHAVIOUR{default}%
+  \else
+    \pgfqkeys{/bapto}{#1}%
+  \fi
+  \setbox0\hbox{\tikz\node[#2]{};}%
+  \TYPE{\BEHAVIOUR: \detokenize{#2} -> foo: \IFNODE{foo}, bar: \IFNODE{bar}}%
+  \endgroup
+}
+
+\BODY
+
+\START
+
+\TEST{by default, bapto does not overwrite names}{
+  \LABEL{}{/bapto/input=bar}
+  \LABEL{}{name=foo, /bapto/input=bar}
+  \LABEL{}{alias=foo, /bapto/input=bar}
+  \LABEL{}{/bapto/input=bar, name=foo}
+  \LABEL{}{/bapto/input=bar, alias=foo}
+}
+
+\TEST{overwrite=true replaces the name}{
+  \LABEL{overwrite=true}{/bapto/input=bar}
+  \LABEL{overwrite=true}{name=foo, /bapto/input=bar}
+  \LABEL{overwrite=true}{alias=foo, /bapto/input=bar}
+  \LABEL{overwrite=true}{/bapto/input=bar, name=foo}
+  \LABEL{overwrite=true}{/bapto/input=bar, alias=foo}
+}
+
+\TEST{overwrite=alias adds an alias}{
+  \LABEL{overwrite=alias}{/bapto/input=bar}
+  \LABEL{overwrite=alias}{name=foo, /bapto/input=bar}
+  \LABEL{overwrite=alias}{alias=foo, /bapto/input=bar}
+  \LABEL{overwrite=alias}{/bapto/input=bar, name=foo}
+  \LABEL{overwrite=alias}{/bapto/input=bar, alias=foo}
+}
+
+\TEST{overwrite=false keeps a name that comes first}{
+  \LABEL{overwrite=false}{/bapto/input=bar}
+  \LABEL{overwrite=false}{name=foo, /bapto/input=bar}
+  \LABEL{overwrite=false}{alias=foo, /bapto/input=bar}
+  \LABEL{overwrite=false}{/bapto/input=bar, name=foo}
+  \LABEL{overwrite=false}{/bapto/input=bar, alias=foo}
+}
+
+\END
