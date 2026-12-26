@@ -1,0 +1,22 @@
+% A label with a space needs braces or quotes. Without them, the text before the space becomes an option of the arrow, and the text after it the target.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.velos}
+
+\BODY
+
+\START
+\STOPATERROR
+
+% NOTE: this runs after the error is logged. It logs the source, the options and the target that the parser gave to TikZ.
+\let\STOPNOW\AFTERERROR
+\def\AFTERERROR{\TYPE{\detokenize{A f x:-> Z}: (\the\kDVelosDerefSrc) [\the\kDVelosEdge] (\the\kDVelosDerefTar)}\STOPNOW}
+
+\setbox0\hbox{%
+  \tikzpicture
+  \path node (A) {A} node (M N) {M N} node (Z) {Z};
+  \kDVelos A f x:-> Z;
+  \endtikzpicture
+}
+
+\END

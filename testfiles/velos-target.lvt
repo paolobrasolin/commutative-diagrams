@@ -1,0 +1,22 @@
+% A target with a space needs braces or parentheses. Without them it ends at the space, and the parser reads the rest wrong.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.velos}
+
+\BODY
+
+\START
+\STOPATERROR
+
+% NOTE: this runs after the error is logged. It logs the source, the options and the target that the parser gave to TikZ.
+\let\STOPNOW\AFTERERROR
+\def\AFTERERROR{\TYPE{\detokenize{A -> M N}: (\the\kDVelosDerefSrc) [\the\kDVelosEdge] (\the\kDVelosDerefTar)}\STOPNOW}
+
+\setbox0\hbox{%
+  \tikzpicture
+  \path node (A) {A} node (M N) {M N} node (Z) {Z};
+  \kDVelos A -> M N;
+  \endtikzpicture
+}
+
+\END

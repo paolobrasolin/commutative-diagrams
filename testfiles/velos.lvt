@@ -1,0 +1,83 @@
+% The parser of morphisms: commutative-diagrams.velos.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.velos}
+
+% NOTE: every edge and node contents are documented keys of TikZ, which it runs when it really draws an arrow and a label.
+\tikzset{
+  every edge/.append code={\TYPE{\ARROWCODE: draws (\tikztostart) to (\tikztotarget)}},
+  node contents/.append code={\TYPE{\ARROWCODE: draws the label [\detokenize{#1}]}}
+}
+
+% NOTE: the three nodes are in the same place, so TikZ warns that it can't find their borders, and each format prints that in its own way.
+\expandafter\def\csname pgfutil@packagewarning\endcsname#1#2{}
+
+\newcount\ERRORS
+
+% \ARROW{<code>}: draw a picture with three nodes and the arrow \kDVelos <code>;. Log what TikZ draws, then what the parser gave to TikZ: the source, the options and the target of the arrow, and the global options of edges and of labels.
+% NOTE: TeX drops the space after \kDVelos in a document, so <code> does not start with a space.
+\def\ARROW#1{%
+  \def\ARROWCODE{\detokenize{#1}}%
+  \global\ERRORS=0
+  \setbox0\hbox{%
+    \tikzpicture
+    \path node (A) {A} node (M N) {M N} node (Z) {Z};
+    \kDVelos#1;
+    \TYPE{\ARROWCODE: (\the\kDVelosDerefSrc) [\the\kDVelosEdge] (\the\kDVelosDerefTar), global [\the\kDVelosGlobalEdgeOptions] [\the\kDVelosGlobalLabelOptions], \the\ERRORS\space errors}%
+    \endtikzpicture
+  }%
+}
+
+\BODY
+
+\START
+\LOGERRORS
+\def\AFTERERROR{\global\advance\ERRORS by 1 }
+
+\TEST{several labels}{
+  \ARROW{A ["f", red] ["g", blue]["h", white]: [dashed,->] Z}
+}
+
+% NOTE: velos-source.lvt has a source with a space, and no braces or parentheses.
+
+\TEST{the source}{
+  \ARROW{A -> Z}
+  \ARROW{{A} -> Z}
+  \ARROW{(A) -> Z}
+  \ARROW{{M N} -> Z}
+  \ARROW{(M N) -> Z}
+}
+
+% NOTE: velos-target.lvt has a target with a space, and no braces or parentheses.
+
+\TEST{the target}{
+  \ARROW{A -> Z}
+  \ARROW{A -> {Z}}
+  \ARROW{A -> (Z)}
+  \ARROW{A -> {M N}}
+  \ARROW{A -> (M N)}
+}
+
+\TEST{the options}{
+  \ARROW{A -> Z}
+  \ARROW{A [->] Z}
+  \ARROW{A [red, ->] Z}
+}
+
+% NOTE: velos-label.lvt has a label with a space, and no braces or quotes.
+
+\TEST{the label}{
+  \ARROW{A f:-> Z}
+  \ARROW{A {f}:-> Z}
+  \ARROW{A "f":-> Z}
+  \ARROW{A ["f"]:-> Z}
+  \ARROW{A foo:-> Z}
+  \ARROW{A {foo}:-> Z}
+  \ARROW{A "foo":-> Z}
+  \ARROW{A ["foo"]:-> Z}
+  \ARROW{A {f x}:-> Z}
+  \ARROW{A "f x":-> Z}
+  \ARROW{A ["f x"]:-> Z}
+}
+
+\END

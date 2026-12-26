@@ -1,0 +1,88 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: several labels
+============================================================
+A ["f", red] ["g", blue]["h", white]: [dashed,->] Z: draws (A) to (Z)
+A ["f", red] ["g", blue]["h", white]: [dashed,->] Z: draws the label [h]
+A ["f", red] ["g", blue]["h", white]: [dashed,->] Z: draws the label [g]
+A ["f", red] ["g", blue]["h", white]: [dashed,->] Z: draws the label [f]
+A ["f", red] ["g", blue]["h", white]: [dashed,->] Z: (A) [dashed,->,edge node={node[every edge quotes][/velos/install quote handler,"h", white]},edge node={node[every edge quotes][/velos/install quote handler,"g", blue]},edge node={node[every edge quotes][/velos/install quote handler,"f", red]},] (Z), global [] [], 0 errors
+============================================================
+============================================================
+TEST 2: the source
+============================================================
+A -> Z: draws (A) to (Z)
+A -> Z: (A) [->,] (Z), global [] [], 0 errors
+{A} -> Z: draws (A) to (Z)
+{A} -> Z: (A) [->,] (Z), global [] [], 0 errors
+(A) -> Z: draws (A) to (Z)
+(A) -> Z: (A) [->,] (Z), global [] [], 0 errors
+{M N} -> Z: draws (M N) to (Z)
+{M N} -> Z: (M N) [->,] (Z), global [] [], 0 errors
+(M N) -> Z: draws (M N) to (Z)
+(M N) -> Z: (M N) [->,] (Z), global [] [], 0 errors
+============================================================
+============================================================
+TEST 3: the target
+============================================================
+A -> Z: draws (A) to (Z)
+A -> Z: (A) [->,] (Z), global [] [], 0 errors
+A -> {Z}: draws (A) to (Z)
+A -> {Z}: (A) [->,] (Z), global [] [], 0 errors
+A -> (Z): draws (A) to (Z)
+A -> (Z): (A) [->,] (Z), global [] [], 0 errors
+A -> {M N}: draws (A) to (M N)
+A -> {M N}: (A) [->,] (M N), global [] [], 0 errors
+A -> (M N): draws (A) to (M N)
+A -> (M N): (A) [->,] (M N), global [] [], 0 errors
+============================================================
+============================================================
+TEST 4: the options
+============================================================
+A -> Z: draws (A) to (Z)
+A -> Z: (A) [->,] (Z), global [] [], 0 errors
+A [->] Z: draws (A) to (Z)
+A [->] Z: (A) [->,] (Z), global [] [], 0 errors
+A [red, ->] Z: draws (A) to (Z)
+A [red, ->] Z: (A) [red, ->,] (Z), global [] [], 0 errors
+============================================================
+============================================================
+TEST 5: the label
+============================================================
+A f:-> Z: draws (A) to (Z)
+A f:-> Z: draws the label [f]
+A f:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f"]},] (Z), global [] [], 0 errors
+A {f}:-> Z: draws (A) to (Z)
+A {f}:-> Z: draws the label [f]
+A {f}:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f"]},] (Z), global [] [], 0 errors
+A "f":-> Z: draws (A) to (Z)
+A "f":-> Z: draws the label [f]
+A "f":-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f"]},] (Z), global [] [], 0 errors
+A ["f"]:-> Z: draws (A) to (Z)
+A ["f"]:-> Z: draws the label [f]
+A ["f"]:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f"]},] (Z), global [] [], 0 errors
+A foo:-> Z: draws (A) to (Z)
+A foo:-> Z: draws the label [foo]
+A foo:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"foo"]},] (Z), global [] [], 0 errors
+A {foo}:-> Z: draws (A) to (Z)
+A {foo}:-> Z: draws the label [foo]
+A {foo}:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"foo"]},] (Z), global [] [], 0 errors
+A "foo":-> Z: draws (A) to (Z)
+A "foo":-> Z: draws the label [foo]
+A "foo":-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"foo"]},] (Z), global [] [], 0 errors
+A ["foo"]:-> Z: draws (A) to (Z)
+A ["foo"]:-> Z: draws the label [foo]
+A ["foo"]:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"foo"]},] (Z), global [] [], 0 errors
+A {f x}:-> Z: draws (A) to (Z)
+A {f x}:-> Z: draws the label [f x]
+A {f x}:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f x"]},] (Z), global [] [], 0 errors
+A "f x":-> Z: draws (A) to (Z)
+A "f x":-> Z: draws the label [f x]
+A "f x":-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f x"]},] (Z), global [] [], 0 errors
+A ["f x"]:-> Z: draws (A) to (Z)
+A ["f x"]:-> Z: draws the label [f x]
+A ["f x"]:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f x"]},] (Z), global [] [], 0 errors
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0
