@@ -42,9 +42,17 @@
           ps: map (name: ps.${name}) (runtimeTLPackages ++ buildTLPackages ++ devTLPackages)
         );
 
+        # The gems of the Cucumber features. NOTE: gemset.nix comes from Gemfile.lock: write both again with `nix run .#update-gems`.
+        gems = pkgs.bundlerEnv {
+          name = "commutative-diagrams-gems";
+          gemfile = ./Gemfile;
+          lockfile = ./Gemfile.lock;
+          gemset = ./gemset.nix;
+        };
+
         devShell = pkgs.mkShell {
           # NOTE: the manual needs ps2pdf from Ghostscript, and l3build uploads to CTAN with curl.
-          packages = [texlive pkgs.ghostscript pkgs.curl];
+          packages = [texlive gems gems.wrappedRuby pkgs.ghostscript pkgs.curl];
         };
 
         formatter = pkgs.alejandra;
@@ -177,6 +185,16 @@
             mkdir $out
           '';
         };
+
+        # NOTE: the platform of the gems is always ruby, since gemset.nix only covers that one.
+        update-gems = pkgs.writeShellApplication {
+          name = "commutative-diagrams-update-gems";
+          runtimeInputs = [pkgs.ruby pkgs.bundix];
+          text = ''
+            BUNDLE_FORCE_RUBY_PLATFORM=true bundle lock --update
+            bundix
+          '';
+        };
       }
     );
   in {
@@ -188,6 +206,16 @@
       perSystem;
 
     checks = lib.mapAttrs (_: s: s.checks) perSystem;
+
+    apps =
+      lib.mapAttrs (_: s: {
+        update-gems = {
+          type = "app";
+          program = lib.getExe s.update-gems;
+          meta.description = "Update the gems of the Cucumber features";
+        };
+      })
+      perSystem;
 
     devShells = lib.mapAttrs (_: s: {default = s.devShell;}) perSystem;
     formatter = lib.mapAttrs (_: s: s.formatter) perSystem;

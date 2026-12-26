@@ -1,11 +1,13 @@
 require 'digest'
+require 'yaml'
 
 require_relative 'document'
 require_relative 'pipeline'
 
 module TeXWorld
   FLAVOURS = YAML.load_file(
-    File.expand_path('../../flavours.yml', __FILE__)
+    File.expand_path('../../flavours.yml', __FILE__),
+    aliases: true
   )
 
   class Job
