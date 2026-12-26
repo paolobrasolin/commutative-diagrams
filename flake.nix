@@ -229,6 +229,22 @@
             '';
           };
 
+        watch = pkgs.writeShellApplication {
+          name = "commutative-diagrams-watch";
+          runtimeInputs = [texlive pkgs.entr pkgs.ghostscript];
+          text = ''
+            printf '%s\n' build.lua doc/*.tex src/* | entr -c l3build doc
+          '';
+        };
+
+        update-deps = pkgs.writeShellApplication {
+          name = "commutative-diagrams-update-deps";
+          runtimeInputs = [texlive pkgs.coreutils pkgs.gawk pkgs.ghostscript pkgs.gnugrep pkgs.gnused];
+          text = ''
+            TEXLIVE_NAMES=${pkgs.writeText "texlive-names" (lib.concatLines (lib.attrNames pkgs.texlivePackages))} bash ${./dev/update-deps.sh}
+          '';
+        };
+
         # NOTE: the platform of the gems is always ruby, since gemset.nix only covers that one.
         update-gems = pkgs.writeShellApplication {
           name = "commutative-diagrams-update-gems";
@@ -252,6 +268,16 @@
 
     apps =
       lib.mapAttrs (_: s: {
+        watch = {
+          type = "app";
+          program = lib.getExe s.watch;
+          meta.description = "Rebuild the manual whenever the sources change";
+        };
+        update-deps = {
+          type = "app";
+          program = lib.getExe s.update-deps;
+          meta.description = "Regenerate the lists of TeX Live dependencies";
+        };
         update-gems = {
           type = "app";
           program = lib.getExe s.update-gems;

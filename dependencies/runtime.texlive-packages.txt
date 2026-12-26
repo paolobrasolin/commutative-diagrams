@@ -1,7 +1,11 @@
 atbegshi
 epstopdf-pkg
+graphics
+graphics-cfg
+graphics-def
 iftex
 infwarerr
+latexconfig
 ltxcmds
 pdftexcmds
 pgf
