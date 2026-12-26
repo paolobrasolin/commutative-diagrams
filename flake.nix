@@ -3,9 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # NOTE: the final release of each past TeX Live we support, at the same commits as in string-diagrams; pinned by commit, so that they never move.
+    # NOTE: the final release of each TeX Live we support, at the same commits as in string-diagrams; pinned by commit, so that they never move.
     nixpkgs-texlive-2023.url = "github:NixOS/nixpkgs/e52b38ae97ac6683b81bed7fc07f5d896186e4b3";
     nixpkgs-texlive-2024.url = "github:NixOS/nixpkgs/43d524e00e8299f0d0003cf956151bfc5b66b9ee";
+    nixpkgs-texlive-2025.url = "github:NixOS/nixpkgs/9114a731a9c6b2b3bdf6865b7f6134bccc58afaf";
     systems.url = "github:nix-systems/default";
   };
 
@@ -14,6 +15,7 @@
     nixpkgs,
     nixpkgs-texlive-2023,
     nixpkgs-texlive-2024,
+    nixpkgs-texlive-2025,
     systems,
   }: let
     inherit (nixpkgs) lib;
@@ -236,7 +238,7 @@
                   };
                   nativeBuildInputs = [texliveOfTests pkgs.writableTmpDirAsHomeHook];
                 }
-                # NOTE: l3build resets TEXMFCNF, which breaks the formats of TeX and LaTeX in the past nixpkgs (nixpkgs#352194). ConTeXt doesn't need this, since it finds its files in its own way.
+                # NOTE: l3build resets TEXMFCNF, which breaks the formats of TeX and LaTeX in the pinned nixpkgs (nixpkgs#352194). ConTeXt doesn't need this, since it finds its files in its own way.
                 // lib.optionalAttrs (nixpkgsOfTeXLive.outPath != nixpkgs.outPath && flavour != "context") {
                   TEXMF = "${texliveOfTests}/";
                 }) ''
@@ -265,6 +267,7 @@
           # NOTE: the ConTeXt of 2023 doesn't work in this nixpkgs: it stops with an error in its own scripts, even on an empty document.
           // testsChecks "tests-2023" nixpkgs-texlive-2023 (removeAttrs flavours ["context"])
           // testsChecks "tests-2024" nixpkgs-texlive-2024 flavours
+          // testsChecks "tests-2025" nixpkgs-texlive-2025 flavours
           // {
             # NOTE: building the site checks it too: the showcase compiles, the page lists exactly the examples of site/showcase, and the whole package merges into one file.
             inherit site;

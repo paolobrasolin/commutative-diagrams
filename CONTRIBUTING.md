@@ -69,11 +69,11 @@ When you add a test or change what one logs, read the new log, then save it:
 2. Run `l3build check`. The formats must agree, so change the test if TeX and LaTeX log different things.
 3. If only ConTeXt differs, run `l3build save -c config-context -e luametatex <test>`. This writes a `.luametatex.tlg` file for ConTeXt alone. Don't leave out `-e`.
 
-`nix flake check` runs the tests on the current TeX Live, and on the final ones of 2023 and 2024, against the same `.tlg` files.
+`nix flake check` runs the tests on the current TeX Live, and on the final ones of 2023, 2024 and 2025, against the same `.tlg` files.
 
-- Each past TeX Live comes from a nixpkgs input of the flake, pinned by commit.
+- Each final TeX Live comes from a nixpkgs input of the flake, pinned by commit.
 - ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
-- The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When it does, pin the year that it leaves behind in the same way.
+- The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When a year has its final TeX Live, pin it in the same way.
 
 ## Documentation
 

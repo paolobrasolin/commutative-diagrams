@@ -48,11 +48,28 @@
         "type": "github"
       }
     },
+    "nixpkgs-texlive-2025": {
+      "locked": {
+        "lastModified": 1776902174,
+        "narHash": "sha256-4xsk+ITLI0aQDrMej7MR9p9+trf5XgX9GPxBdcWknto=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9114a731a9c6b2b3bdf6865b7f6134bccc58afaf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9114a731a9c6b2b3bdf6865b7f6134bccc58afaf",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
         "nixpkgs-texlive-2023": "nixpkgs-texlive-2023",
         "nixpkgs-texlive-2024": "nixpkgs-texlive-2024",
+        "nixpkgs-texlive-2025": "nixpkgs-texlive-2025",
         "systems": "systems"
       }
     },
