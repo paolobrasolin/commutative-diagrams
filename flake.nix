@@ -345,6 +345,14 @@
           '';
         };
 
+        coverage = pkgs.writeShellApplication {
+          name = "commutative-diagrams-coverage";
+          runtimeInputs = [texlive];
+          text = ''
+            l3build check -c config-coverage "$@"
+          '';
+        };
+
         update-deps = pkgs.writeShellApplication {
           name = "commutative-diagrams-update-deps";
           runtimeInputs = [texlive pkgs.coreutils pkgs.gawk pkgs.ghostscript pkgs.gnugrep pkgs.gnused];
@@ -370,6 +378,11 @@
           type = "app";
           program = lib.getExe s.watch;
           meta.description = "Rebuild the manual whenever the sources change";
+        };
+        coverage = {
+          type = "app";
+          program = lib.getExe s.coverage;
+          meta.description = "Run the regression tests with probes, and list the code of the package that no test runs";
         };
         update-deps = {
           type = "app";

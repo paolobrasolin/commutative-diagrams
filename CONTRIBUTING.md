@@ -12,6 +12,7 @@ The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3
 | `l3build doc` | Build the manual, as `build/manual/commutative-diagrams-doc.pdf` |
 | `l3build check` | Run the regression tests with every flavour of TeX |
 | `l3build check -c config-latex -e pdftex` | Run them with one flavour only |
+| `nix run .#coverage` | Run the regression tests with probes, and list the code that no test runs |
 | `nix flake check` | Build everything and run all the checks |
 | `nix build .#ctan` | Build the zip to upload to CTAN |
 | `nix build` | Build the TeX Live package, for use with `texlive.withPackages` |
@@ -74,6 +75,24 @@ When you add a test or change what one logs, read the new log, then save it:
 - Each final TeX Live comes from a nixpkgs input of the flake, pinned by commit.
 - ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
 - The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When a year has its final TeX Live, pin it in the same way.
+
+`nix run .#coverage` shows which code of the package the tests run:
+
+1. It runs `l3build check -c config-coverage`, which runs the tests with LaTeX on LuaTeX, on a copy of the package with probes. `dev/coverage.lua` puts a probe in each macro, in each branch of a conditional, and in each key that has code or a style.
+2. It compares the logs with the `.tlg` files. Thus the check also shows that the probes change nothing.
+3. It lists the code that no test runs, with its library and its line in `src/`. It also writes the list to `build/test-config-coverage/coverage.txt`.
+
+The report also lists the code that it can't measure: the code for ConTeXt and for other engines, and the code that has no probe.
+
+To measure some tests only, give their names, as in `nix run .#coverage -- bapto`.
+
+When you add code, run `nix run .#coverage`, and add tests for the new code in the list. A test that runs code doesn't always check it: the test checks only what its log records.
+
+`nix flake check` runs the tests on the current TeX Live, and on the final ones of 2023 and 2024, against the same `.tlg` files.
+
+- Each past TeX Live comes from a nixpkgs input of the flake, pinned by commit.
+- ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
+- The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When it does, pin the year that it leaves behind in the same way.
 
 ## Documentation
 
