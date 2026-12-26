@@ -1,0 +1,292 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: kDMitra parses nothing
+============================================================
+[&X&X\\ X&&X\\ X&X&\\ ]
+'1-1':  options: ''  content: ''
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: ''
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: ''
+============================================================
+============================================================
+TEST 2: kDMitra parses only a space
+============================================================
+[&X&X\\ X& &X\\ X&X& \\ ]
+'1-1':  options: ''  content: ''
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: ''
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: ''
+============================================================
+============================================================
+TEST 3: kDMitra parses text
+============================================================
+[foo&X&X\\ X&foo&X\\ X&X&foo\\ ]
+'1-1':  options: ''  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: 'foo'
+============================================================
+============================================================
+TEST 4: kDMitra parses a space before text
+============================================================
+[foo&X&X\\ X& foo&X\\ X&X& foo\\ ]
+'1-1':  options: ''  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: 'foo'
+============================================================
+============================================================
+TEST 5: kDMitra parses a space after text
+============================================================
+[foo &X&X\\ X&foo &X\\ X&X&foo \\ ]
+'1-1':  options: ''  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: 'foo'
+============================================================
+============================================================
+TEST 6: kDMitra parses a space inside text
+============================================================
+[foo bar&X&X\\ X&foo bar&X\\ X&X&foo bar\\ ]
+'1-1':  options: ''  content: 'foo bar'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: 'foo bar'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: 'foo bar'
+============================================================
+============================================================
+TEST 7: kDMitra parses a macro
+============================================================
+[\FOO &X&X\\ X&\FOO &X\\ X&X&\FOO \\ ]
+'1-1':  options: ''  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: '\FOO '
+============================================================
+============================================================
+TEST 8: kDMitra parses a space before a macro
+============================================================
+[\FOO &X&X\\ X& \FOO &X\\ X&X& \FOO \\ ]
+'1-1':  options: ''  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: '\FOO '
+============================================================
+============================================================
+TEST 9: kDMitra parses a space after a macro
+============================================================
+[\FOO &X&X\\ X&\FOO &X\\ X&X&\FOO \\ ]
+'1-1':  options: ''  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: '\FOO '
+============================================================
+============================================================
+TEST 10: kDMitra parses two macros
+============================================================
+[\FOO \BAR &X&X\\ X&\FOO \BAR &X\\ X&X&\FOO \BAR \\ ]
+'1-1':  options: ''  content: '\FOO \BAR '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: '\FOO \BAR '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: '\FOO \BAR '
+============================================================
+============================================================
+TEST 11: kDMitra parses a space between two macros
+============================================================
+[\FOO \BAR &X&X\\ X&\FOO \BAR &X\\ X&X&\FOO \BAR \\ ]
+'1-1':  options: ''  content: '\FOO \BAR '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: ''  content: '\FOO \BAR '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: ''  content: '\FOO \BAR '
+============================================================
+============================================================
+TEST 12: kDMitra parses options
+============================================================
+[|[]|&X&X\\ X&|[]|&X\\ X&X&|[]|\\ ]
+'1-1':  options: '[]'  content: ''
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: ''
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: ''
+============================================================
+============================================================
+TEST 13: kDMitra parses a space before options
+============================================================
+[|[]|&X&X\\ X& |[]|&X\\ X&X& |[]|\\ ]
+'1-1':  options: '[]'  content: ''
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: ''
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: ''
+============================================================
+============================================================
+TEST 14: kDMitra parses a space after options
+============================================================
+[|[]| &X&X\\ X&|[]| &X\\ X&X&|[]| \\ ]
+'1-1':  options: '[]'  content: ''
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: ''
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: ''
+============================================================
+============================================================
+TEST 15: kDMitra parses options and text
+============================================================
+[|[]|foo&X&X\\ X&|[]|foo&X\\ X&X&|[]|foo\\ ]
+'1-1':  options: '[]'  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: 'foo'
+============================================================
+============================================================
+TEST 16: kDMitra parses a space before options and text
+============================================================
+[|[]|foo&X&X\\ X& |[]|foo&X\\ X&X& |[]|foo\\ ]
+'1-1':  options: '[]'  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: 'foo'
+============================================================
+============================================================
+TEST 17: kDMitra parses a space between options and text
+============================================================
+[|[]| foo&X&X\\ X&|[]| foo&X\\ X&X&|[]| foo\\ ]
+'1-1':  options: '[]'  content: 'foo'
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: 'foo'
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: 'foo'
+============================================================
+============================================================
+TEST 18: kDMitra parses options and a macro
+============================================================
+[|[]|\FOO &X&X\\ X&|[]|\FOO &X\\ X&X&|[]|\FOO \\ ]
+'1-1':  options: '[]'  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: '\FOO '
+============================================================
+============================================================
+TEST 19: kDMitra parses a space before options and a macro
+============================================================
+[|[]|\FOO &X&X\\ X& |[]|\FOO &X\\ X&X& |[]|\FOO \\ ]
+'1-1':  options: '[]'  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: '\FOO '
+============================================================
+============================================================
+TEST 20: kDMitra parses a space between options and a macro
+============================================================
+[|[]| \FOO &X&X\\ X&|[]| \FOO &X\\ X&X&|[]| \FOO \\ ]
+'1-1':  options: '[]'  content: '\FOO '
+'1-2':  options: ''  content: 'X'
+'1-3':  options: ''  content: 'X'
+'2-1':  options: ''  content: 'X'
+'2-2':  options: '[]'  content: '\FOO '
+'2-3':  options: ''  content: 'X'
+'3-1':  options: ''  content: 'X'
+'3-2':  options: ''  content: 'X'
+'3-3':  options: '[]'  content: '\FOO '
+============================================================
+============================================================
+TEST 21: kDMitra parses an option that TikZ does not know
+============================================================
+[|[foo]|X&X\\ ]
+ERROR: I do not know the key '/tikz/foo' and I am going to ignore it. Perhaps you misspelled it
+'1-1':  options: '[foo]'  content: 'X'
+'1-2':  options: ''  content: 'X'
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

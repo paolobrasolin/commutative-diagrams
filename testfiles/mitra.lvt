@@ -1,0 +1,62 @@
+% The parser of layouts: commutative-diagrams.mitra.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.mitra}
+
+% NOTE: the parser stops at undefined macros, so define the ones in the cells.
+\let\FOO\relax
+\let\BAR\relax
+
+% The library calls \kDDump three times in each cell, with its position, its options and its content. Log them in one line.
+% NOTE: each cell is a group, so the next one starts from this definition again.
+\def\kDDump#1{\def\kDDump##1{\def\kDDump####1{\TYPE{#1##1####1}}}}
+
+% \PARSE{<title>}{<code>}: draw a picture with \kDMitra{<code>}; and log the code and each cell, in a test of its own.
+\def\PARSE#1#2{%
+  \BEGINTEST{kDMitra parses #1}%
+  \TYPE{[\detokenize{#2}]}%
+  \setbox0\hbox{\tikz\kDMitra{#2};}%
+  \ENDTEST
+}
+
+\BODY
+
+\START
+
+% Each case has the same code in the cells 1-1, 2-2 and 3-3. TeX drops the spaces at the start of a line, where the first cell usually is, so here that cell never starts with a space.
+
+\PARSE{nothing}{&X&X\\ X&&X\\ X&X&\\ }
+\PARSE{only a space}{&X&X\\ X&  &X\\ X&X&  \\ }
+
+\PARSE{text}{foo&X&X\\ X&foo&X\\ X&X&foo\\ }
+\PARSE{a space before text}{foo&X&X\\ X&  foo&X\\ X&X&  foo\\ }
+\PARSE{a space after text}{foo  &X&X\\ X&foo  &X\\ X&X&foo  \\ }
+\PARSE{a space inside text}{foo  bar&X&X\\ X&foo  bar&X\\ X&X&foo  bar\\ }
+
+% NOTE: TeX drops the spaces after a macro too, so the third and the fifth case give the parser the same tokens as the first and the fourth.
+\PARSE{a macro}{\FOO&X&X\\ X&\FOO&X\\ X&X&\FOO\\ }
+\PARSE{a space before a macro}{\FOO&X&X\\ X&  \FOO&X\\ X&X&  \FOO\\ }
+\PARSE{a space after a macro}{\FOO  &X&X\\ X&\FOO  &X\\ X&X&\FOO  \\ }
+\PARSE{two macros}{\FOO\BAR&X&X\\ X&\FOO\BAR&X\\ X&X&\FOO\BAR\\ }
+\PARSE{a space between two macros}{\FOO  \BAR&X&X\\ X&\FOO  \BAR&X\\ X&X&\FOO  \BAR\\ }
+
+% NOTE: ConTeXt makes the bar active in the text. The option codi of a picture undoes that, but these tests use the parser alone.
+\ifdefined\contextversion \catcode`\|=12 \fi
+
+\PARSE{options}{|[]|&X&X\\ X&|[]|&X\\ X&X&|[]|\\ }
+\PARSE{a space before options}{|[]|&X&X\\ X&  |[]|&X\\ X&X&  |[]|\\ }
+\PARSE{a space after options}{|[]|  &X&X\\ X&|[]|  &X\\ X&X&|[]|  \\ }
+
+\PARSE{options and text}{|[]|foo&X&X\\ X&|[]|foo&X\\ X&X&|[]|foo\\ }
+\PARSE{a space before options and text}{|[]|foo&X&X\\ X&  |[]|foo&X\\ X&X&  |[]|foo\\ }
+\PARSE{a space between options and text}{|[]|  foo&X&X\\ X&|[]|  foo&X\\ X&X&|[]|  foo\\ }
+
+\PARSE{options and a macro}{|[]|\FOO&X&X\\ X&|[]|\FOO&X\\ X&X&|[]|\FOO\\ }
+\PARSE{a space before options and a macro}{|[]|\FOO&X&X\\ X&  |[]|\FOO&X\\ X&X&  |[]|\FOO\\ }
+\PARSE{a space between options and a macro}{|[]|  \FOO&X&X\\ X&|[]|  \FOO&X\\ X&X&|[]|  \FOO\\ }
+
+% NOTE: the error shows that the options of a cell reach TikZ.
+\LOGERRORS
+\PARSE{an option that TikZ does not know}{|[foo]|X&X\\ }
+
+\END
