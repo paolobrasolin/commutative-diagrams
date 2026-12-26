@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 # NOTE: this only builds and checks. The release workflow publishes.
-# NOTE: actions are pinned to commit SHAs, since tags can be moved to point at other code.
+# NOTE: actions are pinned to commit SHAs, since tags can be moved to point at other code; Dependabot keeps the pins up to date.
 jobs:
   build:
     strategy:

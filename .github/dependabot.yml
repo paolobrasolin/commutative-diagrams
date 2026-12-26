@@ -1,0 +1,24 @@
+version: 2
+# NOTE: pull requests target development, where the work happens: main only moves to releases. Dependabot reads this file from main, so the target applies once main has it.
+# NOTE: the gems are not here, since Dependabot would update Gemfile.lock without gemset.nix: run `nix run .#update-gems` instead.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: monthly
+    # NOTE: a single monthly pull request for all actions.
+    groups:
+      actions:
+        patterns:
+          - "*"
+  - package-ecosystem: nix
+    directory: /
+    target-branch: development
+    schedule:
+      interval: monthly
+    # NOTE: a single monthly pull request for all flake inputs, whose CI runs the features with the new TeX Live.
+    groups:
+      flake-inputs:
+        patterns:
+          - "*"
