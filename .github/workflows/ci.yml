@@ -50,8 +50,38 @@ jobs:
             cmp ctan-ubuntu-latest/commutative-diagrams-ctan.zip "$zip"
           done
 
+  # NOTE: the site follows the releases: it deploys when the release of a pushed tag is published. A run by hand deploys it too, from a tag to redeploy that release, or from a branch to deploy its development version.
+  # NOTE: a run by hand skips publish, and a skipped job skips the jobs that need it, unless their condition calls a status function: hence !cancelled(). That also turns off the default check that the needed jobs succeeded, so the condition checks their results. A skipped publish is enough only in a run by hand: after a push, it means that there is nothing to release, or that a job before it failed.
+  site:
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        with:
+          name: paolobrasolin
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      # NOTE: the checkout already has a site directory, holding the sources, so the built site goes to _site.
+      - run: |
+          nix build .#site --print-build-logs
+          cp -r --dereference result _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
   # NOTE: nothing is published unless CTAN validates the upload without warnings. After a failure the job can be rerun, but if the CTAN upload step itself failed, first check for CTAN's confirmation email: the upload may have gone through.
-  # NOTE: only a pushed tag publishes, never a run by hand.
+  # NOTE: only a pushed tag publishes, never a run by hand, which only deploys the site.
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: reproducibility
