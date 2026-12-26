@@ -32,7 +32,8 @@ Run `l3build` inside the development shell (`nix develop`, or direnv).
 | `l3build features pdflatex context` | Run them with some flavours only |
 | `l3build install` | Install the package in the TeX tree of the user |
 | `nix build .#ctan` | Build the zip to upload to CTAN |
-| `nix flake check` | Build everything and run the checks (not the features) |
+| `nix flake check` | Build everything and run all the checks, with the features |
+| `nix build .#checks.<system>.features-context` | Run the check of one flavour, on a system such as `x86_64-linux` |
 | `nix run .#update-gems` | Update `Gemfile.lock` and `gemset.nix` |
 | `nix fmt` | Format the Nix files |
 

@@ -149,42 +149,77 @@
           };
         };
 
-        checks = {
-          # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
-          with-packages =
-            pkgs.runCommand "commutative-diagrams-with-packages" {
-              nativeBuildInputs = [
-                ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams])).withPackages (_: [commutative-diagrams]))
-                pkgs.writableTmpDirAsHomeHook
-              ];
-            } ''
-              cat > test.tex <<'EOF'
-              \documentclass{article}
-              \usepackage{commutative-diagrams}
-              \begin{document}
-              \begin{codi}
-                \obj{ A & B \\ };
-                \mor A f:-> B;
-              \end{codi}
-              \end{document}
-              EOF
-              pdflatex -interaction=nonstopmode -halt-on-error test.tex
-              grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" test.log
+        # The checks that run the features on the TeX Live of a nixpkgs, one for each flavour of TeX.
+        featuresChecks = name: nixpkgsOfTeXLive: flavours: let
+          # NOTE: this leaves out the packages of the manual, so the features also check that the runtime list is complete.
+          texliveOfFeatures = nixpkgsOfTeXLive.legacyPackages.${system}.texliveInfraOnly.withPackages (
+            ps: map (name: ps.${name}) (runtimeTLPackages ++ devTLPackages)
+          );
+        in
+          lib.listToAttrs (map (flavour:
+            lib.nameValuePair "${name}-${flavour}" (
+              pkgs.runCommand "commutative-diagrams-${name}-${flavour}" {
+                src = lib.fileset.toSource {
+                  root = ./.;
+                  fileset = lib.fileset.unions [
+                    ./build.lua
+                    ./cucumber.yml
+                    ./features
+                    ./src
+                  ];
+                };
+                nativeBuildInputs = [texliveOfFeatures gems pkgs.writableTmpDirAsHomeHook];
+              } ''
+                cp -r $src/. .
+                chmod -R u+w .
+                # NOTE: Nix runs many checks at once and offers all the cores to each, so each takes four at most.
+                export PARALLEL_TEST_PROCESSORS=$((NIX_BUILD_CORES < 4 ? NIX_BUILD_CORES : 4))
+                l3build features ${flavour}
+                mkdir $out
+              ''
+            ))
+          flavours);
+
+        flavours = ["etex" "pdftex" "xetex" "luatex" "latex" "pdflatex" "xelatex" "lualatex" "context"];
+
+        checks =
+          featuresChecks "features" nixpkgs flavours
+          // {
+            # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
+            with-packages =
+              pkgs.runCommand "commutative-diagrams-with-packages" {
+                nativeBuildInputs = [
+                  ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams])).withPackages (_: [commutative-diagrams]))
+                  pkgs.writableTmpDirAsHomeHook
+                ];
+              } ''
+                cat > test.tex <<'EOF'
+                \documentclass{article}
+                \usepackage{commutative-diagrams}
+                \begin{document}
+                \begin{codi}
+                  \obj{ A & B \\ };
+                  \mor A f:-> B;
+                \end{codi}
+                \end{document}
+                EOF
+                pdflatex -interaction=nonstopmode -halt-on-error test.tex
+                grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" test.log
+                mkdir $out
+              '';
+
+            # NOTE: the flat upload and the TDS zip must hold the same files, with the version and the date filled in.
+            ctan-files = pkgs.runCommand "commutative-diagrams-ctan-files" {nativeBuildInputs = [pkgs.unzip];} ''
+              mkdir ctan tds
+              unzip -q ${ctan} -d ctan
+              unzip -q ctan/commutative-diagrams.tds.zip -d tds
+              (cd ctan/commutative-diagrams && find . -type f -printf '%f\n') | sort > flat
+              find tds -type f -printf '%f\n' | sort > nested
+              diff flat nested
+              if grep -rE '<(VERSION|DATE|YEAR)>' ctan tds; then exit 1; fi
               mkdir $out
             '';
-
-          # NOTE: the flat upload and the TDS zip must hold the same files, with the version and the date filled in.
-          ctan-files = pkgs.runCommand "commutative-diagrams-ctan-files" {nativeBuildInputs = [pkgs.unzip];} ''
-            mkdir ctan tds
-            unzip -q ${ctan} -d ctan
-            unzip -q ctan/commutative-diagrams.tds.zip -d tds
-            (cd ctan/commutative-diagrams && find . -type f -printf '%f\n') | sort > flat
-            find tds -type f -printf '%f\n' | sort > nested
-            diff flat nested
-            if grep -rE '<(VERSION|DATE|YEAR)>' ctan tds; then exit 1; fi
-            mkdir $out
-          '';
-        };
+          };
 
         # NOTE: the platform of the gems is always ruby, since gemset.nix only covers that one.
         update-gems = pkgs.writeShellApplication {
