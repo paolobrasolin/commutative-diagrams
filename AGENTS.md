@@ -40,7 +40,6 @@ Run `l3build` inside the development shell (`nix develop`, or direnv).
 - `l3build features` installs the package in `build/texmf` and points `TEXMFHOME` there, so it never uses the TeX tree of the user.
 - To run one feature, run `l3build features` first, then `TEXMFHOME=$PWD/build/texmf TEXMFVAR=$PWD/build/texmf-var FLAVOUR=pdflatex cucumber features/generic/velos/velos.feature`. After a change to `src/`, `l3build install --texmfhome $PWD/build/texmf` updates the package there.
 - The sources have `<VERSION>`, `<DATE>` and `<YEAR>` where `l3build tag` puts the real values. It edits the files in place, so run it only on a copy: `nix build .#ctan` does that.
-- Nothing uses the `Makefile` any more.
 
 ## Code Structure
 
