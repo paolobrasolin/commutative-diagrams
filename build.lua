@@ -78,6 +78,7 @@ target_list.features = {
 				errorlevel = run(currentdir, env .. "mtxrun --generate > " .. os_null)
 					+ run(currentdir, env .. "context --make > " .. os_null)
 				if errorlevel ~= 0 then
+					print("ConTeXt could not make its format: run `context --make` to see why")
 					return errorlevel
 				end
 			end
