@@ -264,14 +264,27 @@
             inherit site;
 
             # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
+            # NOTE: the regression tests read the package from their own folder, so only this check sees that every flavour of TeX finds it where it is installed.
             with-packages =
               pkgs.runCommand "commutative-diagrams-with-packages" {
                 nativeBuildInputs = [
-                  ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams])).withPackages (_: [commutative-diagrams]))
+                  ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams] ++ map (name: ps.${name}) devTLPackages)).withPackages (_: [commutative-diagrams]))
                   pkgs.writableTmpDirAsHomeHook
                 ];
               } ''
-                cat > test.tex <<'EOF'
+                cat > plain.tex <<'EOF'
+                \input commutative-diagrams
+                \codi
+                  \obj{ A & B \\ };
+                  \mor A f:-> B;
+                \endcodi
+                \bye
+                EOF
+                for tex in etex pdftex xetex luatex; do
+                  $tex -interaction=nonstopmode -halt-on-error plain.tex
+                done
+
+                cat > latex.tex <<'EOF'
                 \documentclass{article}
                 \usepackage{commutative-diagrams}
                 \begin{document}
@@ -281,8 +294,24 @@
                 \end{codi}
                 \end{document}
                 EOF
-                pdflatex -interaction=nonstopmode -halt-on-error test.tex
-                grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" test.log
+                for tex in latex pdflatex xelatex lualatex; do
+                  $tex -interaction=nonstopmode -halt-on-error latex.tex
+                  grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" latex.log
+                done
+
+                cat > context.tex <<'EOF'
+                \usemodule[commutative-diagrams]
+                \starttext
+                \startcodi
+                  \obj{ A & B \\ };
+                  \mor A f:-> B;
+                \stopcodi
+                \stoptext
+                EOF
+                mtxrun --generate > /dev/null
+                context --make > /dev/null
+                context --nonstopmode context.tex
+
                 mkdir $out
               '';
 

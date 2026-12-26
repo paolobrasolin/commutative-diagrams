@@ -67,6 +67,8 @@ Each test starts from `testfiles/support/cd-test.tex`, which gives one name to w
 
 The prefix `TBC:` in the title of a test marks behavior that is not yet confirmed as intended, or a test that may not check what it should. A comment above the test has the open question.
 
+The tests read the package from their own folder. So `nix flake check` also draws a diagram with the package as it is installed, with every flavour of TeX.
+
 When you add a test or change what one logs, read the new log, then save it:
 
 1. Run `l3build save -c config-tex <test>`. This writes the `.tlg` file that all the formats share.
