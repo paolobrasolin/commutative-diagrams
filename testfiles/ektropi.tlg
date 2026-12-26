@@ -1,0 +1,56 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: ektropi/add finds a key in the path, and passes its value
+============================================================
+\tikz [bar=\relax ]; -> []
+\tikz [bar=\HALT ]; -> [HALT]
+============================================================
+============================================================
+TEST 2: ektropi/add works on the keys after it
+============================================================
+\tikz [bar][/ektropi/add=/foo]; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+\tikz [bar, /ektropi/add=/foo]; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+\tikz [/ektropi/add=/foo, bar]; -> [path: '/foo/bar']
+============================================================
+============================================================
+TEST 3: TBC: ektropi/add works on the keys of the next list
+============================================================
+\tikz [/ektropi/add=/foo][bar]; -> []
+============================================================
+============================================================
+TEST 4: ektropi/add keeps the paths before it, and the last path comes first
+============================================================
+\tikz [/foo/bar]; -> [path: '/foo/bar']
+\tikz [/foo/baz]; -> [path: '/foo/baz']
+\tikz [/qux/baz]; -> [path: '/qux/baz']
+\tikz [/ektropi/.cd, add=/foo, add=/qux, /tikz/bar]; -> [path: '/foo/bar']
+\tikz [/ektropi/.cd, add=/foo, add=/qux, /tikz/baz]; -> [path: '/qux/baz']
+\tikz [/ektropi/.cd, add=/qux, add=/foo, /tikz/baz]; -> [path: '/foo/baz']
+============================================================
+============================================================
+TEST 5: ektropi/add does not hide the keys of TikZ
+============================================================
+\tikz [/tikz/foo]; -> [path: '/tikz/foo']
+\tikz [/quux/foo]; -> [path: '/quux/foo']
+\tikz [/ektropi/add=/quux, foo]; -> [path: '/tikz/foo']
+============================================================
+============================================================
+TEST 6: ektropi/restore works on the keys after it
+============================================================
+\tikz \node [/ektropi/add=/foo][bar]{}; -> [path: '/foo/bar']
+\tikz \node [/ektropi/add=/foo][bar][/ektropi/restore]{}; -> [path: '/foo/bar']
+\tikz \node [/ektropi/add=/foo][bar, /ektropi/restore]{}; -> [path: '/foo/bar']
+\tikz \node [/ektropi/add=/foo][/ektropi/restore, bar]{}; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+\tikz \node [/ektropi/add=/foo][/ektropi/restore][bar]{}; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+============================================================
+============================================================
+TEST 7: ektropi/restore does not hide the keys of TikZ
+============================================================
+\tikz \node [/ektropi/add=/quux][/tikz/foo]{}; -> [path: '/tikz/foo']
+\tikz \node [/ektropi/add=/quux][/quux/foo]{}; -> [path: '/quux/foo']
+\tikz \node [/ektropi/add=/quux][foo][/ektropi/restore]{}; -> [path: '/tikz/foo']
+\tikz \node [/ektropi/add=/quux][/ektropi/restore][foo]{}; -> [path: '/tikz/foo']
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

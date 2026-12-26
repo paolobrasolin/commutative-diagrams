@@ -1,0 +1,84 @@
+% Search paths for keys: commutative-diagrams.ektropi.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.ektropi}
+
+% \KEY{<path>}: define a key that logs its path when it runs.
+\def\KEY#1{%
+  \pgfkeys{#1/.ecode={\noexpand\TYPE{path: '\pgfkeyscurrentpath'}}}%
+}
+
+% \RUN{<code>}: draw a picture, and log its code with all that it logs, errors too, on one line.
+\def\RUN#1{%
+  \gdef\RESULT{}%
+  \setbox0\hbox{\def\TYPE##1{\xdef\RESULT{\RESULT##1}}#1}%
+  \TYPE{\detokenize{#1} -> [\RESULT]}%
+}
+
+\BODY
+\LOGERRORS
+
+\START
+
+\TEST{ektropi/add finds a key in the path, and passes its value}{
+  \pgfkeys{
+    /foo/bar/.code={#1},
+    /ektropi/add=/foo
+  }
+  \RUN{\tikz[bar=\relax];}
+  \RUN{\tikz[bar=\HALT];}
+}
+
+\TEST{ektropi/add works on the keys after it}{
+  \KEY{/foo/bar}
+  \RUN{\tikz[bar][/ektropi/add=/foo];}
+  \RUN{\tikz[bar, /ektropi/add=/foo];}
+  \RUN{\tikz[/ektropi/add=/foo, bar];}
+}
+
+% TBC: this passes even if ektropi/add adds no path. After \tikz, TikZ reads only one list of options. It typesets the second list as text, so `bar` never runs. The first case of the test above has a second list too, but its first list already makes the error. Should both cases use \node, which reads many lists?
+
+\TEST{TBC: ektropi/add works on the keys of the next list}{
+  \KEY{/foo/bar}
+  \RUN{\tikz[/ektropi/add=/foo][bar];}
+}
+
+\TEST{ektropi/add keeps the paths before it, and the last path comes first}{
+  \KEY{/foo/bar}
+  \KEY{/foo/baz}
+  \KEY{/qux/baz}
+  \RUN{\tikz[/foo/bar];}
+  \RUN{\tikz[/foo/baz];}
+  \RUN{\tikz[/qux/baz];}
+  \RUN{\tikz[/ektropi/.cd, add=/foo, add=/qux, /tikz/bar];}
+  \RUN{\tikz[/ektropi/.cd, add=/foo, add=/qux, /tikz/baz];}
+  \RUN{\tikz[/ektropi/.cd, add=/qux, add=/foo, /tikz/baz];}
+}
+
+\TEST{ektropi/add does not hide the keys of TikZ}{
+  \KEY{/tikz/foo}
+  \KEY{/quux/foo}
+  \RUN{\tikz[/tikz/foo];}
+  \RUN{\tikz[/quux/foo];}
+  \RUN{\tikz[/ektropi/add=/quux, foo];}
+}
+
+\TEST{ektropi/restore works on the keys after it}{
+  \KEY{/foo/bar}
+  \RUN{\tikz\node[/ektropi/add=/foo][bar]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][bar][/ektropi/restore]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][bar, /ektropi/restore]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/restore, bar]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/restore][bar]{};}
+}
+
+\TEST{ektropi/restore does not hide the keys of TikZ}{
+  \KEY{/tikz/foo}
+  \KEY{/quux/foo}
+  \RUN{\tikz\node[/ektropi/add=/quux][/tikz/foo]{};}
+  \RUN{\tikz\node[/ektropi/add=/quux][/quux/foo]{};}
+  \RUN{\tikz\node[/ektropi/add=/quux][foo][/ektropi/restore]{};}
+  \RUN{\tikz\node[/ektropi/add=/quux][/ektropi/restore][foo]{};}
+}
+
+\END
