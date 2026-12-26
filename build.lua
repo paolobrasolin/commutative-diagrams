@@ -55,6 +55,48 @@ function doc(names)
 end
 target_list.doc.func = doc
 
+-- `l3build features`: run the Cucumber features on the package, with every flavour of TeX or only with the ones named after the target.
+
+local flavours = { "etex", "pdftex", "xetex", "luatex", "latex", "pdflatex", "xelatex", "lualatex", "context" }
+
+target_list.features = {
+	desc = "Runs the Cucumber features",
+	func = function(names)
+		-- NOTE: TeX finds the package in a tree inside the build directory, so the features never use or change the tree of the user.
+		mkdir(builddir)
+		local texmfhome = abspath(builddir) .. "/texmf"
+		local errorlevel = install_files(texmfhome, false)
+		if errorlevel ~= 0 then
+			return errorlevel
+		end
+		local env = "TEXMFHOME='" .. texmfhome .. "' TEXMFVAR='" .. texmfhome .. "-var' "
+		local failed = {}
+		for _, flavour in ipairs(names or flavours) do
+			print("Running the features with " .. flavour)
+			-- NOTE: make the format and the file database of ConTeXt first, since the features run in parallel and would all make them at once.
+			if flavour == "context" then
+				errorlevel = run(currentdir, env .. "mtxrun --generate > " .. os_null)
+					+ run(currentdir, env .. "context --make > " .. os_null)
+				if errorlevel ~= 0 then
+					return errorlevel
+				end
+			end
+			errorlevel = run(
+				currentdir,
+				env .. "FLAVOUR=" .. flavour .. " parallel_cucumber --serialize-stdout -o \"--publish-quiet --format progress --tags 'not @flavours'\" features"
+			)
+			if errorlevel ~= 0 then
+				failed[#failed + 1] = flavour
+			end
+		end
+		if #failed > 0 then
+			print("The features failed with " .. table.concat(failed, ", "))
+			return 1
+		end
+		return 0
+	end,
+}
+
 -- Version and date
 
 tagfiles = { "src/*.sty", "src/*.tex", "doc/main.tex" }
