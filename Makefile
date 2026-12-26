@@ -1,3 +1,5 @@
+# NOTE: only the release and tests workflows still use this Makefile. For anything else, use l3build: see build.lua.
+
 PKG     = commutative-diagrams
 SHELL   = bash
 UTREE   = $(shell kpsewhich --var-value TEXMFHOME)
