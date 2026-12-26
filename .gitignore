@@ -2,6 +2,7 @@
 
 dist/
 build/
+/result*
 
 *.zip
 *.curlopt

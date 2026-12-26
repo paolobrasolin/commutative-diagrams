@@ -13,6 +13,16 @@
   }: let
     inherit (nixpkgs) lib;
 
+    # NOTE: bump this in the release commit, along with the changelog.
+    version = "1.2.0-dev";
+
+    # NOTE: the commit date stamps the package and seeds SOURCE_DATE_EPOCH, so each commit always yields the same artifacts.
+    date = lib.concatStringsSep "-" [
+      (builtins.substring 0 4 self.lastModifiedDate)
+      (builtins.substring 4 2 self.lastModifiedDate)
+      (builtins.substring 6 2 self.lastModifiedDate)
+    ];
+
     readTLPackagesList = filepath:
       lib.pipe filepath [
         builtins.readFile
@@ -38,9 +48,147 @@
         };
 
         formatter = pkgs.alejandra;
+
+        # The CTAN upload (out) and the TDS tree (tds), from a single l3build run.
+        ctan = pkgs.stdenvNoCC.mkDerivation {
+          pname = "commutative-diagrams-ctan";
+          inherit version;
+
+          outputs = ["out" "tds"];
+
+          src = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./build.lua
+              ./doc
+              ./src
+            ];
+          };
+
+          nativeBuildInputs = [
+            texlive
+            pkgs.ghostscript
+            pkgs.zip
+            pkgs.writableTmpDirAsHomeHook
+          ];
+
+          env = {
+            SOURCE_DATE_EPOCH = toString self.lastModified;
+            FORCE_SOURCE_DATE = "1";
+          };
+
+          dontConfigure = true;
+          dontFixup = true;
+
+          buildPhase = ''
+            runHook preBuild
+            l3build tag --date ${date} ${version}
+            l3build ctan
+            runHook postBuild
+          '';
+
+          # NOTE: l3build stamps zip entries with the current time, so we zip both trees again deterministically.
+          installPhase = ''
+            runHook preInstall
+
+            zipTree() {
+              find . -exec touch --no-dereference --date=@$SOURCE_DATE_EPOCH {} +
+              find . -type f | sed 's|^\./||' | LC_ALL=C sort | TZ=UTC zip -X -D -@ "$1"
+            }
+
+            cd build/distrib
+            rm tds/*.zip ctan/*.zip
+            chmod -R u=rwX,go=rX tds ctan
+            cp -r tds $tds
+            (cd tds && zipTree ../ctan/commutative-diagrams.tds.zip)
+            (cd ctan && zipTree ../ctan.zip)
+            mv ctan.zip $out
+
+            runHook postInstall
+          '';
+        };
+
+        # The package in the shape expected by texlive.withPackages.
+        commutative-diagrams = pkgs.stdenvNoCC.mkDerivation {
+          pname = "commutative-diagrams";
+          inherit version;
+
+          outputs = ["tex" "texdoc"];
+
+          # NOTE: multiple-outputs.sh fails if $out is not defined
+          preHook = ''
+            out="''${tex-}"
+          '';
+
+          dontUnpack = true;
+          dontBuild = true;
+
+          installPhase = ''
+            runHook preInstall
+            mkdir -p $tex $texdoc
+            cp -r --no-preserve=mode ${ctan.tds}/tex $tex/
+            cp -r --no-preserve=mode ${ctan.tds}/doc $texdoc/
+            runHook postInstall
+          '';
+
+          passthru.tlDeps = ps: map (name: ps.${name}) runtimeTLPackages;
+
+          meta = {
+            description = "Commutative diagrams for TeX";
+            homepage = "https://github.com/paolobrasolin/commutative-diagrams";
+            license = lib.licenses.mit;
+            platforms = lib.platforms.all;
+          };
+        };
+
+        checks = {
+          # NOTE: TeX Live already ships commutative-diagrams, so this checks our build replaces it; texliveBasic lacks pgf, so this also checks tlDeps.
+          with-packages =
+            pkgs.runCommand "commutative-diagrams-with-packages" {
+              nativeBuildInputs = [
+                ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams])).withPackages (_: [commutative-diagrams]))
+                pkgs.writableTmpDirAsHomeHook
+              ];
+            } ''
+              cat > test.tex <<'EOF'
+              \documentclass{article}
+              \usepackage{commutative-diagrams}
+              \begin{document}
+              \begin{codi}
+                \obj{ A & B \\ };
+                \mor A f:-> B;
+              \end{codi}
+              \end{document}
+              EOF
+              pdflatex -interaction=nonstopmode -halt-on-error test.tex
+              grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" test.log
+              mkdir $out
+            '';
+
+          # NOTE: the flat upload and the TDS zip must hold the same files, with the version and the date filled in.
+          ctan-files = pkgs.runCommand "commutative-diagrams-ctan-files" {nativeBuildInputs = [pkgs.unzip];} ''
+            mkdir ctan tds
+            unzip -q ${ctan} -d ctan
+            unzip -q ctan/commutative-diagrams.tds.zip -d tds
+            (cd ctan/commutative-diagrams && find . -type f -printf '%f\n') | sort > flat
+            find tds -type f -printf '%f\n' | sort > nested
+            diff flat nested
+            if grep -rE '<(VERSION|DATE|YEAR)>' ctan tds; then exit 1; fi
+            mkdir $out
+          '';
+        };
       }
     );
   in {
+    packages =
+      lib.mapAttrs (_: s: {
+        inherit (s) ctan commutative-diagrams;
+        default = s.commutative-diagrams;
+      })
+      perSystem;
+
+    checks = lib.mapAttrs (_: s: s.checks) perSystem;
+
     devShells = lib.mapAttrs (_: s: {default = s.devShell;}) perSystem;
     formatter = lib.mapAttrs (_: s: s.formatter) perSystem;
   };
