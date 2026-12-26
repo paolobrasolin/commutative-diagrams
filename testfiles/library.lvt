@@ -1,0 +1,28 @@
+% commutative-diagrams as a TikZ library: the option codi of a picture.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams}
+
+% \MACROS{<where>}: log whether \obj and \mor are the macros of commutative-diagrams.
+\def\MACROS#1{%
+  \TYPE{#1: \string\obj\space\ifx\obj\kDRammaObj yes\else no\fi, \string\mor\space\ifx\mor\kDRammaMor yes\else no\fi}%
+}
+
+\BODY
+
+\START
+
+% NOTE: \MACROS is after an empty line, so what follows the start of the environment is the same as when its body is empty.
+
+\TEST{tikzpicture with the option codi}{
+  \MACROS{before}
+  \setbox0\hbox{%
+    \INSIDE{tikzpicture}{[codi]}
+
+    \MACROS{inside}
+    \OUTSIDE{tikzpicture}%
+  }
+  \MACROS{after}
+}
+
+\END
