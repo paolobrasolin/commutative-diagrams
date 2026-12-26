@@ -1,0 +1,128 @@
+% The expansion and the replacement of characters in names: commutative-diagrams.katharizo.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.katharizo}
+
+% \CLEAN{<tokens>}: log a token list, and the string that the current settings make of it.
+\def\CLEAN#1{%
+  \def\OUTPUT{no output}%
+  \pgfqkeys{/katharizo}{
+    output/.store in=\OUTPUT,
+    input={#1}
+  }%
+  \TYPE{[\detokenize{#1}] -> [\OUTPUT]}%
+}
+
+% \EXPAND{<setting>}: log the string that this setting makes of \NOTEXPANDED.
+\def\EXPAND#1{%
+  \begingroup
+  \def\OUTPUT{no output}%
+  \pgfqkeys{/katharizo}{
+    output/.store in=\OUTPUT,
+    #1,
+    input=\NOTEXPANDED,
+  }%
+  \TYPE{#1: [\string\NOTEXPANDED] -> [\OUTPUT]}%
+  \endgroup
+}
+
+\BODY
+
+\START
+
+\TEST{expand, by default}{
+  \def\NOTEXPANDED{\EXPANDED}
+  \def\OUTPUT{no output}
+  \pgfqkeys{/katharizo}{
+    output/.store in=\OUTPUT,
+    input=\NOTEXPANDED,
+  }
+  \TYPE{no setting: [\string\NOTEXPANDED] -> [\OUTPUT]}
+}
+
+\TEST{expand, with each setting}{
+  \def\EXPANDEDONCE{FULLYEXPANDED}
+  \def\NOTEXPANDED{\EXPANDEDONCE}
+  \EXPAND{expand=none}
+  \EXPAND{expand=once}
+  \EXPAND{expand=full}
+}
+
+\TEST{replacements, by default}{
+  \CLEAN{A Z}
+  \CLEAN{(}
+  \CLEAN{)}
+  \CLEAN{,}
+  \CLEAN{.}
+  \CLEAN{:}
+  \CLEAN{\foo}
+  \CLEAN{_}
+}
+
+\TEST{replace charcode and replace character}{
+  \pgfqkeys{/katharizo}{
+    replace charcode=32 with {1},
+    replace character=( with {2},
+    replace character=) with {3},
+    replace charcode=44 with {4},
+    replace character=. with {5},
+    replace character=: with {6},
+    replace charcode=92 with {7},
+    replace character=_ with {8}
+  }
+  \CLEAN{A Z}
+  \CLEAN{(}
+  \CLEAN{)}
+  \CLEAN{,}
+  \CLEAN{.}
+  \CLEAN{:}
+  \CLEAN{\foo}
+  \CLEAN{_}
+}
+
+\TEST{remove character, charcode, characters and charcodes}{
+  \pgfqkeys{/katharizo}{
+    remove character=b,
+    remove characters=c,
+    remove characters=def,
+    remove characters=g h i,
+    remove charcode=66,
+    remove charcodes=67,
+    remove charcodes=68 69 70,
+  }
+  \CLEAN{a z}
+  \CLEAN{abz}
+  \CLEAN{acz}
+  \CLEAN{adefz}
+  \CLEAN{aghiz}
+  \CLEAN{ABZ}
+  \CLEAN{ACZ}
+  \CLEAN{ADEFZ}
+}
+
+% NOTE: TeX reads many spaces as one, and none after a control word, so some of these cases log the same line.
+% NOTE: pgfkeys trims the spaces around a value before the library gets it, even inside the braces.
+
+\TEST{spaces and control words}{
+  \CLEAN{}
+  \CLEAN{ }
+  \CLEAN{  }
+  \CLEAN{X}
+  \CLEAN{X }
+  \CLEAN{X  }
+  \CLEAN{ X}
+  \CLEAN{  X}
+  \CLEAN{XY}
+  \CLEAN{X Y}
+  \CLEAN{X  Y}
+  \CLEAN{\X}
+  \CLEAN{\X }
+  \CLEAN{\X  }
+  \CLEAN{ \X}
+  \CLEAN{  \X}
+  \CLEAN{\X\Y}
+  \CLEAN{\X \Y}
+  \CLEAN{\X  \Y}
+}
+
+\END
