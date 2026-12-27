@@ -1,0 +1,46 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: the package warns that it is only for the change to the new name
+============================================================
+kodi: this package is only a compatibility layer to help you migrate from 'kodi' to 'commutative-diagrams'. It is NOT intended for production use. Please solve all other warnings and then switch to 'commutative-diagrams'
+============================================================
+============================================================
+TEST 2: the environment kodi is the environment codi, with a warning
+============================================================
+Package kodi Warning: automatically remapped environment 'kodi' to environment 'codi'. Please switch to the latter on input line ....
+X: node
+============================================================
+============================================================
+TEST 3: the key kodi of pictures is the key codi, with a warning
+============================================================
+Package kodi Warning: automatically remapped key '/tikz/kodi' to key '/tikz/codi'. Please switch to the latter on input line ....
+X: node
+============================================================
+============================================================
+TEST 4: a key /kD/... becomes /codi/..., with a warning
+============================================================
+Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'. Please switch to the latter on input line ....
+test: [value]
+Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'. Please switch to the latter on input line ....
+test: [default]
+============================================================
+============================================================
+TEST 5: BUG: a key /kD/... with a comma in its value
+============================================================
+Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'. Please switch to the latter on input line ....
+test: [a]
+b runs
+============================================================
+============================================================
+TEST 6: the other unknown keys are errors, as without kodi
+============================================================
+ERROR: I do not know the key '/other/test', to which you passed 'value', and I am going to ignore it. Perhaps you misspelled it
+ERROR: I do not know the key '/other/test' and I am going to ignore it. Perhaps you misspelled it
+============================================================
+============================================================
+TEST 7: BUG: an unknown key with one name
+============================================================
+============================================================
+***************
+Compilation 1 of test file completed with exit status 1

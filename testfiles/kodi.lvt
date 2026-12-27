@@ -1,0 +1,60 @@
+% The old name of the package: kodi.sty. It is for LaTeX only.
+\input cd-test.tex\relax
+
+% NOTE: the package warns while it loads, before the part of the log that the tests compare. So keep the warning for later.
+\let\REALWARNING\PackageWarningNoLine
+\def\PackageWarningNoLine#1#2{\gdef\WARNING{#1: #2}}
+\USE{kodi}
+\let\PackageWarningNoLine\REALWARNING
+
+\BODY
+\LOGERRORS
+
+\START
+
+\TEST{the package warns that it is only for the change to the new name}{
+  \TYPE{\WARNING}
+}
+
+\TEST{the environment kodi is the environment codi, with a warning}{
+  \setbox0\hbox{\begin{kodi}[square=30pt]\obj {X & Y \\};\end{kodi}}
+  \NODE{X}
+}
+
+\TEST{the key kodi of pictures is the key codi, with a warning}{
+  \FORGET{X}
+  \setbox0\hbox{\begin{tikzpicture}[kodi]\obj {X};\end{tikzpicture}}
+  \NODE{X}
+}
+
+\TEST{a key /kD/... becomes /codi/..., with a warning}{
+  \pgfkeys{/codi/test/.code={\TYPE{test: [\detokenize{#1}]}}, /codi/test/.default=default}
+  \pgfkeys{/kD/test=value}
+  \pgfkeys{/kD/test}
+}
+
+% BUG: a value with a comma loses its braces, so only what comes before the comma gets to the key, and the rest becomes another key. The key must get the whole value. See issue #57.
+
+\TEST{BUG: a key /kD/... with a comma in its value}{
+  \pgfkeys{/codi/test/.code={\TYPE{test: [\detokenize{#1}]}}, /b/.code={\TYPE{b runs}}}
+  \pgfkeys{/kD/test={a, /b}}
+}
+
+\TEST{the other unknown keys are errors, as without kodi}{
+  \pgfkeys{/other/test=value}
+  \pgfkeys{/other/test}
+}
+
+% BUG: this is a TeX error, `Paragraph ended before \pgfkeysisdescendantof@impl was complete`. It must be the usual error for an unknown key. See issue #57.
+% NOTE: TeX quotes more or less of its input in this error, so leave it out. The exit status still records it, since the other errors here are only logged.
+
+\BEGINTEST{BUG: an unknown key with one name}
+\OMIT
+\pgfkeys{/other}
+
+\TIMO
+\ENDTEST
+
+% NOTE: this error also leaves some conditionals open, and the number of them changes between versions of LaTeX.
+\OMIT
+\END

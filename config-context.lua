@@ -13,5 +13,5 @@ function checkinit_hook()
 	return errorlevel
 end
 
--- NOTE: this is for LaTeX only.
-excludetests = { "mandyas-sizes" }
+-- NOTE: these are for LaTeX only.
+excludetests = { "kodi", "mandyas-sizes" }
