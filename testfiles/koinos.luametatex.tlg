@@ -84,14 +84,24 @@ TEST 10: kDFetchOptAndGrpThen reads options and a group, up to a semicolon
 \relax {foo}; -> [] [foo]
 \relax {\foo }; -> [] [\foo ]
 \relax {{}}; -> [] [{}]
+\relax {foo}{bar}; -> [{foo}] [bar]
+\relax foo{bar}baz{qux}; -> [foo{bar}baz] [qux]
+\relax {foo} ; -> [] [foo]
+\relax {foo} {bar} ; -> [{foo}] [bar]
 ============================================================
 ============================================================
 TEST 11: kDFetchOptAndGrpThen runs the macro
 ============================================================
 HALT
+HALT
 ============================================================
 ============================================================
-TEST 12: kDTrimLeadingSpace
+TEST 12: kDFetchOptAndGrpThen gobbles the semicolon before it runs the macro
+============================================================
+next: [X]
+============================================================
+============================================================
+TEST 13: kDTrimLeadingSpace
 ============================================================
 [] -> []
 [ ] -> []
@@ -102,9 +112,13 @@ TEST 12: kDTrimLeadingSpace
 [\foo ] -> [\foo ]
 [ \foo ] -> [\foo ]
 [ \foo ] -> [\foo ]
+[{foo}] -> [foo]
+[ {foo}] -> [foo]
+[{foo}bar] -> [{foo}bar]
+[ {foo}bar] -> [{foo}bar]
 ============================================================
 ============================================================
-TEST 13: kDTrimTrailingSpace
+TEST 14: kDTrimTrailingSpace
 ============================================================
 [] -> []
 [ ] -> []
@@ -115,6 +129,9 @@ TEST 13: kDTrimTrailingSpace
 [\foo ] -> [\foo ]
 [\foo ] -> [\foo ]
 [\foo ] -> [\foo ]
+[foo bar] -> [foo bar]
+[foo bar ] -> [foo bar]
+[] -> []
 ============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

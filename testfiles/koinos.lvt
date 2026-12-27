@@ -135,10 +135,20 @@
   \FETCH{\relax{foo};}
   \FETCH{\relax{\foo};}
   \FETCH{\relax{{}};}
+  \FETCH{\relax{foo}{bar};}
+  \FETCH{\relax foo{bar}baz{qux};}
+  \FETCH{\relax{foo} ;}
+  \FETCH{\relax{foo} {bar} ;}
 }
 
 \TEST{kDFetchOptAndGrpThen runs the macro}{
   \kDFetchOptAndGrpThen\HALT{};
+  \kDFetchOptAndGrpThen\HALT{foo}{bar}{baz};
+}
+
+\TEST{kDFetchOptAndGrpThen gobbles the semicolon before it runs the macro}{
+  \def\NEXT#1{\TYPE{next: [\detokenize{#1}]}}
+  \kDFetchOptAndGrpThen\NEXT{foo};X
 }
 
 \TEST{kDTrimLeadingSpace}{
@@ -151,6 +161,10 @@
   \TRIM\kDTrimLeadingSpace{\foo}
   \TRIM\kDTrimLeadingSpace{ \foo}
   \TRIM\kDTrimLeadingSpace{  \foo}
+  \TRIM\kDTrimLeadingSpace{{foo}}
+  \TRIM\kDTrimLeadingSpace{ {foo}}
+  \TRIM\kDTrimLeadingSpace{{foo}bar}
+  \TRIM\kDTrimLeadingSpace{ {foo}bar}
 }
 
 % NOTE: it needs all the macros in the token list to be defined: koinos-undefined.lvt has one that is not.
@@ -166,6 +180,9 @@
   \TRIM\kDTrimTrailingSpace{\foo}
   \TRIM\kDTrimTrailingSpace{\foo }
   \TRIM\kDTrimTrailingSpace{\foo  }
+  \TRIM\kDTrimTrailingSpace{foo bar}
+  \TRIM\kDTrimTrailingSpace{foo bar }
+  \TRIM\kDTrimTrailingSpace{}
 }
 
 \END
