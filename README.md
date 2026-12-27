@@ -15,9 +15,11 @@ A TikZ library that draws commutative diagrams in LaTeX, plain TeX and ConTeXt.
 
 Try it on the [project site](https://paolobrasolin.github.io/commutative-diagrams/): its examples compile in your browser.
 
-:warning: **Were you looking for `CoDi: Commutative Diagrams for TeX`, or `koDi: kommutative Diagramme für TeX`?**
-You're in the right place: they're the same library, which now goes only by the name of its package.
-We got your back: the `codi` environment and the `/codi/...` keys still work, and `\usepackage{kodi}` is still supported and will produce warning messages to help you migrate. :heart:
+> [!NOTE]
+> **Were you looking for `CoDi: Commutative Diagrams for TeX`, or `koDi: kommutative Diagramme für TeX`?**
+>
+> You're in the right place: they're the same library, which now goes only by the name of its package.
+> We got your back: the `codi` environment and the `/codi/...` keys still work, and `\usepackage{kodi}` is still supported and will produce warning messages to help you migrate. :heart:
 
 ## Installation
 
