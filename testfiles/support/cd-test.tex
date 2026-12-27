@@ -14,7 +14,8 @@
 
 \ifdefined\contextversion
   \def\USE#1{\usemodule[#1]}
-  \let\BODY\starttext
+  % NOTE: the other formats start with a font of 10pt, so the lengths in em and ex are the same.
+  \def\BODY{\starttext\switchtobodyfont[10pt]}
   \def\INSIDE#1#2{\csname start#1\endcsname#2}
   \def\OUTSIDE#1{\csname stop#1\endcsname}
   % NOTE: ConTeXt adds the source of the test to the error, in a form that changes between versions, so leave the error out: the exit status still records that there was one.
@@ -72,6 +73,73 @@
 % \FORGET{<name>}: forget the node with this name. TikZ remembers the names of nodes across pictures and groups, so do this between cases that use the same names.
 \gdef\FORGET#1{%
   \global\expandafter\let\csname pgf@sh@ns@\detokenize{#1}\endcsname\relax
+}
+
+% NOTE: the logs of drawings must be the same with all the fonts, so give the nodes contents of a fixed size, as in \def\A{\BOX{10pt}{8pt}{2pt}}. The name of the node is then A.
+
+% \BOX{<width>}{<height>}{<depth>}: a box to use as the content of a node.
+\gdef\BOX#1#2#3{\vrule width #1 height #2 depth #3\relax}
+
+% \ROUND{<length>}: expand to a length in points, with one digit after the point. The engines differ in the other digits.
+\gdef\ROUND#1{\expandafter\ROUNDSIGN\expandafter{\number\numexpr\dimexpr#1\relax*10/65536\relax}}
+\gdef\ROUNDSIGN#1{\ifnum#1<0 -\expandafter\ROUNDTENTHS\expandafter{\number-#1}\else\ROUNDTENTHS{#1}\fi}
+\gdef\ROUNDTENTHS#1{\number\numexpr(2*#1-9)/20\relax.\number\numexpr#1-10*((2*#1-9)/20)\relax}
+
+% \POINT{<x>}{<y>}: expand to a rounded point.
+\gdef\POINT#1#2{(\ROUND{#1},\ROUND{#2})}
+\gdef\ORIGIN{(0.0,0.0)}
+
+% \ANCHORS{<name>}{<anchors>}: log the shape of a node, and where these anchors are.
+\gdef\ANCHORS#1#2{%
+  \begingroup
+  \edef\LINE{\detokenize{#1}: \csname pgf@sh@ns@\detokenize{#1}\endcsname}%
+  \def\ANCHOR##1{\pgfpointanchor{#1}{##1}\edef\LINE{\LINE, ##1 \POINT{\pgf@x}{\pgf@y}}}%
+  \pgfkeys{/ANCHOR/.code=\ANCHOR{##1}, /ANCHOR/.list={#2}}%
+  \TYPE{\LINE}%
+  \endgroup
+}
+
+% \SHAPE{<name>}: log the shape of a node, where it is, and its size.
+\gdef\SHAPE#1{\ANCHORS{#1}{center, base, south west, north east}}
+
+% \LOGPATHS: from here on, in a group, log each path that a picture draws, instead of drawing it. This replaces the commands that pgf gives to its drivers, so it is the same for all of them. Nodes with no border have no path: use \SHAPE.
+\gdef\LOGPATHS{%
+  \gdef\PATH{}%
+  \gdef\SHIFT{}%
+  \gdef\SHIFTS{}%
+  \def\WIDTH{0.4}%
+  \def\STYLE{}%
+  \def\USEPATH##1{\TYPE{##1\PATH\SHIFT, width \WIDTH\STYLE}\gdef\PATH{}}%
+  \def\pgfsys@moveto##1##2{\xdef\PATH{\PATH\space\POINT{##1}{##2}}}%
+  \def\pgfsys@lineto##1##2{\xdef\PATH{\PATH\space-- \POINT{##1}{##2}}}%
+  \def\pgfsys@curveto##1##2##3##4##5##6{\xdef\PATH{\PATH\space.. \POINT{##1}{##2} \POINT{##3}{##4} .. \POINT{##5}{##6}}}%
+  \def\pgfsys@rect##1##2##3##4{\xdef\PATH{\PATH\space\POINT{##1}{##2} rectangle +\POINT{##3}{##4}}}%
+  \def\pgfsys@closepath{\xdef\PATH{\PATH\space-- cycle}}%
+  \def\pgfsys@stroke{\USEPATH{stroke}}%
+  \def\pgfsys@fill{\USEPATH{fill}}%
+  \def\pgfsys@fillstroke{\USEPATH{fill and stroke}}%
+  \def\pgfsys@clipnext{}%
+  \def\pgfsys@discardpath{\gdef\PATH{}}%
+  \def\pgfsys@setlinewidth##1{\edef\WIDTH{\ROUND{##1}}}%
+  \def\pgfsys@setdash##1##2{\edef\STYLE{\STYLE, dash {##1}}}%
+  % NOTE: pgf shifts the canvas in a group of TeX, and undoes that at the end of its own scope. So \SHIFT is global, and \SHIFTS has the ones of the outer scopes.
+  \def\pgfsys@beginscope{\xdef\SHIFTS{{\SHIFT}\SHIFTS}}%
+  \def\pgfsys@endscope{\ifx\SHIFTS\empty\else\expandafter\ENDSHIFT\SHIFTS\relax\fi}%
+  \def\pgfsys@transformcm##1##2##3##4##5##6{%
+    \edef\BY{\POINT{##5}{##6}}%
+    \ifx\BY\ORIGIN\else\xdef\SHIFT{\SHIFT, shifted by \BY}\fi
+  }%
+  \let\STROKECOLOR\pgfsetstrokecolor
+  \def\pgfsetstrokecolor##1{\edef\STYLE{\STYLE, stroke ##1}\STROKECOLOR{##1}}%
+  \let\FILLCOLOR\pgfsetfillcolor
+  \def\pgfsetfillcolor##1{\edef\STYLE{\STYLE, fill ##1}\FILLCOLOR{##1}}%
+}
+\gdef\ENDSHIFT#1#2\relax{\gdef\SHIFT{#1}\gdef\SHIFTS{#2}}
+
+% \DRAW{<options>}{<code>}: draw a diagram, and log its options, its paths and what the code logs. The test must load commutative-diagrams.
+\gdef\DRAW#1#2{%
+  \TYPE{[\detokenize{#1}]}%
+  \setbox0\hbox{\LOGPATHS\INSIDE{codi}{[#1]}#2\OUTSIDE{codi}}%
 }
 
 \endgroup

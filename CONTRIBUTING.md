@@ -59,9 +59,21 @@ The regression tests in `testfiles/` record what the package does. `l3build chec
 
 To run one test with one flavour, name all three: `l3build check -c config-latex -e pdftex koinos`.
 
-Each test starts from `testfiles/support/cd-test.tex`, which gives one name to what each format writes in its own way. A library has one test, which loads that library alone. A test that makes a TeX error has a file of its own, since ConTeXt stops at the error.
+Each test starts from `testfiles/support/cd-test.tex`, which gives one name to what each format writes in its own way. The tests have the names of the libraries:
 
-The prefix `TBC:` in the title of a test marks behavior that is not yet confirmed as intended, or a test that may not check what it should. A comment above the test has the open question.
+- The tests of a parser, such as `mitra` or `velos-chains`, load that library alone.
+- The tests of `ramma` and `mandyas` that draw, `diagrams` and `mandyas-*`, load the whole package.
+- A test that makes a TeX error has a file of its own, since ConTeXt stops at the error.
+- `kodi` and `mandyas-sizes` run with LaTeX only, so the other configurations exclude them. Save their logs with `-c config-latex`.
+
+A test can log what a diagram draws: `\DRAW` logs the paths, and `\SHAPE` the shape, the place and the size of a node. These logs must be the same with all the flavours, but their fonts are different. So give the nodes contents of a fixed size, with `\BOX`.
+
+Two prefixes in the title of a test mark behavior that is not final:
+
+- `BUG:` marks behavior that is known to be wrong. A comment above the test says what must occur instead.
+- `TBC:` marks behavior that is not yet confirmed as intended, or a test that may not check what it should. A comment above the test has the open question.
+
+When you fix the bug or make the decision, remove the prefix and update the `.tlg` files.
 
 The tests read the package from their own folder. So `nix flake check` also draws a diagram with the package as it is installed, with every flavour of TeX.
 
