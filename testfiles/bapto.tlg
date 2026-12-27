@@ -36,5 +36,38 @@ overwrite=false: alias=foo, /bapto/input=bar -> foo: node, bar: no node
 overwrite=false: /bapto/input=bar, name=foo -> foo: node, bar: no node
 overwrite=false: /bapto/input=bar, alias=foo -> foo: node, bar: node
 ============================================================
+============================================================
+TEST 5: the last behaviour counts
+============================================================
+overwrite=alias, overwrite=false: name=foo, /bapto/input=bar -> foo: node, bar: no node
+overwrite=alias, overwrite=true: name=foo, /bapto/input=bar -> foo: no node, bar: node
+overwrite=true, overwrite=alias: name=foo, /bapto/input=bar -> foo: node, bar: node
+============================================================
+============================================================
+TEST 6: the output gets each new name
+============================================================
+false: /bapto/input=bar
+  trigger: [bar]
+  output: [bar]
+alias: /bapto/input=bar
+  trigger: [bar]
+  output: [bar]
+true: /bapto/input=bar
+  trigger: [bar]
+  output: [bar]
+false: name=foo, /bapto/input=bar
+============================================================
+============================================================
+TEST 7: without an output, nothing happens
+============================================================
+overwrite=true: /bapto/input=bar -> foo: no node, bar: node
+============================================================
+============================================================
+TEST 8: an empty name does nothing
+============================================================
+false: /bapto/input=
+alias: /bapto/input=
+true: /bapto/input=
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

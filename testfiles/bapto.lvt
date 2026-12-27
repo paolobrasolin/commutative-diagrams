@@ -57,4 +57,41 @@
   \LABEL{overwrite=false}{/bapto/input=bar, alias=foo}
 }
 
+\TEST{the last behaviour counts}{
+  \LABEL{overwrite=alias, overwrite=false}{name=foo, /bapto/input=bar}
+  \LABEL{overwrite=alias, overwrite=true}{name=foo, /bapto/input=bar}
+  \LABEL{overwrite=true, overwrite=alias}{name=foo, /bapto/input=bar}
+}
+
+% \STAGES{<behaviour>}{<options>}: log what the trigger and the output of bapto get from a node with these options.
+\def\STAGES#1#2{%
+  \begingroup
+  \pgfkeys{
+    /bapto/overwrite=#1,
+    /bapto/trigger/.code={\TYPE{\space\space trigger: [##1]}\pgfkeys{/bapto/dispatcher={##1}}},
+    /bapto/output/.code={\TYPE{\space\space output: [##1]}}
+  }%
+  \TYPE{#1: \detokenize{#2}}%
+  \setbox0\hbox{\tikz\node[#2]{};}%
+  \endgroup
+}
+
+\TEST{the output gets each new name}{
+  \STAGES{false}{/bapto/input=bar}
+  \STAGES{alias}{/bapto/input=bar}
+  \STAGES{true}{/bapto/input=bar}
+  \STAGES{false}{name=foo, /bapto/input=bar}
+}
+
+\TEST{without an output, nothing happens}{
+  \LOGERRORS
+  \LABEL{overwrite=true}{/bapto/input=bar}
+}
+
+\TEST{an empty name does nothing}{
+  \STAGES{false}{/bapto/input=}
+  \STAGES{alias}{/bapto/input=}
+  \STAGES{true}{/bapto/input=}
+}
+
 \END
