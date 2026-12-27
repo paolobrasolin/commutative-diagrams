@@ -81,4 +81,14 @@
   \RUN{\tikz\node[/ektropi/add=/quux][/ektropi/restore][foo]{};}
 }
 
+\TEST{ektropi/add works on the keys of the next lists, and ektropi/restore forgets all the paths before it}{
+  \KEY{/foo/bar}
+  \KEY{/foo/baz}
+  \KEY{/qux/baz}
+  \RUN{\tikz\node[/ektropi/add=/foo][bar][bar]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/add=/qux][/ektropi/restore][bar]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][baz]{};}
+  \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][bar]{};}
+}
+
 \END

@@ -52,5 +52,13 @@ TEST 7: ektropi/restore does not hide the keys of TikZ
 \tikz \node [/ektropi/add=/quux][foo][/ektropi/restore]{}; -> [path: '/tikz/foo']
 \tikz \node [/ektropi/add=/quux][/ektropi/restore][foo]{}; -> [path: '/tikz/foo']
 ============================================================
+============================================================
+TEST 8: ektropi/add works on the keys of the next lists, and ektropi/restore forgets all the paths before it
+============================================================
+\tikz \node [/ektropi/add=/foo][bar][bar]{}; -> [path: '/foo/bar'path: '/foo/bar']
+\tikz \node [/ektropi/add=/foo][/ektropi/add=/qux][/ektropi/restore][bar]{}; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+\tikz \node [/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][baz]{}; -> [path: '/qux/baz']
+\tikz \node [/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][bar]{}; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0
