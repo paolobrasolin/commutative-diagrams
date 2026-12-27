@@ -1,0 +1,70 @@
+% The styles of arrows and labels: commutative-diagrams.mandyas.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+% NOTE: this formula has another width in each style, so its node shows the style of the formula.
+\def\STYLES{\mathchoice{\BOX{40pt}{4pt}{0pt}}{\BOX{30pt}{4pt}{0pt}}{\BOX{20pt}{4pt}{0pt}}{\BOX{10pt}{4pt}{0pt}}}
+
+\BODY
+
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
+
+\START
+
+\TEST{an arrow has the tip stealth}{
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A -> B; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A - B; }
+}
+
+\TEST{crossing over draws a wide white line under an arrow}{
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [->, crossing over] B; }
+  \DRAW{square=60pt}{
+    \pgfkeys{/codi/arrows/crossing over/clearance=3pt, /codi/arrows/crossing over/color=black}
+    \obj {\A & \B \\};
+    \mor A [->, crossing over] B;
+  }
+}
+
+\TEST{slide moves an arrow forward, and shove to its right}{
+  \DRAW{square=60pt}{
+    \obj {\A & \B \\ \B\B & \A\A \\};
+    \mor A [slide=5pt] B;
+    \mor A [slide=-5pt] B;
+    \mor A [shove=5pt] B;
+    \mor A [shove=-5pt] B;
+    \mor A [slide=5pt] (A A);
+    \mor A [shove=5pt] (A A);
+  }
+}
+
+\TEST{the objects are formulas in text style, and the labels in script style}{
+  \DRAW{square=60pt}{
+    \obj {\A & \B & \STYLES \\};
+    \SHAPE{STYLES}
+    \FORGET{STYLES}
+    \mor A \STYLES:-> B;
+    \SHAPE{STYLES}
+  }
+}
+
+\TEST{a label is next to its arrow, and mid puts it over the arrow}{
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A \f:- B; \SHAPE{f} }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A ["\f", swap]:- B; \SHAPE{f} }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor [mid] A \f:- B; \SHAPE{f} }
+}
+
+\TEST{every layout, every object, every arrow and every label add to the styles}{
+  \DRAW{square=60pt, /codi/every object/.append style={draw}, /codi/every arrow/.append style={dashed}, /codi/every label/.append style={draw=red}}{
+    \obj {\A & \B \\};
+    \mor A \f:- B;
+  }
+  \DRAW{/codi/every layout/.append style={square=30pt}}{ \obj {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+}
+
+\END

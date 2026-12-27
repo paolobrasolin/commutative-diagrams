@@ -1,0 +1,68 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: an arrow has the tip stealth
+============================================================
+[square=60pt]
+fill (2.0,0.0) -- (-1.2,1.6) -- (0.0,0.0) -- (-1.2,-1.6), width 0.4
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
+============================================================
+============================================================
+TEST 2: crossing over draws a wide white line under an arrow
+============================================================
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 2.0, stroke white
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 3.0, stroke black
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+============================================================
+============================================================
+TEST 3: slide moves an arrow forward, and shove to its right
+============================================================
+[square=60pt]
+stroke (-16.5,30.5) -- (21.5,30.5), shifted by (5.0,0.0), width 0.4
+stroke (-16.5,30.5) -- (21.5,30.5), shifted by (-5.0,0.0), width 0.4
+stroke (-16.5,30.5) -- (21.5,30.5), shifted by (0.0,-5.0), width 0.4
+stroke (-16.5,30.5) -- (21.5,30.5), shifted by (0.0,5.0), width 0.4
+stroke (-19.0,24.5) -- (26.0,-20.5), shifted by (3.5,-3.5), width 0.4
+stroke (-19.0,24.5) -- (26.0,-20.5), shifted by (-3.5,-3.5), width 0.4
+============================================================
+============================================================
+TEST 4: the objects are formulas in text style, and the labels in script style
+============================================================
+[square=60pt]
+STYLES: codi baseline centered rectangle, center (55.0,0.5), base (55.0,-2.0), south west (36.5,-5.5), north east (73.5,5.5)
+stroke (-56.5,0.5) -- (-20.5,0.5), width 0.4
+STYLES: rectangle, center (-37.5,4.7), base (-37.5,2.7), south west (-49.7,0.5), north east (-25.3,8.9)
+============================================================
+============================================================
+TEST 5: a label is next to its arrow, and mid puts it over the arrow
+============================================================
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
+f: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-10.2,0.5), north east (0.2,8.9)
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
+f: rectangle, center (-5.0,-3.7), base (-5.0,-5.7), south west (-10.2,-7.9), north east (0.2,0.5)
+[square=60pt]
+fill (0.0,0.5) .. (0.0,3.3) (-2.2,5.5) .. (-5.0,5.5) .. (-7.8,5.5) (-10.0,3.3) .. (-10.0,0.5) .. (-10.0,-2.3) (-7.8,-4.5) .. (-5.0,-4.5) .. (-2.2,-4.5) (0.0,-2.3) .. (0.0,0.5) -- cycle (-5.0,0.5), width 0.4, fill white, fill white
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
+f: circle, center (-5.0,0.5), base (-5.0,-1.5), south west (-8.7,-3.2), north east (-1.3,4.2)
+============================================================
+============================================================
+TEST 6: every layout, every object, every arrow and every label add to the styles
+============================================================
+[square=60pt, /codi/every object/.append style={draw}, /codi/every arrow/.append style={dashed}, /codi/every label/.append style={draw=red}]
+stroke (-8.3,-3.3) rectangle +(16.7,14.7), width 0.4
+stroke (-13.3,-7.3) rectangle +(26.7,18.7), width 0.4
+stroke (-10.0,0.7) rectangle +(10.0,8.0), width 0.4, stroke red, stroke red
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4, dash {3.0pt,3.0pt}
+[/codi/every layout/.append style={square=30pt}]
+A: codi baseline centered rectangle, center (-17.5,0.5), base (-17.5,-2.0), south west (-26.0,-5.5), north east (-9.0,9.5)
+B: codi baseline centered rectangle, center (12.5,0.5), base (12.5,-2.0), south west (-1.0,-9.5), north east (26.0,9.5)
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

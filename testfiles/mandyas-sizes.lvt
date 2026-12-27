@@ -1,0 +1,27 @@
+% The objects in text of another size: commutative-diagrams.mandyas. It is for LaTeX only, since each format has its own way to change the size of the text.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+
+\BODY
+
+% NOTE: LaTeX sets up the formulas of a size when it first uses one, and logs that.
+\setbox0\hbox{\fontsize{20pt}{24pt}\selectfont $x$\fontsize{5pt}{6pt}\selectfont $x$}
+
+\START
+
+\TEST{the center of an object is on the axis of a formula in the size of the text}{
+  \begingroup
+  \fontsize{20pt}{24pt}\selectfont
+  \DRAW{square=60pt, inner sep=0pt}{ \obj {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+  \endgroup
+  \DRAW{square=60pt, inner sep=0pt}{ \obj {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+}
+
+\TEST{the font of an object does not change where its center is}{
+  \DRAW{square=60pt, inner sep=0pt}{ \obj [font=\fontsize{5pt}{6pt}\selectfont] {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+}
+
+\END

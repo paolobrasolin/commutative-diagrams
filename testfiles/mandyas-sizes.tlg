@@ -1,0 +1,21 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: the center of an object is on the axis of a formula in the size of the text
+============================================================
+[square=60pt, inner sep=0pt]
+A: codi baseline centered rectangle, center (-32.5,3.2), base (-32.5,-2.0), south west (-37.7,-2.2), north east (-27.3,6.2)
+B: codi baseline centered rectangle, center (27.5,3.2), base (27.5,-2.0), south west (17.3,-6.2), north east (37.7,6.2)
+[square=60pt, inner sep=0pt]
+A: codi baseline centered rectangle, center (-32.5,0.5), base (-32.5,-2.0), south west (-37.7,-2.2), north east (-27.3,6.2)
+B: codi baseline centered rectangle, center (27.5,0.5), base (27.5,-2.0), south west (17.3,-6.2), north east (37.7,6.2)
+============================================================
+============================================================
+TEST 2: the font of an object does not change where its center is
+============================================================
+[square=60pt, inner sep=0pt]
+A: codi baseline centered rectangle, center (-32.5,0.5), base (-32.5,-2.0), south west (-37.7,-2.2), north east (-27.3,6.2)
+B: codi baseline centered rectangle, center (27.5,0.5), base (27.5,-2.0), south west (17.3,-6.2), north east (37.7,6.2)
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

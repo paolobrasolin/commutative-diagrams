@@ -2,3 +2,6 @@
 
 checkformat = "tex"
 checkengines = { "pdftex", "etex", "xetex", "luatex" }
+
+-- NOTE: this is for LaTeX only.
+excludetests = { "mandyas-sizes" }

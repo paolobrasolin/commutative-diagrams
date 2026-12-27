@@ -1,0 +1,79 @@
+% The grids of diagrams: commutative-diagrams.mandyas.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+\begingroup
+\catcode`\@=11
+% \COORDINATE{<coordinate>}: log where a coordinate is.
+\gdef\COORDINATE#1{%
+  \tikz@scan@one@point\pgfutil@firstofone(#1)\relax
+  \TYPE{(#1) = \POINT{\pgf@x}{\pgf@y}}%
+}
+% \PLACE{<options>}: log where a node with these options goes.
+\gdef\PLACE#1{%
+  \node [#1] (PLACE) {\A};
+  \pgfpointanchor{PLACE}{center}%
+  \TYPE{\detokenize{#1}: \POINT{\pgf@x}{\pgf@y}}%
+}
+\endgroup
+
+% NOTE: `above=of O` is `above=1 of O` in a tetragonal grid and `above=2 of O` in a hexagonal one.
+
+\def\GRID#1{
+  \DRAW{#1}{
+    \COORDINATE{1,0}
+    \COORDINATE{0,1}
+    \node (O) at (0,0) {\B};
+    \PLACE{above=of O}
+    \PLACE{below=2 of O}
+    \PLACE{left=of O}
+    \PLACE{right=2 of O}
+    \PLACE{above left=of O}
+    \PLACE{above right=of O}
+    \PLACE{below left=of O}
+    \PLACE{below right=of O}
+    \PLACE{above left=3 of O}
+    \PLACE{below right=2 and 3 of O}
+  }
+}
+
+\BODY
+
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
+
+\START
+
+\TEST{the grids of a diagram also set its coordinates, and the distances of its nodes}{
+  \GRID{square=40pt}
+  \GRID{golden=50pt}
+  \GRID{tetragonal=base 40pt height 30pt}
+  \GRID{hexagonal=horizontal side 40pt angle 45}
+  \GRID{hexagonal=vertical side 40pt angle 45}
+}
+
+\TEST{the nodes go on the grid by their centers}{
+  \DRAW{square=40pt}{
+    \obj (O) {\A};
+    \obj [right=of O] (P) {\B};
+    \SHAPE{O}
+    \SHAPE{P}
+  }
+}
+
+\TEST{the distances of the nodes without the grid go from border to border}{
+  \GRID{square=40pt, on grid=false}
+  \GRID{hexagonal=horizontal side 40pt angle 45, on grid=false}
+}
+
+\TEST{the lengths can be products}{
+  \GRID{tetragonal=base 0.5*80pt height 2*15pt}
+  \GRID{hexagonal=horizontal side 0.5*80pt angle 45}
+}
+
+\END

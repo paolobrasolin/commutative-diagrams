@@ -1,0 +1,140 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: the grids of a diagram also set its coordinates, and the distances of its nodes
+============================================================
+[square=40pt]
+(1,0) = (40.0,0.0)
+(0,1) = (0.0,40.0)
+above=of O: (0.0,40.0)
+below=2 of O: (0.0,-80.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (80.0,0.0)
+above left=of O: (-40.0,40.0)
+above right=of O: (40.0,40.0)
+below left=of O: (-40.0,-40.0)
+below right=of O: (40.0,-40.0)
+above left=3 of O: (-120.0,120.0)
+below right=2 and 3 of O: (120.0,-80.0)
+[golden=50pt]
+(1,0) = (50.0,0.0)
+(0,1) = (0.0,30.9)
+above=of O: (0.0,30.9)
+below=2 of O: (0.0,-61.8)
+left=of O: (-50.0,0.0)
+right=2 of O: (100.0,0.0)
+above left=of O: (-50.0,30.9)
+above right=of O: (50.0,30.9)
+below left=of O: (-50.0,-30.9)
+below right=of O: (50.0,-30.9)
+above left=3 of O: (-150.0,92.7)
+below right=2 and 3 of O: (150.0,-61.8)
+[tetragonal=base 40pt height 30pt]
+(1,0) = (40.0,0.0)
+(0,1) = (0.0,30.0)
+above=of O: (0.0,30.0)
+below=2 of O: (0.0,-60.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (80.0,0.0)
+above left=of O: (-40.0,30.0)
+above right=of O: (40.0,30.0)
+below left=of O: (-40.0,-30.0)
+below right=of O: (40.0,-30.0)
+above left=3 of O: (-120.0,90.0)
+below right=2 and 3 of O: (120.0,-60.0)
+[hexagonal=horizontal side 40pt angle 45]
+(1,0) = (20.0,0.0)
+(0,1) = (0.0,20.0)
+above=of O: (0.0,40.0)
+below=2 of O: (0.0,-40.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (40.0,0.0)
+above left=of O: (-20.0,20.0)
+above right=of O: (20.0,20.0)
+below left=of O: (-20.0,-20.0)
+below right=of O: (20.0,-20.0)
+above left=3 of O: (-30.0,30.0)
+below right=2 and 3 of O: (60.0,-40.0)
+[hexagonal=vertical side 40pt angle 45]
+(1,0) = (20.0,0.0)
+(0,1) = (0.0,20.0)
+above=of O: (0.0,40.0)
+below=2 of O: (0.0,-40.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (40.0,0.0)
+above left=of O: (-20.0,20.0)
+above right=of O: (20.0,20.0)
+below left=of O: (-20.0,-20.0)
+below right=of O: (20.0,-20.0)
+above left=3 of O: (-30.0,30.0)
+below right=2 and 3 of O: (60.0,-40.0)
+============================================================
+============================================================
+TEST 2: the nodes go on the grid by their centers
+============================================================
+[square=40pt]
+O: rectangle, center (0.0,0.0), base (0.0,-4.0), south west (-8.5,-7.5), north east (8.5,7.5)
+P: rectangle, center (40.0,0.0), base (40.0,-2.0), south west (26.5,-9.5), north east (53.5,9.5)
+============================================================
+============================================================
+TEST 3: the distances of the nodes without the grid go from border to border
+============================================================
+[square=40pt, on grid=false]
+(1,0) = (40.0,0.0)
+(0,1) = (0.0,40.0)
+above=of O: (0.0,57.1)
+below=2 of O: (0.0,-97.1)
+left=of O: (-62.1,0.0)
+right=2 of O: (102.1,0.0)
+above left=of O: (-62.1,57.1)
+above right=of O: (62.1,57.1)
+below left=of O: (-62.1,-57.1)
+below right=of O: (62.1,-57.1)
+above left=3 of O: (-142.1,137.1)
+below right=2 and 3 of O: (142.1,-97.1)
+[hexagonal=horizontal side 40pt angle 45, on grid=false]
+(1,0) = (20.0,0.0)
+(0,1) = (0.0,20.0)
+above=of O: (0.0,57.1)
+below=2 of O: (0.0,-57.1)
+left=of O: (-62.1,0.0)
+right=2 of O: (62.1,0.0)
+above left=of O: (-42.1,37.1)
+above right=of O: (42.1,37.1)
+below left=of O: (-42.1,-37.1)
+below right=of O: (42.1,-37.1)
+above left=3 of O: (-52.1,47.1)
+below right=2 and 3 of O: (82.1,-57.1)
+============================================================
+============================================================
+TEST 4: the lengths can be products
+============================================================
+[tetragonal=base 0.5*80pt height 2*15pt]
+(1,0) = (40.0,0.0)
+(0,1) = (0.0,30.0)
+above=of O: (0.0,30.0)
+below=2 of O: (0.0,-60.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (80.0,0.0)
+above left=of O: (-40.0,30.0)
+above right=of O: (40.0,30.0)
+below left=of O: (-40.0,-30.0)
+below right=of O: (40.0,-30.0)
+above left=3 of O: (-120.0,90.0)
+below right=2 and 3 of O: (120.0,-60.0)
+[hexagonal=horizontal side 0.5*80pt angle 45]
+(1,0) = (20.0,0.0)
+(0,1) = (0.0,20.0)
+above=of O: (0.0,40.0)
+below=2 of O: (0.0,-40.0)
+left=of O: (-40.0,0.0)
+right=2 of O: (40.0,0.0)
+above left=of O: (-20.0,20.0)
+above right=of O: (20.0,20.0)
+below left=of O: (-20.0,-20.0)
+below right=of O: (20.0,-20.0)
+above left=3 of O: (-30.0,30.0)
+below right=2 and 3 of O: (60.0,-40.0)
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

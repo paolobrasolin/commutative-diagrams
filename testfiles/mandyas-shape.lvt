@@ -1,0 +1,52 @@
+% The shape of the objects in a layout: commutative-diagrams.mandyas.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+\BODY
+
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
+
+\START
+
+\TEST{the shape of the objects in a layout: its center is on the axis of the formula, and not in the middle}{
+  \setbox0\hbox{%
+    \INSIDE{tikzpicture}{}%
+    \node [shape=codi baseline centered rectangle, inner sep=0pt] (N) {\B};
+    \ANCHORS{N}{center, west, east, real center, real west, real east}
+    \ANCHORS{N}{base, base west, base east, mid, mid west, mid east}
+    \ANCHORS{N}{north, north west, north east, south, south west, south east}
+    \ANCHORS{N}{0, 10, 45, 90, 135, 180, 190, 225, 270, 315, 350}
+    \OUTSIDE{tikzpicture}%
+  }
+}
+
+\TEST{the center of this shape can move}{
+  \setbox0\hbox{%
+    \pgfkeys{/codi/baseline centered rectangle/center raise=5pt}%
+    \INSIDE{tikzpicture}{}%
+    \node [shape=codi baseline centered rectangle, inner sep=0pt] (N) {\B};
+    \ANCHORS{N}{center, west, east, real center, real west, real east}
+    \ANCHORS{N}{0, 10, 45, 90, 135, 180, 190, 225, 270, 315, 350}
+    \OUTSIDE{tikzpicture}%
+  }
+}
+
+% NOTE: single objects have another shape than the ones of a layout, so they don't share a baseline. See issue #65.
+
+\TEST{the shapes of the objects, with and without a layout}{
+  \DRAW{}{
+    \obj {\A};
+    \SHAPE{A}
+    \obj {\B & \f \\};
+    \SHAPE{B}
+    \SHAPE{f}
+  }
+}
+
+\END

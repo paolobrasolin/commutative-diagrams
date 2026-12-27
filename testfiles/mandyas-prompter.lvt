@@ -1,0 +1,32 @@
+% The key prompter, which shows the names of nodes: commutative-diagrams.mandyas.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+
+\BODY
+
+% NOTE: ConTeXt makes the bar active in the text. The diagrams undo that, but here TeX reads them as arguments of macros, before they start.
+\ifdefined\contextversion \catcode`\|=12 \fi
+
+% NOTE: the font of the names has no characters here, since each format has other fonts. So log the names from the key label of TikZ.
+\tikzset{label/.append code={\TYPE{label: [\detokenize{#1}]}}, text/.append code={\TYPE{color: #1}}}
+\def\ttfamily{\TYPE{ttfamily}}
+\def\bfseries{\TYPE{bfseries}}
+\def\tiny{\TYPE{tiny}\nullfont}
+
+\START
+
+% BUG: the font of the names is \ttfamily\bfseries\tiny, and only LaTeX has these macros. So prompter is an error in plain TeX and in ConTeXt, unless the document defines them, as this test does. It must work with all the formats. See issue #56.
+
+\TEST{BUG: prompter draws a frame around each node, and its name in a box at its corner}{
+  \DRAW{prompter, square=60pt}{ \obj {\A & \B \\}; }
+  \DRAW{prompter, square=60pt}{ \obj {\A}; }
+}
+
+\TEST{prompter also works on some nodes only}{
+  \DRAW{square=60pt}{ \obj {\A & |[prompter]| \B \\}; }
+}
+
+\END

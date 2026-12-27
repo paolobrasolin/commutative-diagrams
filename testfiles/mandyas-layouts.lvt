@@ -1,0 +1,83 @@
+% The grids of layouts: commutative-diagrams.mandyas.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+% NOTE: the cells of a layout have different sizes here, so the logs show if the grid is made of the centers of the cells or of their borders.
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+% \LAYOUT{<diagram options>}{<layout options>}: draw a layout of two rows and three columns, and log how far its cells are from the first one.
+\def\LAYOUT#1#2{%
+  \TYPE{[\detokenize{#1}] [\detokenize{#2}]}%
+  \setbox0\hbox{%
+    \INSIDE{codi}{[#1]}%
+    \obj (M) [#2] { \A & \B & \A \\ \B & \A & \B \\ };
+    \ROW{1}\ROW{2}%
+    \OUTSIDE{codi}%
+  }%
+}
+\begingroup
+\catcode`\@=11
+\gdef\ROW#1{%
+  \edef\LINE{row #1:}%
+  \def\CELL##1{%
+    \pgfpointdiff{\pgfpointanchor{M-1-1}{center}}{\pgfpointanchor{M-#1-##1}{center}}%
+    \edef\LINE{\LINE\space\POINT{\pgf@x}{\pgf@y}}%
+  }%
+  \CELL{1}\CELL{2}\CELL{3}%
+  \TYPE{\LINE}%
+}
+\endgroup
+
+\BODY
+
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
+
+\START
+
+\TEST{the grids of a layout}{
+  \LAYOUT{}{}
+  \LAYOUT{}{square}
+  \LAYOUT{}{square=40pt}
+  \LAYOUT{}{golden}
+  \LAYOUT{}{golden=50pt}
+  \LAYOUT{}{tetragonal}
+  \LAYOUT{}{tetragonal=base 40pt height 30pt}
+  \LAYOUT{}{hexagonal}
+  \LAYOUT{}{hexagonal=horizontal side 40pt angle 45}
+  \LAYOUT{}{hexagonal=vertical side 40pt angle 45}
+}
+
+\TEST{the grids of a diagram also set the ones of its layouts}{
+  \LAYOUT{square}{}
+  \LAYOUT{square=40pt}{}
+  \LAYOUT{golden}{}
+  \LAYOUT{golden=50pt}{}
+  \LAYOUT{tetragonal}{}
+  \LAYOUT{tetragonal=base 40pt height 30pt}{}
+  \LAYOUT{hexagonal}{}
+  \LAYOUT{hexagonal=horizontal side 40pt angle 45}{}
+  \LAYOUT{hexagonal=vertical side 40pt angle 45}{}
+  \LAYOUT{square=40pt}{square=30pt}
+}
+
+\TEST{the lengths can be products}{
+  \LAYOUT{}{square=0.5*80pt}
+  \LAYOUT{}{golden=0.5*100pt}
+  \LAYOUT{}{hexagonal=horizontal side 0.5*80pt angle 45}
+  \LAYOUT{}{hexagonal=vertical side 0.5*80pt angle 45}
+}
+
+% BUG: the styles multiply the length as it is, so in a sum they multiply only one part of it: the height of the rows of golden=20pt+30pt is 0.618*20pt+30pt. They must multiply the whole sum, so that these grids are the same as with 50pt and 40pt. See issue #61.
+
+\TEST{BUG: a length that is a sum}{
+  \LAYOUT{}{square=20pt+20pt}
+  \LAYOUT{}{golden=20pt+30pt}
+  \LAYOUT{}{hexagonal=horizontal side 20pt+20pt angle 45}
+  \LAYOUT{}{hexagonal=vertical side 20pt+20pt angle 45}
+}
+
+\END
