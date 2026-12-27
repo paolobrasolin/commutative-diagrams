@@ -100,6 +100,31 @@
   \CLEAN{ADEFZ}
 }
 
+\TEST{the same character twice}{
+  \CLEAN{aa}
+  \CLEAN{aab}
+  \CLEAN{abb}
+  \CLEAN{::}
+  \pgfqkeys{/katharizo}{remove characters=xxyy, remove charcodes=66 77 88}
+  \CLEAN{axyzABMXZ}
+}
+
+% BUG: a word loses the space before it when it starts with the same character twice, so \lim FF gets the name limFF. The space must stay, as before any other word. The library compares the first two characters of the word with each other, instead of looking for its end. See issue #54.
+
+\TEST{BUG: a word that starts with the same character twice}{
+  \CLEAN{a bc}
+  \CLEAN{a bb}
+  \CLEAN{a bbc}
+  \CLEAN{a b bb c}
+}
+
+\TEST{without an output, nothing happens}{
+  \LOGERRORS
+  \pgfqkeys{/katharizo}{input=foo}
+}
+
+% NOTE: `remove characters` and `remove charcodes` need a value that is not empty. Without one, they read the rest of the file, and TeX stops, so no test can have that. See issue #62.
+
 % NOTE: TeX reads many spaces as one, and none after a control word, so some of these cases log the same line.
 % NOTE: pgfkeys trims the spaces around a value before the library gets it, even inside the braces.
 
