@@ -1,0 +1,127 @@
+% Chains of arrows, their shortcuts and their global options: commutative-diagrams.velos.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.velos}
+
+% NOTE: every edge and node contents are documented keys of TikZ, which it runs when it really draws an arrow and a label.
+\tikzset{
+  every edge/.append code={\ADD{ (\tikztostart)(\tikztotarget)}},
+  node contents/.append code={\ADD{ [\detokenize{#1}]}},
+  every edge/.append code={\def\PLACE{arrow}},
+  every edge quotes/.append code={\def\PLACE{label}},
+  option/.code={\ADD{ \PLACE:#1}},
+}
+
+\def\ADD#1{\xdef\LINE{\LINE#1}}
+
+% NOTE: the nodes are in the same place, so TikZ warns that it can't find their borders, and each format prints that in its own way.
+\expandafter\def\csname pgfutil@packagewarning\endcsname#1#2{}
+
+% \CHAINS{<code>}: draw a picture with four nodes and this code, and log each arrow with its ends, and the options and the labels that TikZ runs for it.
+\def\CHAINS#1{%
+  \gdef\LINE{}%
+  \setbox0\hbox{%
+    \tikzpicture
+    \path node (A) {A} node (B) {B} node (C) {C} node (D) {D};
+    \let\mor\kDVelos
+    #1%
+    \endtikzpicture
+  }%
+  \TYPE{\detokenize{#1} ->\LINE}%
+}
+
+\BODY
+\LOGERRORS
+
+\START
+
+\TEST{a chain has an arrow for each pair of objects}{
+  \CHAINS{\mor A -> B;}
+  \CHAINS{\mor A -> B -> C;}
+  \CHAINS{\mor A -> B -> C -> D;}
+  \CHAINS{\mor A f:-> B g:-> C ["h"]:-> D;}
+  \CHAINS{\mor (A) -> (B) -> (C);}
+  \CHAINS{\mor {A} -> {B} -> {C};}
+  \CHAINS{\mor A ["f"]:-> B g:-> C;}
+  \CHAINS{\mor A ["f"]:-> B "g":-> C;}
+  \CHAINS{\mor A ["f"]:[->] B "g":-> C;}
+}
+
+\TEST{the spaces that a chain can have or not}{
+  \CHAINS{\mor A -> B ;}
+  \CHAINS{\mor (A) -> (B) ;}
+  \CHAINS{\mor(A) -> (B);}
+  \CHAINS{\mor A [option=1] B;}
+  \CHAINS{\mor (A)[option=1](B);}
+  \CHAINS{\mor (A)["f"]:[option=1](B);}
+  \CHAINS{\mor A "f" : [option=1] B;}
+  \CHAINS{\mor A ["f"] : -> B;}
+  \CHAINS{\mor A ["f"] ["g"] : -> B;}
+}
+
+\TEST{as a source, * is the start of the previous chain, and + is its end}{
+  \CHAINS{\mor A -> B; \mor * -> C;}
+  \CHAINS{\mor A -> B; \mor + -> C;}
+  \CHAINS{\mor A -> B -> C; \mor * -> D;}
+  \CHAINS{\mor A -> B -> C; \mor + -> D;}
+  \CHAINS{\mor (A) -> (B); \mor * -> C;}
+  \CHAINS{\mor (A) -> (B); \mor + -> C;}
+}
+
+\TEST{as a target, * is the end of the previous chain, and + is its start}{
+  \CHAINS{\mor A -> B; \mor C -> *;}
+  \CHAINS{\mor A -> B; \mor C -> +;}
+  \CHAINS{\mor A -> B -> C; \mor D -> *;}
+  \CHAINS{\mor A -> B -> C; \mor D -> +;}
+}
+
+\TEST{both ends of a chain can be shortcuts}{
+  \CHAINS{\mor A -> B -> C; \mor * -> D -> *;}
+  \CHAINS{\mor A <- B <- C; \mor + -> D -> +;}
+  \CHAINS{\mor A -> B; \mor * -> *;}
+  \CHAINS{\mor A -> B; \mor + -> +;}
+}
+
+\TEST{a chain that starts or ends with a shortcut passes the object on to the next one}{
+  \CHAINS{\mor A -> B; \mor * -> C; \mor * -> D;}
+  \CHAINS{\mor A -> B; \mor + -> C; \mor * -> D;}
+  \CHAINS{\mor A -> B; \mor C -> *; \mor + -> D;}
+  \CHAINS{\mor A -> B; \mor C -> +; \mor + -> D;}
+  \CHAINS{\mor A -> B; \mor * -> C; \mor + -> D;}
+  \CHAINS{\mor A -> B; \mor C -> *; \mor * -> D;}
+  \CHAINS{\mor A -> B; \mor C -> +; \mor * -> D;}
+}
+
+\TEST{in the middle of a chain, a shortcut is first a target and then a source, so it stands for two objects}{
+  \CHAINS{\mor B -> C; \mor A -> + -> D;}
+  \CHAINS{\mor B <- C; \mor D -> * -> A;}
+}
+
+\TEST{the shortcuts can have delimiters}{
+  \CHAINS{\mor A -> B; \mor (*) -> (+);}
+  \CHAINS{\mor A -> B; \mor {*} -> {+};}
+}
+
+\TEST{the global options of labels and arrows}{
+  \CHAINS{\mor [option=1] A f:-> B;}
+  \CHAINS{\mor :[option=1] A f:-> B;}
+  \CHAINS{\mor [option=1]:[option=1] A f:-> B;}
+  \CHAINS{\mor [option=1]: A f:-> B;}
+  \CHAINS{\mor [option=1]:[option=1] A f:-> B g:-> C;}
+  \CHAINS{\mor [option=1] A f:-> B; \mor B g:-> C;}
+  \CHAINS{\mor :[option=1] A f:-> B; \mor B g:-> C;}
+  \CHAINS{\mor [option=1]:[option=1] A f:-> B; \mor [option=2] B g:-> C;}
+}
+
+\TEST{the local options come after the global ones}{
+  \CHAINS{\mor [option=1]:[option=1] A ["f", option=2]:[option=2] B;}
+}
+
+\TEST{spaces around the global options}{
+  \CHAINS{\mor[option=1]:[option=1]A f:-> B;}
+  \CHAINS{\mor [option=1] : [option=1] A f:-> B;}
+  \CHAINS{\mor : [option=1]A f:-> B;}
+  \CHAINS{\mor [option=1] (A) "f":-> (B);}
+}
+
+\END

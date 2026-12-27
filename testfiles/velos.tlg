@@ -84,5 +84,40 @@ A ["f x"]:-> Z: draws (A) to (Z)
 A ["f x"]:-> Z: draws the label [f x]
 A ["f x"]:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f x"]},] (Z), global [] [], 0 errors
 ============================================================
+============================================================
+TEST 6: a label with a comma
+============================================================
+A ["{f(x,y)}"]:-> Z: draws (A) to (Z)
+A ["{f(x,y)}"]:-> Z: draws the label [f(x,y)]
+A ["{f(x,y)}"]:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"{f(x,y)}"]},] (Z), global [] [], 0 errors
+A "f{(x,y)}":-> Z: draws (A) to (Z)
+A "f{(x,y)}":-> Z: draws the label [f{(x,y)}]
+A "f{(x,y)}":-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f{(x,y)}"]},] (Z), global [] [], 0 errors
+============================================================
+============================================================
+TEST 7: BUG: braces inside a label or a target without delimiters
+============================================================
+A f{12}:-> Z: draws (A) to (Z)
+A f{12}:-> Z: draws the label [f12]
+A f{12}:-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f12"]},] (Z), global [] [], 0 errors
+A "f{12}":-> Z: draws (A) to (Z)
+A "f{12}":-> Z: draws the label [f{12}]
+A "f{12}":-> Z: (A) [->,edge node={node[every edge quotes][/velos/install quote handler,"f{12}"]},] (Z), global [] [], 0 errors
+A -> Z_{1}: draws (A) to (Z_1)
+ERROR: No shape named `Z_1' is known
+ERROR: No shape named `Z_1' is known
+A -> Z_{1}: (A) [->,] (Z_1), global [] [], 2 errors
+A -> (Z_{1}): draws (A) to (Z_{1})
+A -> (Z_{1}): (A) [->,] (Z_{1}), global [] [], 0 errors
+Z_{1} -> A: draws (Z_{1}) to (A)
+Z_{1} -> A: (Z_{1}) [->,] (A), global [] [], 0 errors
+============================================================
+============================================================
+TEST 8: a label is next to its arrow
+============================================================
+a label of 10pt by 6pt: draws (A) to (Z)
+a label of 10pt by 6pt: draws the label [\BOX {10pt}{6pt}{0pt}]
+f: rectangle, center (50.0,3.0), base (50.0,0.0), south west (45.0,0.0), north east (55.0,6.0)
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

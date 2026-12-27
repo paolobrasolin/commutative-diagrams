@@ -1,0 +1,20 @@
+% BUG: a label with a comma is an error in all the short forms: f(x,y), "f(x,y)" and "{f(x,y)}". The parser puts the label in a list of keys, and there the comma splits it. The label must be the whole formula. For now, only ["{f(x,y)}"] and "f{(x,y)}" work: see velos.lvt and issue #45.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.velos}
+
+\BODY
+
+\START
+
+% NOTE: the errors of TeX are not the same with all the formats, so leave them out. The exit status records them.
+\OMIT
+\setbox0\hbox{%
+  \tikzpicture
+  \path node (A) {A} node (Z) {Z};
+  \kDVelos A "f(x,y)":-> Z;
+  \endtikzpicture
+}
+
+\TIMO
+\END

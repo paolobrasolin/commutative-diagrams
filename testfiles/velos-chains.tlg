@@ -1,0 +1,104 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: a chain has an arrow for each pair of objects
+============================================================
+\mor A -> B; -> (A)(B)
+\mor A -> B -> C; -> (A)(B) (B)(C)
+\mor A -> B -> C -> D; -> (A)(B) (B)(C) (C)(D)
+\mor A f:-> B g:-> C ["h"]:-> D; -> (A)(B) [f] (B)(C) [g] (C)(D) [h]
+\mor (A) -> (B) -> (C); -> (A)(B) (B)(C)
+\mor {A} -> {B} -> {C}; -> (A)(B) (B)(C)
+\mor A ["f"]:-> B g:-> C; -> (A)(B) [f] (B)(C) [g]
+\mor A ["f"]:-> B "g":-> C; -> (A)(B) [f] (B)(C) [g]
+\mor A ["f"]:[->] B "g":-> C; -> (A)(B) [f] (B)(C) [g]
+============================================================
+============================================================
+TEST 2: the spaces that a chain can have or not
+============================================================
+\mor A -> B ; -> (A)(B)
+\mor (A) -> (B) ; -> (A)(B)
+\mor (A) -> (B); -> (A)(B)
+\mor A [option=1] B; -> (A)(B) arrow:1
+\mor (A)[option=1](B); -> (A)(B) arrow:1
+\mor (A)["f"]:[option=1](B); -> (A)(B) arrow:1 [f]
+\mor A "f" : [option=1] B; -> (A)(B) arrow:1 [f]
+\mor A ["f"] : -> B; -> (A)(B) [f]
+\mor A ["f"] ["g"] : -> B; -> (A)(B) [g] [f]
+============================================================
+============================================================
+TEST 3: as a source, * is the start of the previous chain, and + is its end
+============================================================
+\mor A -> B; \mor * -> C; -> (A)(B) (A)(C)
+\mor A -> B; \mor + -> C; -> (A)(B) (B)(C)
+\mor A -> B -> C; \mor * -> D; -> (A)(B) (B)(C) (A)(D)
+\mor A -> B -> C; \mor + -> D; -> (A)(B) (B)(C) (C)(D)
+\mor (A) -> (B); \mor * -> C; -> (A)(B) (A)(C)
+\mor (A) -> (B); \mor + -> C; -> (A)(B) (B)(C)
+============================================================
+============================================================
+TEST 4: as a target, * is the end of the previous chain, and + is its start
+============================================================
+\mor A -> B; \mor C -> *; -> (A)(B) (C)(B)
+\mor A -> B; \mor C -> +; -> (A)(B) (C)(A)
+\mor A -> B -> C; \mor D -> *; -> (A)(B) (B)(C) (D)(C)
+\mor A -> B -> C; \mor D -> +; -> (A)(B) (B)(C) (D)(A)
+============================================================
+============================================================
+TEST 5: both ends of a chain can be shortcuts
+============================================================
+\mor A -> B -> C; \mor * -> D -> *; -> (A)(B) (B)(C) (A)(D) (D)(C)
+\mor A <- B <- C; \mor + -> D -> +; -> (A)(B) (B)(C) (C)(D) (D)(A)
+\mor A -> B; \mor * -> *; -> (A)(B) (A)(B)
+\mor A -> B; \mor + -> +; -> (A)(B) (B)(A)
+============================================================
+============================================================
+TEST 6: a chain that starts or ends with a shortcut passes the object on to the next one
+============================================================
+\mor A -> B; \mor * -> C; \mor * -> D; -> (A)(B) (A)(C) (A)(D)
+\mor A -> B; \mor + -> C; \mor * -> D; -> (A)(B) (B)(C) (B)(D)
+\mor A -> B; \mor C -> *; \mor + -> D; -> (A)(B) (C)(B) (B)(D)
+\mor A -> B; \mor C -> +; \mor + -> D; -> (A)(B) (C)(A) (A)(D)
+\mor A -> B; \mor * -> C; \mor + -> D; -> (A)(B) (A)(C) (C)(D)
+\mor A -> B; \mor C -> *; \mor * -> D; -> (A)(B) (C)(B) (C)(D)
+\mor A -> B; \mor C -> +; \mor * -> D; -> (A)(B) (C)(A) (C)(D)
+============================================================
+============================================================
+TEST 7: in the middle of a chain, a shortcut is first a target and then a source, so it stands for two objects
+============================================================
+\mor B -> C; \mor A -> + -> D; -> (B)(C) (A)(B) (C)(D)
+\mor B <- C; \mor D -> * -> A; -> (B)(C) (D)(C) (B)(A)
+============================================================
+============================================================
+TEST 8: the shortcuts can have delimiters
+============================================================
+\mor A -> B; \mor (*) -> (+); -> (A)(B) (A)(A)
+\mor A -> B; \mor {*} -> {+}; -> (A)(B) (A)(A)
+============================================================
+============================================================
+TEST 9: the global options of labels and arrows
+============================================================
+\mor [option=1] A f:-> B; -> (A)(B) label:1 [f]
+\mor :[option=1] A f:-> B; -> (A)(B) arrow:1 [f]
+\mor [option=1]:[option=1] A f:-> B; -> (A)(B) arrow:1 label:1 [f]
+\mor [option=1]: A f:-> B; -> (A)(B) label:1 [f]
+\mor [option=1]:[option=1] A f:-> B g:-> C; -> (A)(B) arrow:1 label:1 [f] (B)(C) arrow:1 label:1 [g]
+\mor [option=1] A f:-> B; \mor B g:-> C; -> (A)(B) label:1 [f] (B)(C) [g]
+\mor :[option=1] A f:-> B; \mor B g:-> C; -> (A)(B) arrow:1 [f] (B)(C) [g]
+\mor [option=1]:[option=1] A f:-> B; \mor [option=2] B g:-> C; -> (A)(B) arrow:1 label:1 [f] (B)(C) label:2 [g]
+============================================================
+============================================================
+TEST 10: the local options come after the global ones
+============================================================
+\mor [option=1]:[option=1] A ["f", option=2]:[option=2] B; -> (A)(B) arrow:1 arrow:2 label:1 [f] label:2
+============================================================
+============================================================
+TEST 11: spaces around the global options
+============================================================
+\mor [option=1]:[option=1]A f:-> B; -> (A)(B) arrow:1 label:1 [f]
+\mor [option=1] : [option=1] A f:-> B; -> (A)(B) arrow:1 label:1 [f]
+\mor : [option=1]A f:-> B; -> (A)(B) arrow:1 [f]
+\mor [option=1] (A) "f":-> (B); -> (A)(B) label:1 [f]
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

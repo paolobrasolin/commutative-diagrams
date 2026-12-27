@@ -9,19 +9,19 @@
   node contents/.append code={\TYPE{\ARROWCODE: draws the label [\detokenize{#1}]}}
 }
 
-% NOTE: the three nodes are in the same place, so TikZ warns that it can't find their borders, and each format prints that in its own way.
+% NOTE: the four nodes are in the same place, so TikZ warns that it can't find their borders, and each format prints that in its own way.
 \expandafter\def\csname pgfutil@packagewarning\endcsname#1#2{}
 
 \newcount\ERRORS
 
-% \ARROW{<code>}: draw a picture with three nodes and the arrow \kDVelos <code>;. Log what TikZ draws, then what the parser gave to TikZ: the source, the options and the target of the arrow, and the global options of edges and of labels.
+% \ARROW{<code>}: draw a picture with four nodes and the arrow \kDVelos <code>;. Log what TikZ draws, then what the parser gave to TikZ: the source, the options and the target of the arrow, and the global options of edges and of labels.
 % NOTE: TeX drops the space after \kDVelos in a document, so <code> does not start with a space.
 \def\ARROW#1{%
   \def\ARROWCODE{\detokenize{#1}}%
   \global\ERRORS=0
   \setbox0\hbox{%
     \tikzpicture
-    \path node (A) {A} node (M N) {M N} node (Z) {Z};
+    \path node (A) {A} node (M N) {M N} node (Z) {Z} node (Z_{1}) {Z};
     \kDVelos#1;
     \TYPE{\ARROWCODE: (\the\kDVelosDerefSrc) [\the\kDVelosEdge] (\the\kDVelosDerefTar), global [\the\kDVelosGlobalEdgeOptions] [\the\kDVelosGlobalLabelOptions], \the\ERRORS\space errors}%
     \endtikzpicture
@@ -78,6 +78,34 @@
   \ARROW{A {f x}:-> Z}
   \ARROW{A "f x":-> Z}
   \ARROW{A ["f x"]:-> Z}
+}
+
+% NOTE: velos-comma.lvt has a label with a comma in the forms that don't work.
+
+\TEST{a label with a comma}{
+  \ARROW{A ["{f(x,y)}"]:-> Z}
+  \ARROW{A "f{(x,y)}":-> Z}
+}
+
+% BUG: without delimiters, a label or a target loses the braces inside it, since the parser reads it one token or one group at a time. So in a diagram the label f_{12} becomes f_12, with only the 1 in the subscript, and the target Z_{1} is not found. They must keep their braces, as a source does. See issue #45.
+
+\TEST{BUG: braces inside a label or a target without delimiters}{
+  \ARROW{A f{12}:-> Z}
+  \ARROW{A "f{12}":-> Z}
+  \ARROW{A -> Z_{1}}
+  \ARROW{A -> (Z_{1})}
+  \ARROW{Z_{1} -> A}
+}
+
+\TEST{a label is next to its arrow}{
+  \def\ARROWCODE{a label of 10pt by 6pt}
+  \setbox0\hbox{%
+    \tikzpicture
+    \path node (A) at (0pt,0pt) {} node (Z) at (100pt,0pt) {};
+    \kDVelos A ["\BOX{10pt}{6pt}{0pt}", inner sep=0pt, outer sep=0pt, name=f]:-> Z;
+    \SHAPE{f}
+    \endtikzpicture
+  }
 }
 
 \END
