@@ -162,7 +162,9 @@ local function find_data(src, toks, data)
 end
 
 -- Finds the places for the probes in one file, and returns its source with the probes. It adds them to `probes`, and the code without a probe to `skipped`.
-local function scan(src, toks, library, data, probes, skipped)
+-- It also adds to `places`, if given, all the code that it finds, with or without a probe: see dev/mutation.lua, which breaks this code.
+local function scan(src, toks, library, data, probes, skipped, places)
+  places = places or {}
   local m, group = match_braces(toks)
   local inserts, regions, waiting, away = {}, {}, {}, {}
 
@@ -200,6 +202,13 @@ local function scan(src, toks, library, data, probes, skipped)
     return "\\directlua{kDCoverage(" .. #probes .. ")}"
   end
 
+  -- A place holds the source from position `from` up to `to`. `id` is the number of its probe, if it has one.
+  local function place(kind, name, line, from, to, id, more)
+    local p = { kind = kind, name = name, line = line, from = from, to = to, probe = id }
+    for key, value in pairs(more or {}) do p[key] = value end
+    places[#places + 1] = p
+  end
+
   -- Definitions: a probe at the start of the code of each macro.
   for k, t in ipairs(toks) do
     local before = t.kind == "cs" and definers[t.text]
@@ -217,6 +226,7 @@ local function scan(src, toks, library, data, probes, skipped)
       else
         regions[#regions + 1] = { s = body, e = m[body], name = name }
         if before ~= "" then waiting[#waiting + 1] = regions[#regions] end
+        local probed = #probes
         if first == last and data[toks[first].text] then
           skip("macros that the package reads as data", k, name)
         elseif m[body] == body + 1 then
@@ -225,6 +235,7 @@ local function scan(src, toks, library, data, probes, skipped)
           if around(waiting, k) then before = "\\noexpand" end
           insert(toks[body].e, before .. probe("macro", body, "the macro " .. name, t.line))
         end
+        place("macro", "the macro " .. name, t.line, toks[body].e, toks[m[body]].s, #probes > probed and #probes or nil)
       end
     elseif number then
       local first, last = k + 1, k
@@ -236,6 +247,7 @@ local function scan(src, toks, library, data, probes, skipped)
         local name = text(k, number > 1 and m[k + 1] or k)
         regions[#regions + 1] = { s = first, e = last, name = name }
         insert(toks[first].e, probe("macro", first, name, t.line))
+        place("macro", name, t.line, toks[first].e, toks[last].s, #probes)
       else
         skip("constructs that the scanner can't read", k)
       end
@@ -250,7 +262,7 @@ local function scan(src, toks, library, data, probes, skipped)
   -- The full name of the key whose handler starts at token k and ends at position e of the source.
   local function key_name(k, e)
     local first = k
-    while first - 1 > group[k] and toks[first - 1].text ~= "," do first = m[first - 1] or first - 1 end
+    while first - 1 > group[k] and toks[first - 1].text ~= "," and toks[first - 1].text ~= "[" do first = m[first - 1] or first - 1 end
     local name = src:sub(toks[first].s, e):gsub("%s+", " ")
     if name:sub(1, 1) == "/" then return name end
     -- The path comes from the last `.cd` in the same group, or else from the command that reads the keys.
@@ -296,6 +308,7 @@ local function scan(src, toks, library, data, probes, skipped)
             while toks[last + 1] and toks[last + 1].text ~= "," and toks[last + 1].kind ~= "eg" do last = m[last + 1] or last + 1 end
           end
           regions[#regions + 1] = { s = braces and first or first - 1, e = braces and last or last + 1, name = name }
+          local probed = #probes
           if braces and last == first + 1 then
             skip("macros and keys without code", k, name)
           else
@@ -304,6 +317,7 @@ local function scan(src, toks, library, data, probes, skipped)
             insert(braces and toks[first].e or toks[first].s, braces and code or "{" .. code)
             if not braces then insert(toks[last].e, "}") end
           end
+          place("key", part == 2 and name .. ", second part" or name, t.line, braces and toks[first].e or toks[first].s, braces and toks[last].s or toks[last].e, #probes > probed and #probes or nil, { style = style_handlers[base] and braces and first or nil })
         end
       elseif base:match("code$") or base:match("style$") then
         skip("constructs that the scanner can't read", k, name)
@@ -347,6 +361,7 @@ local function scan(src, toks, library, data, probes, skipped)
     if t.kind == "cs" and not defined and group_conditionals[t.text] then
       local _, last = arg(k + 1)
       local name = text(k, last)
+      local groups = {}
       for _, b in ipairs({ "T", "F" }) do
         local first
         first, last = arg(last + 1)
@@ -355,10 +370,14 @@ local function scan(src, toks, library, data, probes, skipped)
           break
         elseif last == first + 1 then
           skip("branches without code", k, b .. " of " .. name)
+          groups[b] = { toks[first].e, toks[last].s }
         else
           insert(toks[first].e, probe("branch", first, b .. " branch of " .. name))
+          groups[b] = { toks[first].e, toks[last].s }
+          place("branch", b .. " branch of " .. name, toks[first].line, toks[first].e, toks[last].s, #probes)
         end
       end
+      if groups.F then place("groups", name, t.line, toks[k].s, toks[last].e, nil, { T = groups.T, F = groups.F }) end
     elseif t.kind == "cs" and not defined and is_if(t.text) then
       -- NOTE: a group can end before the \fi, as in the two parts of `.add code`. Then the branch goes on after the group, so it does have code.
       local stop = m[group[k]] or #toks + 1
@@ -380,6 +399,7 @@ local function scan(src, toks, library, data, probes, skipped)
       local name = last and text(k, last) or text(k, k)
       local first_end = otherwise or fi or stop
       local never = elsewhere[name]
+      if last then place("condition", name, t.line, toks[k].s, toks[last].e) end
       if not last then
         skip("constructs that the scanner can't read", k, name)
       elseif last + 1 >= first_end then
@@ -391,10 +411,12 @@ local function scan(src, toks, library, data, probes, skipped)
       else
         if never == "T" then away[#away + 1] = { s = last, e = first_end } end
         insert(toks[last + 1].s, (open and "\\relax" or "") .. probe("branch", last + 1, "T branch of " .. name))
+        place("branch", "T branch of " .. name, toks[last + 1].line, toks[last + 1].s, toks[first_end].s, #probes)
       end
       if otherwise and (otherwise + 1 < (fi or stop) or not fi) then
         if never == "F" then away[#away + 1] = { s = otherwise, e = fi or stop } end
         insert(toks[otherwise + 1].s, probe("branch", otherwise + 1, "F branch of " .. name))
+        place("branch", "F branch of " .. name, toks[otherwise + 1].line, toks[otherwise + 1].s, toks[fi or stop].s, #probes)
       else
         skip("branches without code", k, "F of " .. name)
       end
@@ -427,7 +449,8 @@ local function library_name(file)
   return file:match("^tikzlibrarycommutative%-diagrams%.(.+)%.code%.tex$") or file
 end
 
-function coverage.instrument(source_dir, dir)
+-- Puts the probes in a copy of the package, in `dir`. It adds to `found`, if given, what it knows of each file: its source, its tokens, their braces, and its places.
+function coverage.instrument(source_dir, dir, found)
   local files, sources, tokens, data = {}, {}, {}, {}
   for file in lfs.dir(source_dir) do
     if file:match("%.tex$") or file:match("%.sty$") then files[#files + 1] = file end
@@ -442,7 +465,11 @@ function coverage.instrument(source_dir, dir)
   local probes, skipped = {}, {}
   for _, file in ipairs(files) do
     local before = #probes
-    local instrumented = scan(sources[file], tokens[file], library_name(file), data, probes, skipped)
+    local places = {}
+    local instrumented = scan(sources[file], tokens[file], library_name(file), data, probes, skipped, places)
+    if found then
+      found[#found + 1] = { file = file, library = library_name(file), src = sources[file], toks = tokens[file], braces = match_braces(tokens[file]), places = places }
+    end
     if #probes > before then
       write(dir .. "/" .. file, instrumented)
     else
@@ -582,5 +609,7 @@ function coverage.report(dir)
   print("\n" .. text)
   print("This report is also in " .. dir .. "/" .. report_file .. ".")
 end
+
+coverage.is_if = is_if
 
 return coverage

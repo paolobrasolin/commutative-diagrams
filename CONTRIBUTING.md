@@ -13,6 +13,7 @@ The Nix flake supplies all the tools. `nix develop` gives you a TeX Live with l3
 | `l3build check` | Run the regression tests with every flavour of TeX |
 | `l3build check -c config-latex -e pdftex` | Run them with one flavour only |
 | `nix run .#coverage` | Run the regression tests with probes, and list the code that no test runs |
+| `nix run .#mutation` | Break the package in one place at a time, and list what no regression test notices |
 | `nix flake check` | Build everything and run all the checks |
 | `nix build .#ctan` | Build the zip to upload to CTAN |
 | `nix build` | Build the TeX Live package, for use with `texlive.withPackages` |
@@ -86,7 +87,21 @@ The report also lists the code that it can't measure: the code for ConTeXt and f
 
 To measure some tests only, give their names, as in `nix run .#coverage -- bapto`.
 
-When you add code, run `nix run .#coverage`, and add tests for the new code in the list. A test that runs code doesn't always check it: the test checks only what its log records.
+A test that runs code doesn't always check it: the test checks only what its log records. `nix run .#mutation` shows which code the tests check:
+
+1. It makes thousands of copies of the package, each broken in one place: a mutant. For example, a macro does nothing, a conditional always takes the same branch, or a key of a style is missing. `dev/mutation.lua` has the list of what it does.
+2. It runs the tests that reach this place with pdfLaTeX, and then, if they notice nothing, with ConTeXt. The code for other flavours gets those.
+3. It lists the mutants that survive: those for which no log changes. For each one, write a test that notices it, or find out why it changes nothing.
+
+It takes about 10 minutes. These make it faster:
+
+- Give the names of the libraries to break, as in `nix run .#mutation -- bapto`.
+- Set `GAPS=1` to try only the mutants that no test noticed the last time. Use this while you add tests, and run it without `GAPS` at the end.
+- Set `JOBS` to the number of mutants to try at the same time. The default is 6.
+
+Some mutants change nothing that a test could notice, such as a missing `\noexpand` before a macro that can't expand. List them in `dev/mutation-known.txt`, with the reason and their number, so that a new one can't hide among them.
+
+When you add code, run both commands, and add tests for the new code in the lists.
 
 ## Documentation
 

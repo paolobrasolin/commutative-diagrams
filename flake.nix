@@ -353,6 +353,14 @@
           '';
         };
 
+        mutation = pkgs.writeShellApplication {
+          name = "commutative-diagrams-mutation";
+          runtimeInputs = [texlive];
+          text = ''
+            l3build check -c config-mutation "$@"
+          '';
+        };
+
         update-deps = pkgs.writeShellApplication {
           name = "commutative-diagrams-update-deps";
           runtimeInputs = [texlive pkgs.coreutils pkgs.gawk pkgs.ghostscript pkgs.gnugrep pkgs.gnused];
@@ -383,6 +391,11 @@
           type = "app";
           program = lib.getExe s.coverage;
           meta.description = "Run the regression tests with probes, and list the code of the package that no test runs";
+        };
+        mutation = {
+          type = "app";
+          program = lib.getExe s.mutation;
+          meta.description = "Break the package in one place at a time, and list what no regression test notices";
         };
         update-deps = {
           type = "app";
