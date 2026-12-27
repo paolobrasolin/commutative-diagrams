@@ -50,7 +50,7 @@ jobs:
             cmp ctan-ubuntu-latest/commutative-diagrams-ctan.zip "$zip"
           done
 
-  # NOTE: the site follows the releases: it deploys when the release of a pushed tag is published. A run by hand deploys it too, from a tag to redeploy that release, or from a branch to deploy its development version.
+  # NOTE: the site follows the releases: it deploys when the release of a pushed tag is published. A run by hand deploys it too, from a tag to redeploy that release, or from main to deploy its development version; the github-pages environment refuses any other branch.
   # NOTE: a run by hand skips publish, and a skipped job skips the jobs that need it, unless their condition calls a status function: hence !cancelled(). That also turns off the default check that the needed jobs succeeded, so the condition checks their results. A skipped publish is enough only in a run by hand: after a push, it means that there is nothing to release, or that a job before it failed.
   site:
     if: ${{ !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || github.event_name == 'workflow_dispatch') }}

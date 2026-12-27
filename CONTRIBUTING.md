@@ -138,7 +138,7 @@ It doesn't run the live demo. To check that, run `nix run .#check-demo`:
 
 It needs network, since TikZJax comes from jsDelivr.
 
-CI deploys the site to GitHub Pages when you push a release tag. To deploy it at another time, run the CI workflow by hand from the Actions tab of the repository: from a tag, it deploys that release again, and from a branch, the development version.
+CI deploys the site to GitHub Pages when you push a release tag. To deploy it at another time, run the CI workflow by hand from the Actions tab of the repository: from a tag, it deploys that release again, and from `main`, the development version. GitHub refuses to deploy from any other branch.
 
 Set up Pages one time, before the first release, in the settings of the repository: make GitHub Actions the source, and let release tags (`v*`) deploy to the `github-pages` environment.
 
