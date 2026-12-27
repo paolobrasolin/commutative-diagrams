@@ -1,0 +1,128 @@
+# The mutants that change nothing that a test could notice: see dev/mutation.lua.
+# Each line has the number of mutants that it covers, a library, what was done to it, and the changed line, as the report shows them but with no line number. In all of them, * stands for any text. A mutant counts for the first line that matches it. The comment above a group gives the reason.
+
+# \usetikzlibrary already makes @ a letter while it reads a library, and then puts back its category code. It doesn't do this for &, but there the first copy of the code is enough.
+3 * delete [-\kDStoreCatcodeOf*-]
+2 * delete [-\kDRestoreCatcodeOf*-]
+3 * delete [-\catcode`@=11*-]
+4 diorthono * *\kDAct*
+1 diorthono * *\catcode*
+
+# TeX makes the name of the macro before it changes \escapechar, since it looks for more digits after -1. And any negative number means no character.
+1 koinos delete {[-\kDEscapecharDisable-]
+1 koinos change *\escapechar=-[-1-]{+2+}}
+
+# \pgfkeys starts from /, so the first / of a path changes nothing.
+7 * token *{[-/-]*
+17 * token *=[-/-]*
+
+# In the pattern of an argument, this leaves a space at the start or at the end of the value, and pgf ignores it.
+17 * token *.* args={*[- -]*
+
+# The end of a number, the "by" of \advance and the first \relax of \ifx are optional here.
+8 * token *[-by-]*
+1 koinos token \catcode`@=11[-\relax-]
+1 katharizo token \ifx[-\relax-]#2\else*
+
+# The register then holds \the and the name of another register, and TikZ expands them when it reads the name of the node, before that register changes.
+4 velos token \ifx\c*\kDVelos*[-\expandafter-]{\the\kDVelosPrv*
+
+# What follows can't expand, or it is a length or a character already.
+14 * token *[-\noexpand-]*
+7 * token *[-\expandafter-]*
+2 * token *{[-\the-]\pgf@*
+1 ektropi delete [-\expandafter\expandafter-]
+2 * token *\pgfmathreturn[-\the-]*
+2 koinos token *`[-\string-]#1*
+
+# These spaces and commas are at the end of an item, where TeX or pgf ignore them.
+3 * token *[-,-]*
+2 * token *,[- -]*
+1 * token *}[- -]{
+
+# \long lets an argument have a \par. No caller passes one, and the handler of TikZ fails with a \par anyway.
+1 * token [-\long-]*
+1 * token *{[-\long-]\def*
+
+# An outer \kDIfNextHardCh already gobbled the spaces.
+2 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kD
+1 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}|
+1 ramma change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kD
+6 velos change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}*
+
+# These set a value that is already there, or that something else sets before it is used.
+1 koinos * *\kDGrpTok*={}*
+1 koinos delete [-\kDDumpingfalse-]
+1 koinos token *[-\ConTeXtfalse-]*
+2 mandyas empty the key /codi/every layout/.append style
+2 mandyas token *.append style={/codi/layouts/*=[-#1-]}*
+2 velos * *\kDVelosGlobalLabelOptions*={}*
+1 mitra empty the macro \kDExit
+1 mitra token *{\kDMitraParseAllRowsThen{[-#1-]}}}}
+
+# These macros only put back what they read, so the other branch gives the same.
+1 koinos token {[-\kDGSGroupThen-]#1}
+1 koinos token {[-\kDGSOtherThen-]#1}}
+
+# Nothing uses the dumps, apart from the tests that redefine \kDDump.
+2 koinos * *\kDDump*
+1 koinos * *\ifkDDumping*
+
+# An empty value is an error before this matters.
+2 katharizo always-false \ifx\relax#1
+
+# In the branch for the other formats, : is part of ->.
+1 katharizo token *##1[-:-]->##2*
+
+# The code computes the height of the center, and doesn't use it.
+4 mandyas * *\pgf@ya*\pgf@y*
+3 mandyas * *\advance\pgf@y by*\pgf@ya*
+4 mandyas * *\pgf@yc=*.5*\pgf@y*
+
+# pgf reads the function of the axis with no arguments.
+2 mandyas change *{kD_math_formula_axis_height}{[-0-]{+1+}}{
+
+# In a box, $$ is an empty formula too.
+2 mandyas token $[-\relax-]$*
+
+# For pgf, an empty point is the last one that it computed, and that is the same one here.
+4 diorthono token *\pgfpointadd{[-*
+6 diorthono token *\pgfpointdiff{[-*
+1 diorthono token *\pgfextract@process\Rd{[-*
+2 diorthono token *\pgfpathmoveto*
+
+# The unit pt already ends the length.
+1 diorthono token \ifdim*pt[-\relax-]
+
+# pgf reads a ) that closes nothing as if the ( were at the start, and here it is.
+1 mandyas token *xshift=[-(-]#1)*
+
+# A change of 1sp is too small for the logs.
+1 mandyas change inner sep=[-0-]{+1+}sp,
+1 mandyas change /tikz/line width=[-1-]{+2+}sp,
+
+# TikZ reads all of these as the same distance.
+6 mandyas token */metric=*
+4 mandyas token *@{##1}{*{-[-1-]}*
+4 mandyas token *@{##1}{*{[-1-]}*
+1 mandyas token [-\pgf@process-]{\pgf@marshal}
+
+# The other libraries load koinos too.
+1 ramma delete [-\usetikzlibrary[commutative-diagrams.koinos]-]
+
+# The second .search also replaces this one: see the BUG in diagrams.lvt.
+1 ramma token .search also=/[-bapto-],
+
+# This branch never runs, since the condition compares a macro with its content. The other one does the same.
+3 kodi.sty * \ifx*\pgfkeyscurrentvalue*\pgfkeysnovalue*
+
+# The end of a file is also the end of its code.
+4 * delete [-\endinput-]
+1 t-commutative-diagrams.tex * *\stopmodule*
+
+# What the package prints while it loads. The check with-packages of the flake looks at the version in the log of LaTeX.
+8 commutative-diagrams.sty * *\ProvidesPackage*
+14 commutative-diagrams.sty token *for*TeX*]
+17 t-commutative-diagrams.tex * *\writestatus*
+6 t-commutative-diagrams.tex token *for*TeX*}
+6 t-commutative-diagrams.tex * *\startmodule*
