@@ -88,12 +88,6 @@ To measure some tests only, give their names, as in `nix run .#coverage -- bapto
 
 When you add code, run `nix run .#coverage`, and add tests for the new code in the list. A test that runs code doesn't always check it: the test checks only what its log records.
 
-`nix flake check` runs the tests on the current TeX Live, and on the final ones of 2023 and 2024, against the same `.tlg` files.
-
-- Each past TeX Live comes from a nixpkgs input of the flake, pinned by commit.
-- ConTeXt doesn't work in the nixpkgs of 2023, so it is not tested there.
-- The `nixpkgs` input follows `nixos-unstable`, so it brings each new TeX Live. When it does, pin the year that it leaves behind in the same way.
-
 ## Documentation
 
 `doc/main.tex` and its chapters hold the manual. `l3build doc` joins them into one file, which is what CTAN gets.
