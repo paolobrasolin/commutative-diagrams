@@ -1,0 +1,19 @@
+% The parsers leave no characters behind. TikZ typesets with a font that has no characters, so TeX would warn about them, as version 1.1.1 did.
+% NOTE: LuaTeX and ConTeXt don't log these warnings here, but the other engines do.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\BODY
+
+\START
+\tracinglostchars=2
+
+\TEST{no missing characters from objects and layouts}{
+  \setbox0\hbox{\INSIDE{codi}{}\obj {X}; \obj [red] (Y) at (1,1) {X}; \obj {A & B \\ C & D \\}; \obj {A &[1em] B \\[1em] C & D \\};\OUTSIDE{codi}}
+}
+
+\TEST{no missing characters from arrows}{
+  \setbox0\hbox{\INSIDE{codi}{}\obj {A & B \\ C & D \\}; \mor A -> B; \mor A f:-> B g:-> D; \mor * -> C -> *; \mor [mid]:[red] A ["f", red]["g"]:[->] C;\OUTSIDE{codi}}
+}
+
+\END

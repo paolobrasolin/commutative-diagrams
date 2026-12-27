@@ -1,0 +1,237 @@
+% The user interface: \obj and \mor in whole diagrams, as the manual describes them.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{0pt}}
+\def\B{\BOX{20pt}{8pt}{4pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+% \NAMES{<options>}{<code>}{<names>}: draw a diagram, and log which of these names its nodes have.
+% NOTE: TikZ remembers the names of nodes across pictures, so forget them first.
+\def\NAMES#1#2#3{%
+  \TYPE{[\detokenize{#1}] \detokenize{#2}}%
+  \pgfkeys{/NAMES/.code={\FORGET{##1}}, /NAMES/.list={#3}}%
+  \setbox0\hbox{\INSIDE{codi}{[#1]}#2\OUTSIDE{codi}}%
+  \pgfkeys{/NAMES/.code={\TYPE{\space\space\detokenize{##1}: \IFNODE{##1}}}, /NAMES/.list={#3}}%
+}
+
+\BODY
+
+% NOTE: ConTeXt makes the bar active in the text. The diagrams undo that, but here TeX reads them as arguments of macros, before they start.
+\ifdefined\contextversion \catcode`\|=12 \fi
+
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
+
+\START
+
+\TEST{obj draws one object, or a layout if the content has a row}{
+  \DRAW{}{ \obj {\A}; \SHAPE{A} }
+  \DRAW{}{ \obj {\A \\}; \SHAPE{A} }
+  \DRAW{}{ \obj { \A \\ }; \SHAPE{A} }
+  \DRAW{}{ \obj {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+}
+
+\TEST{the options, the name and the place of an object}{
+  \DRAW{}{ \obj [draw] {\A}; \SHAPE{A} }
+  \DRAW{}{ \obj [draw] (X) at (30pt,20pt) {\A}; \SHAPE{X} }
+  \DRAW{}{ \obj [draw] [dashed] {\A}; \SHAPE{A} }
+}
+
+\TEST{the options, the name and the place of a layout}{
+  \DRAW{}{ \obj [draw] {\A & \B \\}; }
+  \DRAW{}{ \obj [square=30pt] (M) at (30pt,20pt) {\A & \B \\}; \SHAPE{M} \SHAPE{M-1-1} \SHAPE{M-1-2} \SHAPE{A} }
+}
+
+\TEST{two layouts in a diagram}{
+  \DRAW{}{ \obj (M) {\A & \B \\ \f & \A \\}; \obj (N) at (0pt,90pt) {\B \\}; \SHAPE{M} \SHAPE{N} }
+}
+
+\TEST{the options and the name of a cell}{
+  \DRAW{square=60pt}{ \obj {|[draw]| \A & |[draw, dashed] (X)| \B & |(Y)| \f \\}; \SHAPE{A} \SHAPE{X} \SHAPE{Y} }
+}
+
+\TEST{the spaces between rows and between columns}{
+  \DRAW{square=60pt}{
+    \obj (M) {\A & \A &[10pt] \A \\ \A & \A & \A \\[-20pt] \A & \A & \A \\};
+    \ANCHORS{M-1-1}{center} \ANCHORS{M-1-2}{center} \ANCHORS{M-1-3}{center}
+    \ANCHORS{M-2-1}{center} \ANCHORS{M-3-1}{center} \ANCHORS{M-3-3}{center}
+  }
+  \DRAW{square=60pt}{
+    \obj (M) {\A & \A & [10pt] \A \\ \A & \A & \A \\ [-20pt] \A & \A & \A \\};
+    \ANCHORS{M-1-3}{center} \ANCHORS{M-3-1}{center}
+  }
+  \DRAW{square=60pt}{
+    \obj (M) {\A &[10pt] \A & \A \\[10pt] \A & \A & \A \\ \A & \A & \A \\};
+    \ANCHORS{M-1-1}{center} \ANCHORS{M-1-2}{center} \ANCHORS{M-1-3}{center}
+    \ANCHORS{M-2-1}{center} \ANCHORS{M-3-1}{center}
+  }
+}
+
+\TEST{the space after the last row can be there, with or without a space in the code}{
+  \DRAW{}{ \obj (M) {\A \\ \B \\[10pt]}; \SHAPE{M} \ANCHORS{M-1-1}{center} }
+  \DRAW{}{ \obj (M) {\A \\ \B \\[10pt] }; \SHAPE{M} \ANCHORS{M-1-1}{center} }
+}
+
+\TEST{the options of a diagram}{
+  \DRAW{}{ \obj {\A & \B \\}; \ANCHORS{A}{center} \ANCHORS{B}{center} }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \ANCHORS{A}{center} \ANCHORS{B}{center} }
+  \DRAW{draw, square=60pt}{ \obj {\A & \B \\}; }
+}
+
+\TEST{mor draws arrows and labels}{
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A -> B; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A \f:-> B; \SHAPE{f} }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [>-, dashed] B; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor [draw]:[dashed] A \f:-> B; }
+}
+
+\TEST{objects and labels take their names from their contents}{
+  \NAMES{}{ \obj {A}; }{A, B}
+  \NAMES{}{ \obj {A & B \\}; }{A, B}
+  \NAMES{}{ \obj {\alpha X}; }{alpha X, \alpha X}
+  \NAMES{}{ \obj {A & B \\}; \mor A f:-> B; }{f}
+  \NAMES{}{ \obj {A & B \\}; \mor A ["\hat g"]:-> B; }{hat {g}, hat g}
+}
+
+\TEST{expand}{
+  \def\B{Z}
+  \def\A{\B}
+  \NAMES{}{ \obj {|[expand=none]| \A & |[expand=once]| \A & |[expand=full]| \A \\}; }{A, B, Z}
+  \NAMES{expand=full}{ \obj {\A}; }{A, B, Z}
+  \NAMES{}{ \obj [expand=full] {\A}; }{A, B, Z}
+  \NAMES{}{ \obj [expand=full] {\A & X \\}; }{A, B, Z}
+}
+
+% NOTE: a label takes its name when TikZ reads its text, so what comes after the text is too late. See issue #63.
+
+\TEST{the options that change the name of a label must come before its text}{
+  \def\B{Z}
+  \def\A{\B}
+  \NAMES{}{ \obj {X & Y \\}; \mor X [expand=full, "\A"]:-> Y; }{A, B, Z}
+  \NAMES{}{ \obj {X & Y \\}; \mor X ["\A", expand=full]:-> Y; }{A, B, Z}
+  \NAMES{}{ \obj {X & Y \\}; \mor [expand=full] X \A:-> Y; }{A, B, Z}
+}
+
+\TEST{overwrite}{
+  \NAMES{}{ \obj {|[overwrite=false] (P)| A & |[overwrite=alias] (Q)| B & |[overwrite=true] (R)| C \\}; }{P, A, Q, B, R, C}
+  \NAMES{overwrite=alias}{ \obj {|(P)| A & |(Q)| B \\}; }{P, A, Q, B}
+  \NAMES{}{ \obj [overwrite=alias] {|(P)| A & |(Q)| B \\}; }{P, A, Q, B}
+  \NAMES{}{ \obj {|(P)| A & A \\}; }{P, A}
+  \NAMES{}{ \obj {A & B \\}; \mor A [name=P, "f"]:-> B; }{P, f}
+}
+
+\TEST{replace and remove characters}{
+  \NAMES{}{ \obj {|[replace character=F with G]| \lim F & |[remove character=F]| \lim F \\}; }{lim F, lim G, lim}
+  \NAMES{}{ \obj {|[replace charcode=92 with /]| \lim F & |[remove charcode=32]| \lim F \\}; }{lim F, /lim F, limF}
+  \NAMES{}{ \obj {|[remove characters=abc]| abcd \\}; }{abcd, d}
+  \NAMES{replace character=F with G}{ \obj {F}; }{F, G}
+}
+
+% \OUTSIDEKEYS<keys of a name>: run these keys before a diagram, and log if they change its names.
+\def\OUTSIDEKEYS#1#2#3{%
+  \begingroup
+  \LOGERRORS
+  \def\B{Z}%
+  \def\A{\B}%
+  \TYPE{\detokenize{#1}}%
+  #1%
+  \NAMES{}{#2}{#3}%
+  \endgroup
+}
+
+% BUG: a label without a colon disappears, with no error. The parser gives it to the arrow as an option, and the handler of quotes, which the whole path has, takes the text and does nothing with it. It must be an error, as any other key that an arrow doesn't know. See issue #59.
+% NOTE: the labels have a frame here, so the log shows if there is one.
+
+\TEST{BUG: a label without a colon}{
+  \NAMES{}{ \obj {A & B \\}; \mor A ["f"]:-> B; }{f}
+  \NAMES{}{ \obj {A & B \\}; \mor A ["f", ->] B; }{f}
+  \DRAW{square=60pt, /codi/every label/.append style={draw}}{ \obj {\A & \B \\}; \mor A ["\f"]:-> B; }
+  \DRAW{square=60pt, /codi/every label/.append style={draw}}{ \obj {\A & \B \\}; \mor A ["\f", ->] B; }
+}
+
+% BUG: the manual gives these keys as /codi/overwrite, /codi/expand and so on, but none of them exists with its whole path. With \pgfqkeys{/codi}, only the keys of katharizo do: ramma has two `.search also`, and the second one replaces the first one. All of them must work, in both ways. See issue #58.
+
+\TEST{BUG: the keys of names, outside of a diagram}{
+  \OUTSIDEKEYS{\pgfkeys{/codi/overwrite=alias}}{ \obj (P) {A}; }{P, A}
+  \OUTSIDEKEYS{\pgfkeys{/codi/expand=full}}{ \obj {\A}; }{A, B, Z}
+  \OUTSIDEKEYS{\pgfkeys{/codi/replace character=F with G}}{ \obj {F}; }{F, G}
+  \OUTSIDEKEYS{\pgfqkeys{/codi}{overwrite=alias}}{ \obj (P) {A}; }{P, A}
+  \OUTSIDEKEYS{\pgfqkeys{/codi}{expand=full}}{ \obj {\A}; }{A, B, Z}
+  \OUTSIDEKEYS{\pgfqkeys{/codi}{replace character=F with G}}{ \obj {F}; }{F, G}
+}
+
+\TEST{each layer looks for its keys in its own library of styles}{
+  \pgfkeys{
+    /codi/diagrams/layer/.code={\TYPE{diagram #1}},
+    /codi/layouts/layer/.code={\TYPE{layout #1}},
+    /codi/objects/layer/.code={\TYPE{object #1}},
+    /codi/arrows/layer/.code={\TYPE{arrow #1}},
+    /codi/labels/layer/.code={\TYPE{label #1}}
+  }
+  \setbox0\hbox{%
+    \INSIDE{codi}{[layer=1]}
+    \obj [layer=1] {|[layer=1]| \A & \B \\};
+    \obj [layer=2] {\f};
+    \mor A ["f", layer=1]:[layer=1] B;
+    \mor [layer=2]:[layer=2] A g:-> B;
+    \OUTSIDE{codi}%
+  }
+}
+
+\TEST{every diagram, every layout, every object, every arrow and every label}{
+  \pgfkeys{
+    /codi/every diagram/.append code={\TYPE{every diagram}},
+    /codi/every layout/.append code={\TYPE{every layout}},
+    /codi/every object/.append code={\TYPE{every object}},
+    /codi/every arrow/.append code={\TYPE{every arrow}},
+    /codi/every label/.append code={\TYPE{every label}}
+  }
+  \setbox0\hbox{\INSIDE{codi}{}\TYPE{a layout:}\obj {\A & \B \\};\TYPE{an object:}\obj {\f};\TYPE{an arrow:}\mor A g:-> B;\OUTSIDE{codi}}
+}
+
+% BUG: a style in these libraries can't use the keys of TikZ, although the manual gives this very example. It must work without `/tikz/.cd`. See issue #48.
+
+\TEST{BUG: a style of the user in the library of the arrows}{
+  \LOGERRORS
+  \pgfkeys{/codi/arrows/fat/.style={ultra thick}}
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A fat B; }
+  \pgfkeys{/codi/arrows/fat/.style={/tikz/.cd, ultra thick}}
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A fat B; }
+  \DRAW{square=60pt, fat/.style={ultra thick}}{ \obj {\A & \B \\}; \mor A fat B; }
+}
+
+\TEST{the options of a diagram are for that diagram only}{
+  \def\DIAGRAM#1{\setbox0\hbox{\kDRammaOpen#1 \obj {\A & \B \\}; \ANCHORS{A}{center}\ANCHORS{B}{center}\kDRammaShut}}
+  \DIAGRAM{[square=30pt]}
+  \DIAGRAM{}
+  \DIAGRAM{ [square=30pt]}
+  \setbox0\hbox{%
+    \kDRammaOpen[square=30pt]\kDRammaShut
+    \kDRammaOpen \obj {\A & \B \\}; \ANCHORS{A}{center}\ANCHORS{B}{center}\kDRammaShut
+  }
+}
+
+% NOTE: the library diorthono fixes this in TikZ, and diorthono.lvt has all the cases. This one shows that the package loads the fix: TikZ alone draws a point.
+
+\TEST{the package fixes the parts of curves in TikZ}{
+  \DRAW{}{
+    \pgfpathcurvebetweentime{1}{0}{\pgfpoint{0pt}{0pt}}{\pgfpoint{0pt}{40pt}}{\pgfpoint{80pt}{80pt}}{\pgfpoint{80pt}{0pt}}
+    \pgfusepath{stroke}
+  }
+}
+
+% NOTE: this diagram is not in the argument of a macro, so it shows that ConTeXt reads the bars.
+
+\BEGINTEST{the options of a cell, outside of all macros}
+\ifdefined\contextversion \catcode`\|=13 \fi
+\setbox0\hbox\bgroup
+\INSIDE{codi}{}
+\obj { |[inner sep=10pt]| \A & \B \\ };
+\SHAPE{A}
+\OUTSIDE{codi}
+\egroup
+\ENDTEST
+
+\END

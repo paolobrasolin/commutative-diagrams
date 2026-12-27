@@ -25,4 +25,12 @@
   \MACROS{after}
 }
 
+% NOTE: the package doesn't use the library matrix, but documents that load the package can.
+
+\TEST{the package also loads these libraries of TikZ}{
+  \TYPE{matrix: \pgfkeysifdefined{/tikz/matrix of nodes/.@cmd}{yes}{no}}
+  \TYPE{positioning: \pgfkeysifdefined{/tikz/on grid/.@cmd}{yes}{no}}
+  \TYPE{calc: \expandafter\ifx\csname tikz@cc@parse\endcsname\relax no\else yes\fi}
+}
+
 \END

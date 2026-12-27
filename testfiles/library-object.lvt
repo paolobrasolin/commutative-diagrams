@@ -1,0 +1,21 @@
+% BUG: in ConTeXt, \obj stops with an error in a tikzpicture with the option codi: `Argument of \kDAct has an extra }`. The manual gives this use as an example. It must draw the object and give it a name, as the environment codi does. See issue #55.
+% NOTE: the environment tikzpicture of ConTeXt contains \let\meaning\meaningless, and katharizo needs the real \meaning. The environment codi of ConTeXt doesn't start with this code.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams}
+
+\BODY
+
+\START
+\EXPECTERROR
+
+\TEST{an object in a tikzpicture with the option codi}{
+  \setbox0\hbox{%
+    \INSIDE{tikzpicture}{[codi]}%
+    \obj {X};
+    \NODE{X}
+    \OUTSIDE{tikzpicture}%
+  }
+}
+
+\END

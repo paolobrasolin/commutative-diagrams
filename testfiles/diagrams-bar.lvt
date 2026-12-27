@@ -1,0 +1,16 @@
+% The bars around the options of a cell: \obj needs them with their usual category code.
+% BUG: a document can make the bar active, for example with \MakeShortVerb, and then the options of the cells become part of their content. The diagrams put back the usual category code only with ConTeXt, whose bar is always active in the text. So this test has a log for ConTeXt. They must do it with all the formats. See issue #60.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\BODY
+
+\START
+
+\BEGINTEST{BUG: the category code of an active bar inside a diagram}
+\catcode`\|=13
+\setbox0\hbox{\INSIDE{codi}{}\TYPE{\the\catcode`\|}\OUTSIDE{codi}}
+\TYPE{after the diagram: \the\catcode`\|}
+\ENDTEST
+
+\END

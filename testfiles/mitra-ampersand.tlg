@@ -1,0 +1,9 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: the category code of & after the library loads
+============================================================
+it was 11, and it is 11
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

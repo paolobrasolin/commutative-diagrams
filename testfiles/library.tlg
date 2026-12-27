@@ -7,5 +7,12 @@ before: \obj no, \mor no
 inside: \obj yes, \mor yes
 after: \obj no, \mor no
 ============================================================
+============================================================
+TEST 2: the package also loads these libraries of TikZ
+============================================================
+matrix: yes
+positioning: yes
+calc: yes
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

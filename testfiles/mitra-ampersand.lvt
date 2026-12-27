@@ -1,0 +1,20 @@
+% The library mitra gives & a category code of its own while it loads, and then puts back the one that & had: commutative-diagrams.mitra.
+% NOTE: \usetikzlibrary does the same for @, but not for &.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{matrix}
+\edef\BEFORE{\the\catcode`\&}
+\catcode`\&=11
+\usetikzlibrary{commutative-diagrams.mitra}
+\edef\AFTER{\the\catcode`\&}
+\catcode`\&=\BEFORE\relax
+
+\BODY
+
+\START
+
+\TEST{the category code of & after the library loads}{
+  \TYPE{it was 11, and it is \AFTER}
+}
+
+\END
