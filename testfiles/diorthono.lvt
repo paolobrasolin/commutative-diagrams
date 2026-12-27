@@ -1,0 +1,42 @@
+% The fix of \pgfpathcurvebetweentime: commutative-diagrams.diorthono.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.diorthono}
+
+% \CURVE<macro>{<start>}{<end>}: log the part of a curve between two times that <macro> draws. The curve goes from (10,5) to (90,15).
+\def\CURVE#1#2#3{%
+  \TYPE{\string#1\space from #2 to #3}%
+  \setbox0\hbox{%
+    \LOGPATHS
+    \tikzpicture
+    \pgfpathmoveto{\pgfpoint{0pt}{0pt}}%
+    #1{#2}{#3}{\pgfpoint{10pt}{5pt}}{\pgfpoint{0pt}{40pt}}{\pgfpoint{80pt}{80pt}}{\pgfpoint{90pt}{15pt}}%
+    \pgfusepath{stroke}%
+    \endtikzpicture
+  }%
+}
+
+\BODY
+
+\START
+
+\TEST{a part of a curve}{
+  \CURVE\pgfpathcurvebetweentime{0}{1}
+  \CURVE\pgfpathcurvebetweentime{0}{0.5}
+  \CURVE\pgfpathcurvebetweentime{0.5}{1}
+  \CURVE\pgfpathcurvebetweentime{0.25}{0.75}
+}
+
+\TEST{a part of a curve, backward}{
+  \CURVE\pgfpathcurvebetweentime{1}{0}
+  \CURVE\pgfpathcurvebetweentime{0.5}{0}
+  \CURVE\pgfpathcurvebetweentime{1}{0.5}
+  \CURVE\pgfpathcurvebetweentime{0.75}{0.25}
+}
+
+\TEST{a part of a curve that goes on from the path before it}{
+  \CURVE\pgfpathcurvebetweentimecontinue{0}{0.5}
+  \CURVE\pgfpathcurvebetweentimecontinue{0.5}{0}
+}
+
+\END

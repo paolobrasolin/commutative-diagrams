@@ -1,0 +1,36 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: a part of a curve
+============================================================
+\pgfpathcurvebetweentime from 0 to 1
+stroke (0.0,0.0) (10.0,5.0) .. (0.0,40.0) (80.0,80.0) .. (90.0,15.0), width 0.4
+\pgfpathcurvebetweentime from 0 to 0.5
+stroke (0.0,0.0) (10.0,5.0) .. (5.0,22.5) (22.5,41.3) .. (42.5,47.5), width 0.4
+\pgfpathcurvebetweentime from 0.5 to 1
+stroke (0.0,0.0) (42.5,47.5) .. (62.5,53.8) (85.0,47.5) .. (90.0,15.0), width 0.4
+\pgfpathcurvebetweentime from 0.25 to 0.75
+stroke (0.0,0.0) (16.9,30.5) .. (29.4,45.8) (54.4,55.5) .. (71.9,45.8), width 0.4
+============================================================
+============================================================
+TEST 2: a part of a curve, backward
+============================================================
+\pgfpathcurvebetweentime from 1 to 0
+stroke (0.0,0.0) (90.0,15.0) .. (80.0,80.0) (0.0,40.0) .. (10.0,5.0), width 0.4
+\pgfpathcurvebetweentime from 0.5 to 0
+stroke (0.0,0.0) (42.5,47.5) .. (22.5,41.3) (5.0,22.5) .. (10.0,5.0), width 0.4
+\pgfpathcurvebetweentime from 1 to 0.5
+stroke (0.0,0.0) (90.0,15.0) .. (85.0,47.5) (62.5,53.8) .. (42.5,47.5), width 0.4
+\pgfpathcurvebetweentime from 0.75 to 0.25
+stroke (0.0,0.0) (71.9,45.8) .. (54.4,55.5) (29.4,45.8) .. (16.9,30.5), width 0.4
+============================================================
+============================================================
+TEST 3: a part of a curve that goes on from the path before it
+============================================================
+\pgfpathcurvebetweentimecontinue from 0 to 0.5
+stroke (0.0,0.0) .. (5.0,22.5) (22.5,41.3) .. (42.5,47.5), width 0.4
+\pgfpathcurvebetweentimecontinue from 0.5 to 0
+stroke (0.0,0.0) .. (22.5,41.3) (5.0,22.5) .. (10.0,5.0), width 0.4
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0
