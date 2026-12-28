@@ -94,6 +94,11 @@ B: codi baseline centered rectangle, center (20.0,0.5)
 A: codi baseline centered rectangle, center (-32.5,0.5)
 B: codi baseline centered rectangle, center (27.5,0.5)
 [draw, square=60pt]
+[ square=60pt]
+A: codi baseline centered rectangle, center (-32.5,0.5)
+B: codi baseline centered rectangle, center (27.5,0.5)
+[ leap/.style={dashed}, square=60pt ]
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4, dash {3.0pt,3.0pt}
 ============================================================
 ============================================================
 TEST 9: mor draws arrows and labels

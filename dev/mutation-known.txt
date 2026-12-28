@@ -37,7 +37,7 @@
 
 # These spaces and commas are at the end of an item, where TeX or pgf ignore them.
 3 * token *[-,-]*
-2 * token *,[- -]*
+1 * token *,[- -]*
 1 * token *}[- -]{
 
 # \long lets an argument have a \par. No caller passes one, and the handler of TikZ fails with a \par anyway.

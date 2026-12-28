@@ -78,6 +78,12 @@
   \DRAW{}{ \obj {\A & \B \\}; \ANCHORS{A}{center} \ANCHORS{B}{center} }
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \ANCHORS{A}{center} \ANCHORS{B}{center} }
   \DRAW{draw, square=60pt}{ \obj {\A & \B \\}; }
+  % NOTE: TeX reads a line break after the bracket as a space.
+  \DRAW{ square=60pt}{ \obj {\A & \B \\}; \ANCHORS{A}{center} \ANCHORS{B}{center} }
+  \DRAW{
+    leap/.style={dashed},
+    square=60pt
+  }{ \obj {\A & \B \\}; \mor A leap B; }
 }
 
 \TEST{mor draws arrows and labels}{
