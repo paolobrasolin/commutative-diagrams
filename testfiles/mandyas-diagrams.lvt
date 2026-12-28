@@ -71,12 +71,19 @@
   \GRID{hexagonal=horizontal side 40pt angle 45, on grid=false}
 }
 
-\TEST{the lengths can be products and sums}{
+\TEST{the lengths can be products, sums and functions}{
   \GRID{tetragonal=base 0.5*80pt height 2*15pt}
   \GRID{hexagonal=horizontal side 0.5*80pt angle 45}
   \GRID{golden=20pt+30pt}
   \GRID{hexagonal=horizontal side 20pt+20pt angle 60}
   \GRID{hexagonal=vertical side 20pt+20pt angle 60}
+  \GRID{square={max(20pt,40pt)}}
+  \GRID{golden={max(20pt,50pt)}}
+  \GRID{hexagonal=horizontal side {max(20pt,40pt)} angle {max(45,60)}}
+  \GRID{hexagonal=vertical side {max(20pt,40pt)} angle {max(45,60)}}
+  \GRID{hexagonal=horizontal side {{20pt+20pt}} angle {{60}}}
+  % NOTE: these values are coordinates, so the axes are not at a right angle.
+  \GRID{tetragonal=base {(40pt,0pt)} height {(10pt,30pt)}}
 }
 
 \END

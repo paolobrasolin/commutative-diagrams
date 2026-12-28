@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept a space or a line break at the start of the options of a diagram, as in `\begin{codi}[ square=4em]`, which made the first option an unknown key
 - Remove the warnings "Missing character: There is no , in font nullfont!" of the `hexagonal` grids, and the comma and the spaces that these grids and the `/kD/...` keys of `kodi.sty` left in the text outside of a diagram
 - Make the `golden` and `hexagonal` grids right when the length is a sum, such as `golden=20pt+30pt`
+- Accept a length with a comma, such as `golden={max(20pt,30pt)}`, in the `golden`, `square` and `hexagonal` grids
 
 ## [1.1.2] - 2024-04-22
 

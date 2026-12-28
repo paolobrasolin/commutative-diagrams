@@ -76,7 +76,7 @@
 
 \def\SUM{20pt+30pt}
 
-\TEST{the lengths can be sums}{
+\TEST{the lengths can be sums and functions}{
   \LAYOUT{}{square=20pt+20pt}
   \LAYOUT{}{golden=20pt+30pt}
   \LAYOUT{}{hexagonal=horizontal side 20pt+20pt angle 60}
@@ -89,6 +89,14 @@
   \LAYOUT{golden=20pt+30pt}{}
   \LAYOUT{hexagonal=horizontal side 20pt+20pt angle 60}{}
   \LAYOUT{hexagonal=vertical side 20pt+20pt angle 60}{}
+  \LAYOUT{}{square={max(20pt,40pt)}}
+  \LAYOUT{}{golden={max(20pt,50pt)}}
+  \LAYOUT{}{hexagonal={horizontal side {max(20pt,40pt)} angle {max(45,60)}}}
+  \LAYOUT{}{hexagonal={vertical side {max(20pt,40pt)} angle {max(45,60)}}}
+  \LAYOUT{square={max(20pt,40pt)}}{}
+  \LAYOUT{golden={max(20pt,50pt)}}{}
+  \LAYOUT{hexagonal=horizontal side {max(20pt,40pt)} angle {max(45,60)}}{}
+  \LAYOUT{hexagonal=vertical side {max(20pt,40pt)} angle {max(45,60)}}{}
 }
 
 \END
