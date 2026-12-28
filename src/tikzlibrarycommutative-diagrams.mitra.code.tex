@@ -55,6 +55,7 @@
 
 \def\kDMitraParseMatrixTableThen#1{%
   \kDMitraMatOutTok={}%
+  \ifConTeXt\kDMitraUnifyAmpersands\fi
   \expandafter\kDMitraParseTable\the\kDGrpTok\kD
   #1}
 
@@ -76,7 +77,26 @@
   {#1}}}}
 
 \kDStoreCatcodeOf &
-\ifConTeXt\catcode`&=12\else\catcode`&=4\fi
+\ifConTeXt
+  % NOTE: & has the category code 12 in the text of ConTeXt, and 4 inside \starttikzpicture.
+  %   For TeX these are two tokens, and the parser looks for the first one. So replace the second one with it.
+  %   The \relax before each cell keeps TeX from removing the braces around the cell.
+  \catcode`&=4
+  \def\kDMitraUnifyAmpersands{%
+    \edef\kDAct{\kDGrpTok={}\noexpand\kDMitraUnifyNextAmpersand\relax\the\kDGrpTok&\noexpand\kD}%
+    \kDAct}
+  \def\kDMitraUnifyNextAmpersand#1&#2\kD{%
+    \kDMitraTmpTok\expandafter{\kDGobbleHardTok#1}%
+    \kDAppend\kDMitraTmpTok\kDGrpTok
+    \if\relax\detokenize{#2}\relax\else
+      \kDMitraTmpTok\expandafter{\string&}%
+      \kDAppend\kDMitraTmpTok\kDGrpTok
+      \kDMitraUnifyNextAmpersand\relax#2\kD
+    \fi}
+  \catcode`&=12
+\else
+  \catcode`&=4
+\fi
 \def\kDMitraMarkRowEndBefore#1#2\\{#1#2&\kD\\}
 \kDRestoreCatcodeOf &
 

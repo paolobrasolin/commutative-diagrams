@@ -96,11 +96,9 @@
 \newtoks\kDKatharizoStringified
 
 \def\kDKatharizoStringify#1\kD{
+  % NOTE: \detokenize writes each # twice. The definition reads ## as one #, so the string has as many # as the content.
   \def\kDFoo{#1}
-  \edef\kDFoo{\meaning\kDFoo}
-  % NOTE: in recent versions of ConTeXt \macro does not output an arrow
-  \ifdefined\contextversion\def\kDAct##1:##2\kD{##2}\else\def\kDAct##1:->##2\kD{##2}\fi
-  \edef\kDFoo{\expandafter\kDAct\kDFoo\kD}
+  \edef\kDFoo{\detokenize\expandafter{\kDFoo}}
   \kDKatharizoStringified\expandafter{\kDFoo}
 }
 

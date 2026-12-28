@@ -57,6 +57,8 @@
   \CLEAN{:}
   \CLEAN{\foo}
   \CLEAN{_}
+  % NOTE: TeX writes each # of the content twice, so the log has more of them there. The name must have two.
+  \CLEAN{a##b}
 }
 
 \TEST{replace charcode and replace character}{

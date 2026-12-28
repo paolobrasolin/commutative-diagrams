@@ -1,9 +1,37 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: an object in a tikzpicture with the option codi
+TEST 1: objects, layouts and arrows in a tikzpicture with the option codi
 ============================================================
+an object
 X: node
+a layout and an arrow
+stroke (-8.3,-5.3) rectangle +(16.7,16.7), width 0.4
+fill (2.0,0.0) -- (-1.2,1.6) -- (0.0,0.0) -- (-1.2,-1.6), width 0.4
+stroke (-21.4,16.6) -- (15.1,-16.5), width 0.4
+M: rectangle, center (0.0,0.0), base (0.0,-28.1), south west (-42.0,-37.0), north east (42.0,37.0)
+B: codi baseline centered rectangle, center (25.1,24.4), base (25.1,21.9), south west (11.6,16.4), north east (38.6,33.4)
+foo: codi baseline centered rectangle, center (25.1,-25.6), base (25.1,-28.1), south west (16.6,-33.6), north east (33.6,-16.6)
+f: rectangle, center (2.8,3.6), base (2.8,1.6), south west (-2.4,-0.6), north east (8.0,7.8)
+M-2-1: codi baseline centered rectangle, center (-29.9,-25.6), base (-29.9,-28.1), south west (-33.4,-31.6), north east (-26.4,-24.6)
+the names in a layout
+P: no node
+|P| x: node
+Q: no node
+|Q| y: node
+lim F: node
+a layout with both kinds of ampersands
+U: node
+V: node
+Z: node
+a cell that starts with the same character twice, right after the ampersand
+K: node
+LL: node
+M: node
+in the argument of a macro
+S: node
+lim G: node
+h: node
 ============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

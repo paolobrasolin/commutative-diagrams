@@ -71,9 +71,6 @@
 # An empty value is an error before this matters.
 2 katharizo always-false \ifx\relax#1
 
-# In the branch for the other formats, : is part of ->.
-1 katharizo token *##1[-:-]->##2*
-
 # The code computes the height of the center, and doesn't use it.
 4 mandyas * *\pgf@ya*\pgf@y*
 3 mandyas * *\advance\pgf@y by*\pgf@ya*
@@ -126,3 +123,6 @@
 17 t-commutative-diagrams.tex * *\writestatus*
 6 t-commutative-diagrams.tex token *for*TeX*}
 6 t-commutative-diagrams.tex * *\startmodule*
+
+# If #2 is empty, \if finds \else in the place of this \relax, and TeX puts a \relax before it.
+1 mitra token \if\relax\detokenize{#2}[-\relax-]\else

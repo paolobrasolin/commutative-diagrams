@@ -1,21 +1,74 @@
-% BUG: in ConTeXt, \obj stops with an error in a tikzpicture with the option codi: `Argument of \kDAct has an extra }`. The manual gives this use as an example. It must draw the object and give it a name, as the environment codi does. See issue #55.
-% NOTE: the environment tikzpicture of ConTeXt contains \let\meaning\meaningless, and katharizo needs the real \meaning. The environment codi of ConTeXt doesn't start with this code.
+% Objects, layouts and arrows in a tikzpicture with the option codi, as in the example of the manual for the TikZ library.
+% NOTE: in ConTeXt this environment changes more than the environment codi does. It contains \let\meaning\meaningless, and it gives & the category code 4, which is 12 in the text. TeX reads the argument of a macro with the category codes of the text, so only the last of these diagrams is in one.
 \input cd-test.tex\relax
 \USE{tikz}
 \usetikzlibrary{commutative-diagrams}
 
+\def\A{\BOX{10pt}{8pt}{2pt}}
+\def\B{\BOX{20pt}{8pt}{2pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+% \ROW{<cells>}: a layout with one more cell. In ConTeXt, the & of this macro and the ones in its argument have different category codes.
+\def\ROW#1{\obj {#1 & Z \\};}
+
+% \PICTURE{<code>}: typeset a picture that TeX reads as the argument of a macro.
+\def\PICTURE#1{\setbox0\hbox{#1}}
+
 \BODY
 
-\START
-\EXPECTERROR
+% NOTE: the fonts of the formats have slightly different units, and the grids and the labels use them.
+\fontdimen5\font=4pt
+\fontdimen6\font=10pt
 
-\TEST{an object in a tikzpicture with the option codi}{
-  \setbox0\hbox{%
-    \INSIDE{tikzpicture}{[codi]}%
-    \obj {X};
-    \NODE{X}
-    \OUTSIDE{tikzpicture}%
-  }
+\START
+
+\BEGINTEST{objects, layouts and arrows in a tikzpicture with the option codi}
+\TYPE{an object}
+\setbox0\hbox{%
+  \INSIDE{tikzpicture}{[codi]}%
+  \obj {X};
+  \NODE{X}
+  \OUTSIDE{tikzpicture}%
 }
+\TYPE{a layout and an arrow}
+\setbox0\hbox{%
+  \LOGPATHS
+  \INSIDE{tikzpicture}{[codi]}%
+  \obj (M) {|[draw]| \A &[10pt] \B \\[5pt] & |(foo)| \A \\};
+  \mor A \f:-> foo;
+  \SHAPE{M} \SHAPE{B} \SHAPE{foo} \SHAPE{f} \SHAPE{M-2-1}
+  \OUTSIDE{tikzpicture}%
+}
+\TYPE{the names in a layout}
+% NOTE: the braces around a cell make the bars a part of its content.
+\setbox0\hbox{%
+  \INSIDE{tikzpicture}{[codi]}%
+  \obj {{|(P)| x}&{|(Q)| y}&\lim F \\};
+  \NODE{P} \NODE{|P| x} \NODE{Q} \NODE{|Q| y} \NODE{lim F}
+  \OUTSIDE{tikzpicture}%
+}
+\TYPE{a layout with both kinds of ampersands}
+\setbox0\hbox{%
+  \INSIDE{tikzpicture}{[codi]}%
+  \ROW{U & V}
+  \NODE{U} \NODE{V} \NODE{Z}
+  \OUTSIDE{tikzpicture}%
+}
+\TYPE{a cell that starts with the same character twice, right after the ampersand}
+\setbox0\hbox{%
+  \INSIDE{tikzpicture}{[codi]}%
+  \obj {K&LL&M \\};
+  \NODE{K} \NODE{LL} \NODE{M}
+  \OUTSIDE{tikzpicture}%
+}
+\TYPE{in the argument of a macro}
+\PICTURE{%
+  \INSIDE{tikzpicture}{[codi]}%
+  \obj {S & \lim G \\};
+  \mor S h:-> {lim G};
+  \NODE{S} \NODE{lim G} \NODE{h}
+  \OUTSIDE{tikzpicture}%
+}
+\ENDTEST
 
 \END
