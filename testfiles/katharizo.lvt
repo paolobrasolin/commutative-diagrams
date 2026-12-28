@@ -91,6 +91,14 @@
     remove charcode=66,
     remove charcodes=67,
     remove charcodes=68 69 70,
+    remove characters=j{kl},
+    remove characters=m#\#n,
+    remove characters=,
+    remove characters={ },
+    remove characters={{ }},
+    remove charcodes=,
+    remove charcodes={ },
+    remove charcodes={{ }},
   }
   \CLEAN{a z}
   \CLEAN{abz}
@@ -100,6 +108,8 @@
   \CLEAN{ABZ}
   \CLEAN{ACZ}
   \CLEAN{ADEFZ}
+  \CLEAN{ajklz}
+  \CLEAN{am\#nz}
 }
 
 \TEST{the same character twice}{
@@ -124,8 +134,6 @@
   \LOGERRORS
   \pgfqkeys{/katharizo}{input=foo}
 }
-
-% NOTE: `remove characters` and `remove charcodes` need a value that is not empty. Without one, they read the rest of the file, and TeX stops, so no test can have that. See issue #62.
 
 % NOTE: TeX reads many spaces as one, and none after a control word, so some of these cases log the same line.
 % NOTE: pgfkeys trims the spaces around a value before the library gets it, even inside the braces.

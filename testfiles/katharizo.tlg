@@ -48,6 +48,8 @@ TEST 5: remove character, charcode, characters and charcodes
 [ABZ] -> [AZ]
 [ACZ] -> [AZ]
 [ADEFZ] -> [AZ]
+[ajklz] -> [az]
+[am\#nz] -> [az]
 ============================================================
 ============================================================
 TEST 6: the same character twice

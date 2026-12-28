@@ -50,8 +50,9 @@
     \pgfkeys{/katharizo/replacements/characters/#1/.initial={#2}}%
   },
   remove charcode/.style={/katharizo/replace charcode={{#1} with {}}},
+  % NOTE: pgfkeys ignores a space at the start of a value, so without {} the loop would find no space when #1 is empty.
   remove charcodes/.style args={#1}{%
-    /katharizo/remove charcodes loop={#1 \kD},
+    /katharizo/remove charcodes loop={#1 {} \kD},
   },
   remove charcodes loop/.code args={#1 #2\kD}{%
     % \message{|||#1|#2|||}
@@ -64,7 +65,9 @@
     \pgfkeys{/katharizo/replacements/characters/\kDFoo/.initial={#2}}%
   },
   remove character/.style={/katharizo/replace character={{#1} with {}}},
-  remove characters/.code args={#1#2}{%
+  % NOTE: if the value is empty, the first \relax is #1 of the loop, and the second one ends #2. If not, the first one ends #2, and the second one is #3.
+  remove characters/.style={/katharizo/remove characters loop={#1\relax\relax}},
+  remove characters loop/.code args={#1#2\relax#3}{%
     \ifx\relax#1\else\pgfkeys{/katharizo/remove character={#1}}\fi
     \ifx\relax#2\else\pgfkeys{/katharizo/remove characters={#2}}\fi
   },

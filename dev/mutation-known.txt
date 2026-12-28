@@ -68,9 +68,6 @@
 2 koinos * *\kDDump*
 1 koinos * *\ifkDDumping*
 
-# An empty value is an error before this matters.
-2 katharizo always-false \ifx\relax#1
-
 # The code computes the height of the center, and doesn't use it.
 4 mandyas * *\pgf@ya*\pgf@y*
 3 mandyas * *\advance\pgf@y by*\pgf@ya*
