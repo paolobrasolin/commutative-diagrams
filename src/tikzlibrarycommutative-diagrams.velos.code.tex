@@ -23,14 +23,18 @@
   %   and avoid any conflict a priori.
   /velos/install quote handler/.style={
     /handlers/first char syntax=true,
-    /handlers/first char syntax/the character "/.initial=\kDVelosQuoteHandler,
+    /handlers/first char syntax/the character "/.initial=#1,
     % NOTE: next line is required by recent versions of ConTeXt
-    /handlers/first char syntax/the character U+0022 'quotation mark'/.initial=\kDVelosQuoteHandler,
+    /handlers/first char syntax/the character U+0022 'quotation mark'/.initial=#1,
     % node quotes mean={node contents={#1}},
     % edge quotes mean={node contents={#1}}
   },
+  /velos/install quote handler/.default=\kDVelosQuoteHandler,
+  % NOTE: a label without a colon is one of the options of the arrow. The arrow
+  %   can't use it, so it has a handler that reports it.
   /velos/every path/.style={
-    /velos/install quote handler
+    /velos/install quote handler=\kDVelosLostLabelHandler,
+    /tikz/every edge quotes/.append style=/velos/install quote handler
   }
 }
 
@@ -38,6 +42,18 @@
   {\pgfkeysalso{/tikz/node contents/.expand once={\kDVelosUnquote#1}}}
 
 \def\kDVelosUnquote"#1"{#1}
+
+% NOTE: report only the text between the first two quotes. An option can have more
+%   after it, or no closing quote if the text has a comma, so add one. The \empty
+%   keeps the braces of a text like {f(x,y)}.
+\def\kDVelosLostLabelHandler#1%
+  {\expandafter\kDVelosReportLostLabel\expandafter\empty\kDGobbleHardTok#1"\kDEnd}
+
+\def\kDVelosReportLostLabel#1"#2\kDEnd
+  {\kDVelosLostLabelError{"\detokenize\expandafter{#1}"}}
+
+\def\kDVelosLostLabelError#1%
+  {\tikzerror{The label #1 needs a colon after it, as in A [#1]:-> B}}
 
 %==[ global options ]===========================================================
 

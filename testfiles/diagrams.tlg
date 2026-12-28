@@ -235,16 +235,40 @@ TEST 14: replace and remove characters
   G: node
 ============================================================
 ============================================================
-TEST 15: BUG: a label without a colon
+TEST 15: a label in brackets needs a colon after them
 ============================================================
 []  \obj {A & B \\}; \mor A ["f"]:-> B; 
   f: node
 []  \obj {A & B \\}; \mor A ["f", ->] B; 
+ERROR: The label "f" needs a colon after it, as in A ["f"]:-> B
+  f: no node
+[]  \obj {A & B \\}; \mor A ["\hat f", ->] B; 
+ERROR: The label "\hat f" needs a colon after it, as in A ["\hat f"]:-> B
+  hat f: no node
+[]  \obj {A & B \\}; \mor A ["f-g", ->] B; 
+ERROR: The label "f-g" needs a colon after it, as in A ["f-g"]:-> B
+  f-g: no node
+[square=60pt]
+ERROR: The label "{f(x,y)}" needs a colon after it, as in A ["{f(x,y)}"]:-> B
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+ERROR: The label "f(x" needs a colon after it, as in A ["f(x"]:-> B
+ERROR: I do not know the key '/tikz/y)"' and I am going to ignore it. Perhaps you misspelled it
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[]  \obj {A & B \\}; \mor A ["f" swap, ->] B; 
+ERROR: The label "f" needs a colon after it, as in A ["f"]:-> B
+  f: no node
+[]  \obj {A & B \\}; \mor :["f"] A -> B; 
+ERROR: The label "f" needs a colon after it, as in A ["f"]:-> B
   f: no node
 [square=60pt, /codi/every label/.append style={draw}]
 stroke (-10.0,0.7) rectangle +(10.0,8.0), width 0.4
 stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
 [square=60pt, /codi/every label/.append style={draw}]
+ERROR: The label "\f " needs a colon after it, as in A ["\f "]:-> B
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt, /codi/every label/.append style={draw}]
+stroke (-10.0,0.7) rectangle +(10.0,8.0), width 0.4
 stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
 ============================================================
 ============================================================

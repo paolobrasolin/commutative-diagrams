@@ -156,14 +156,22 @@
   \endgroup
 }
 
-% BUG: a label without a colon disappears, with no error. The parser gives it to the arrow as an option, and the handler of quotes, which the whole path has, takes the text and does nothing with it. It must be an error, as any other key that an arrow doesn't know. See issue #59.
-% NOTE: the labels have a frame here, so the log shows if there is one.
+% NOTE: without the colon, the brackets have the options of the arrow, which can't use a label.
+% NOTE: some labels have a frame here, so the log shows if there is one. The last diagram shows that the global options of the labels can have a text.
 
-\TEST{BUG: a label without a colon}{
+\TEST{a label in brackets needs a colon after them}{
+  \LOGERRORS
   \NAMES{}{ \obj {A & B \\}; \mor A ["f"]:-> B; }{f}
   \NAMES{}{ \obj {A & B \\}; \mor A ["f", ->] B; }{f}
+  \NAMES{}{ \obj {A & B \\}; \mor A ["\hat f", ->] B; }{hat f}
+  \NAMES{}{ \obj {A & B \\}; \mor A ["f-g", ->] B; }{f-g}
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A ["{f(x,y)}", ->] B; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A ["f(x,y)", ->] B; }
+  \NAMES{}{ \obj {A & B \\}; \mor A ["f" swap, ->] B; }{f}
+  \NAMES{}{ \obj {A & B \\}; \mor :["f"] A -> B; }{f}
   \DRAW{square=60pt, /codi/every label/.append style={draw}}{ \obj {\A & \B \\}; \mor A ["\f"]:-> B; }
   \DRAW{square=60pt, /codi/every label/.append style={draw}}{ \obj {\A & \B \\}; \mor A ["\f", ->] B; }
+  \DRAW{square=60pt, /codi/every label/.append style={draw}}{ \obj {\A & \B \\}; \mor ["\f"]: A []:-> B; }
 }
 
 % BUG: the manual gives these keys as /codi/overwrite, /codi/expand and so on, but none of them exists with its whole path. With \pgfqkeys{/codi}, only the keys of katharizo do: ramma has two `.search also`, and the second one replaces the first one. All of them must work, in both ways. See issue #58.

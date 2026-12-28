@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Make diagrams work with `babel` in French, also in the argument of a macro. Any diagram was an error, since `;` and `:` are active there
 - Draw `prompter` in violet in ConTeXt too, not in black
 - Say in the manual what to do when a package makes characters such as `"` or `|` active
+- Report a label in brackets that has no colon after them, as in `\mor A ["f", ->] B;`, with an error that shows the right form. Before, the label disappeared with no error, so a document with such a label now stops until you add the colon
 
 ## [1.1.2] - 2024-04-22
 
