@@ -206,15 +206,26 @@
   \setbox0\hbox{\INSIDE{codi}{}\TYPE{a layout:}\obj {\A & \B \\};\TYPE{an object:}\obj {\f};\TYPE{an arrow:}\mor A g:-> B;\OUTSIDE{codi}}
 }
 
-% BUG: a style in these libraries can't use the keys of TikZ, although the manual gives this very example. It must work without `/tikz/.cd`. See issue #48.
-
-\TEST{BUG: a style of the user in the library of the arrows}{
+\TEST{a style of the user in each library}{
   \LOGERRORS
   \pgfkeys{/codi/arrows/fat/.style={ultra thick}}
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A fat B; }
   \pgfkeys{/codi/arrows/fat/.style={/tikz/.cd, ultra thick}}
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A fat B; }
   \DRAW{square=60pt, fat/.style={ultra thick}}{ \obj {\A & \B \\}; \mor A fat B; }
+  \pgfkeys{
+    /codi/diagrams/large/.style={square=60pt, dashed},
+    /codi/layouts/wide/.style={column sep={90pt,between origins}, draw},
+    /codi/objects/boxed/.style={draw, dashed},
+    /codi/arrows/fat/.style={ultra thick},
+    /codi/arrows/fat and red/.style={fat, draw=red},
+    /codi/labels/boxed/.style={draw, swap}
+  }
+  \DRAW{large}{ \obj {\A & \B \\}; \mor A - B; }
+  \DRAW{square=60pt}{ \obj [wide] {\A & \B \\}; \mor A - B; }
+  \DRAW{square=60pt}{ \obj {|[boxed]| \A & \B \\}; \obj [boxed] at (0pt,30pt) {\f}; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [fat and red, dashed] B; }
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A ["\f", boxed]:- B; }
 }
 
 \TEST{the options of a diagram are for that diagram only}{

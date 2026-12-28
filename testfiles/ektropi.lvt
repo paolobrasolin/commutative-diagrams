@@ -91,4 +91,18 @@
   \RUN{\tikz\node[/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][bar]{};}
 }
 
+\TEST{a style in the path of ektropi/add can use the keys of TikZ, and changes nothing for the keys after it}{
+  \KEY{/tikz/foo}
+  \KEY{/quux/foo}
+  \pgfkeys{
+    /quux/bar/.style={foo},
+    /quux/baz/.style={bar},
+    /quux/qux/.style={/quux/.cd}
+  }
+  \RUN{\tikz[/ektropi/add=/quux, bar];}
+  \RUN{\tikz[/ektropi/add=/quux, baz];}
+  \RUN{\tikz[/ektropi/add=/quux, qux, foo];}
+  \RUN{\tikz[/ektropi/.cd, add=/quux, /tikz/bar, restore, /tikz/bar];}
+}
+
 \END

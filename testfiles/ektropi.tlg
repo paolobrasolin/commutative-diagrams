@@ -60,5 +60,13 @@ TEST 8: ektropi/add works on the keys of the next lists, and ektropi/restore for
 \tikz \node [/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][baz]{}; -> [path: '/qux/baz']
 \tikz \node [/ektropi/add=/foo][/ektropi/restore][/ektropi/add=/qux][bar]{}; -> [ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
 ============================================================
+============================================================
+TEST 9: a style in the path of ektropi/add can use the keys of TikZ, and changes nothing for the keys after it
+============================================================
+\tikz [/ektropi/add=/quux, bar]; -> [path: '/tikz/foo']
+\tikz [/ektropi/add=/quux, baz]; -> [path: '/tikz/foo']
+\tikz [/ektropi/add=/quux, qux, foo]; -> [path: '/tikz/foo']
+\tikz [/ektropi/.cd, add=/quux, /tikz/bar, restore, /tikz/bar]; -> [path: '/tikz/foo'ERROR: I do not know the key '/tikz/bar' and I am going to ignore it. Perhaps you misspelled it]
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

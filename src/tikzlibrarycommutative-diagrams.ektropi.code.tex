@@ -55,7 +55,8 @@
   /tikz/.unknown/.add code=
     {
       \let\tikz@key\pgfkeyscurrentname
-      \pgfkeys{#1/\tikz@key/.try={##1}}
+      % NOTE: the path is /tikz, so that a style in #1 can use the keys of TikZ.
+      \pgfqkeys{/tikz}{#1/\tikz@key/.try={##1}}
       \ifpgfkeyssuccess\else
     }{
       \fi

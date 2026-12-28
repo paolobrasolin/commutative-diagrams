@@ -67,7 +67,7 @@ On a diagram, these keys also set the units of the coordinates and the distances
 ### Styles
 
 - `/codi/every diagram`, `/codi/every layout`, `/codi/every object`, `/codi/every arrow` and `/codi/every label` are the default styles. Add to them, as in `\pgfkeys{/codi/every label/.append style={red}}`.
-- Put your own styles in `/codi/diagrams/`, `/codi/layouts/`, `/codi/objects/`, `/codi/arrows/` and `/codi/labels/`, as in `\pgfkeys{/codi/arrows/fat/.style={/tikz/.cd, ->, ultra thick}}`. Then `\mor A f:fat B;` finds the style. Start the style with `/tikz/.cd`: without it, the keys of TikZ in the style are unknown. For one diagram, `\begin{codi}[fat/.style={->, ultra thick}]` is shorter.
+- Put your own styles in `/codi/diagrams/`, `/codi/layouts/`, `/codi/objects/`, `/codi/arrows/` and `/codi/labels/`, as in `\pgfkeys{/codi/arrows/fat/.style={->, ultra thick}}`. Then `\mor A f:fat B;` finds the style. For one diagram, `\begin{codi}[fat/.style={->, ultra thick}]` is shorter.
 - To give one key to all the arrows or labels, use `/codi/every arrow` or `/codi/every label`.
 - To use the arrows of `tikz-cd`, load `tikz-cd`, then write `\pgfqkeys{/codi}{every arrow/.append style={/ektropi/add=/tikz/commutative diagrams}}`.
 

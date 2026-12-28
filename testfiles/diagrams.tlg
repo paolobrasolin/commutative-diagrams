@@ -308,15 +308,27 @@ every arrow
 every label
 ============================================================
 ============================================================
-TEST 19: BUG: a style of the user in the library of the arrows
+TEST 19: a style of the user in each library
 ============================================================
 [square=60pt]
-ERROR: I do not know the key '/ultra thick' and I am going to ignore it. Perhaps you misspelled it
-stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
+stroke (-24.0,0.5) -- (14.0,0.5), width 1.6
 [square=60pt]
 stroke (-24.0,0.5) -- (14.0,0.5), width 1.6
 [square=60pt, fat/.style={ultra thick}]
 stroke (-24.0,0.5) -- (14.0,0.5), width 1.6
+[large]
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4, dash {3.0pt,3.0pt}
+[square=60pt]
+stroke (-59.2,-12.7) rectangle +(118.3,25.3), width 0.4
+stroke (-39.0,0.5) -- (29.0,0.5), width 0.4
+[square=60pt]
+stroke (-8.3,-3.3) rectangle +(16.7,14.7), width 0.4, dash {3.0pt,3.0pt}, dash {3.0pt,3.0pt}
+stroke (-6.3,24.7) rectangle +(12.7,10.7), width 0.4, dash {3.0pt,3.0pt}, dash {3.0pt,3.0pt}
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 1.6, stroke red, dash {3.0pt,3.0pt}
+[square=60pt]
+stroke (-10.0,-7.7) rectangle +(10.0,8.0), width 0.4
+stroke (-24.0,0.5) -- (14.0,0.5), width 0.4
 ============================================================
 ============================================================
 TEST 20: the options of a diagram are for that diagram only
