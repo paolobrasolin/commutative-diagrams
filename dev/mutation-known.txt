@@ -45,9 +45,9 @@
 1 * token *{[-\long-]\def*
 
 # An outer \kDIfNextHardCh already gobbled the spaces.
-2 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kD
+2 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kDEnd
 1 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}|
-1 ramma change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kD
+1 ramma change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kDEnd
 6 velos change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}*
 
 # These set a value that is already there, or that something else sets before it is used.

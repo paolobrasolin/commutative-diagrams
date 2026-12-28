@@ -31,6 +31,8 @@
   \DRAW{}{ \obj {\A \\}; \SHAPE{A} }
   \DRAW{}{ \obj { \A \\ }; \SHAPE{A} }
   \DRAW{}{ \obj {\A & \B \\}; \SHAPE{A} \SHAPE{B} }
+  % NOTE: \LATE has no definition while \obj looks for the rows, as a typo has none.
+  \DRAW{}{ \obj [/utils/exec=\let\LATE\B] {\A \\ \LATE \\}; \SHAPE{A} \SHAPE{LATE} }
 }
 
 \TEST{the options, the name and the place of an object}{

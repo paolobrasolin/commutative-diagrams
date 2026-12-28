@@ -91,14 +91,14 @@
 
 \def\kDRammaObjDecideWhetherIsMatrixThen#1{%
   \def\kDRammaObjDWIM{\kDRammaObjDWIMSightThen{\kDRammaObjDWIMGobThen{#1}}}%
-  \expandafter\kDRammaObjDWIM\the\kDGrpTok\\\kD}
+  \expandafter\kDRammaObjDWIM\the\kDGrpTok\\\kDEnd}
 
 \def\kDRammaObjDWIMSightThen#1#2\\%
-  {\kDIfNextHardCh\kD
+  {\kDIfNextHardCh\kDEnd
     {\kDRammaObjIsMatrixfalse#1}%
     {\kDRammaObjIsMatrixtrue#1}}
 
-\def\kDRammaObjDWIMGobThen#1#2\kD{#1}
+\def\kDRammaObjDWIMGobThen#1#2\kDEnd{#1}
 
 \def\kDRammaObjOutput
   {\ifkDRammaObjIsMatrix

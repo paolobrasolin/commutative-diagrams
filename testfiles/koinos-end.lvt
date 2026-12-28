@@ -1,0 +1,14 @@
+% No code should run the end mark \kDEnd. If some does, the error of TeX must say what is wrong.
+\input cd-test.tex\relax
+\USE{tikz}
+\usetikzlibrary{commutative-diagrams.koinos}
+
+\BODY
+
+\START
+\EXPECTERROR
+
+% NOTE: the log quotes this line, and old versions of LuaTeX cut long lines in another place, so keep it short.
+\kDEnd
+
+\END

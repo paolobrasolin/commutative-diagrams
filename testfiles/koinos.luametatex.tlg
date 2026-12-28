@@ -47,10 +47,12 @@ TEST 7: kDIfNextHardCh ignores spaces
 ============================================================
 * in [*]: true
 * in [ *]: true
-\relax  in [\kD ]: false
-\relax  in [ \kD ]: false
-\UNDEFINED  in [\kD ]: true
-\UNDEFINED  in [ \kD ]: true
+\relax  in [\kDEnd ]: false
+\relax  in [ \kDEnd ]: false
+\kDEnd  in [\kDEnd ]: true
+\kDEnd  in [ \kDEnd ]: true
+\kDEnd  in [\UNDEFINED ]: false
+\kDEnd  in [\empty ]: false
 ============================================================
 ============================================================
 TEST 8: kDIfNextSoftCh does not ignore spaces
@@ -59,12 +61,14 @@ TEST 8: kDIfNextSoftCh does not ignore spaces
 \kDBlankSpace  in [ *]: true
 * in [*]: true
 * in [ *]: false
-\kDBlankSpace  in [\kD ]: false
-\kDBlankSpace  in [ \kD ]: true
-\relax  in [\kD ]: false
-\relax  in [ \kD ]: false
-\UNDEFINED  in [\kD ]: true
-\UNDEFINED  in [ \kD ]: false
+\kDBlankSpace  in [\kDEnd ]: false
+\kDBlankSpace  in [ \kDEnd ]: true
+\relax  in [\kDEnd ]: false
+\relax  in [ \kDEnd ]: false
+\kDEnd  in [\kDEnd ]: true
+\kDEnd  in [ \kDEnd ]: false
+\kDEnd  in [\UNDEFINED ]: false
+\kDEnd  in [\empty ]: false
 ============================================================
 ============================================================
 TEST 9: kDAppend

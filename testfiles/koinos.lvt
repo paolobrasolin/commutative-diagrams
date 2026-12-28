@@ -94,15 +94,17 @@
   \GOBBLE\kDGobbleSoftTok{  \foo}
 }
 
-% NOTE: the comparisons use \ifx, so any undefined macro matches any other, such as \UNDEFINED and \kD.
+% NOTE: the comparisons use \ifx, so an undefined macro matches any other one. The end mark \kDEnd must match only itself.
 
 \TEST{kDIfNextHardCh ignores spaces}{
   \PEEK\kDIfNextHardCh*{*}
   \PEEK\kDIfNextHardCh*{ *}
-  \PEEK\kDIfNextHardCh\relax{\kD}
-  \PEEK\kDIfNextHardCh\relax{ \kD}
-  \PEEK\kDIfNextHardCh\UNDEFINED{\kD}
-  \PEEK\kDIfNextHardCh\UNDEFINED{ \kD}
+  \PEEK\kDIfNextHardCh\relax{\kDEnd}
+  \PEEK\kDIfNextHardCh\relax{ \kDEnd}
+  \PEEK\kDIfNextHardCh\kDEnd{\kDEnd}
+  \PEEK\kDIfNextHardCh\kDEnd{ \kDEnd}
+  \PEEK\kDIfNextHardCh\kDEnd{\UNDEFINED}
+  \PEEK\kDIfNextHardCh\kDEnd{\empty}
 }
 
 \TEST{kDIfNextSoftCh does not ignore spaces}{
@@ -110,12 +112,14 @@
   \PEEK\kDIfNextSoftCh\kDBlankSpace{ *}
   \PEEK\kDIfNextSoftCh*{*}
   \PEEK\kDIfNextSoftCh*{ *}
-  \PEEK\kDIfNextSoftCh\kDBlankSpace{\kD}
-  \PEEK\kDIfNextSoftCh\kDBlankSpace{ \kD}
-  \PEEK\kDIfNextSoftCh\relax{\kD}
-  \PEEK\kDIfNextSoftCh\relax{ \kD}
-  \PEEK\kDIfNextSoftCh\UNDEFINED{\kD}
-  \PEEK\kDIfNextSoftCh\UNDEFINED{ \kD}
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{\kDEnd}
+  \PEEK\kDIfNextSoftCh\kDBlankSpace{ \kDEnd}
+  \PEEK\kDIfNextSoftCh\relax{\kDEnd}
+  \PEEK\kDIfNextSoftCh\relax{ \kDEnd}
+  \PEEK\kDIfNextSoftCh\kDEnd{\kDEnd}
+  \PEEK\kDIfNextSoftCh\kDEnd{ \kDEnd}
+  \PEEK\kDIfNextSoftCh\kDEnd{\UNDEFINED}
+  \PEEK\kDIfNextSoftCh\kDEnd{\empty}
 }
 
 \TEST{kDAppend}{
@@ -169,10 +173,7 @@
   \TRIM\kDTrimLeadingSpace{ {foo}bar}
 }
 
-% NOTE: it needs all the macros in the token list to be defined: koinos-undefined.lvt has one that is not.
-
 \TEST{kDTrimTrailingSpace}{
-  \let\foo\relax
   \TRIM\kDTrimTrailingSpace{}
   \TRIM\kDTrimTrailingSpace{ }
   \TRIM\kDTrimTrailingSpace{  }

@@ -12,6 +12,9 @@ A: codi baseline centered rectangle, center (0.0,-1.5), base (0.0,-4.0), south w
 []
 A: codi baseline centered rectangle, center (-25.0,0.5), base (-25.0,-2.0), south west (-33.5,-5.5), north east (-16.5,9.5)
 B: codi baseline centered rectangle, center (20.0,0.5), base (20.0,-2.0), south west (6.5,-9.5), north east (33.5,9.5)
+[]
+A: codi baseline centered rectangle, center (0.0,23.0), base (0.0,20.5), south west (-8.5,17.0), north east (8.5,32.0)
+LATE: codi baseline centered rectangle, center (0.0,-22.0), base (0.0,-24.5), south west (-13.5,-32.0), north east (13.5,-13.0)
 ============================================================
 ============================================================
 TEST 2: the options, the name and the place of an object

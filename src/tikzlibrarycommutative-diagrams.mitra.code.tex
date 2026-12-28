@@ -56,7 +56,7 @@
 \def\kDMitraParseMatrixTableThen#1{%
   \kDMitraMatOutTok={}%
   \ifConTeXt\kDMitraUnifyAmpersands\fi
-  \expandafter\kDMitraParseTable\the\kDGrpTok\kD
+  \expandafter\kDMitraParseTable\the\kDGrpTok\kDEnd
   #1}
 
 \def\kDMitraParseTable
@@ -64,7 +64,7 @@
 
 \def\kDMitraParseAllRowsThen#1{%
   \def\kDExit{#1}%
-  \kDIfNextHardCh\kD
+  \kDIfNextHardCh\kDEnd
     {\expandafter\kDExit\kDGobbleHardTok}%
     {\kDMitraParseOneRowThen{\kDMitraParseAllRowsThen{#1}}}}
 
@@ -83,26 +83,26 @@
   %   The \relax before each cell keeps TeX from removing the braces around the cell.
   \catcode`&=4
   \def\kDMitraUnifyAmpersands{%
-    \edef\kDAct{\kDGrpTok={}\noexpand\kDMitraUnifyNextAmpersand\relax\the\kDGrpTok&\noexpand\kD}%
+    \edef\kDAct{\kDGrpTok={}\noexpand\kDMitraUnifyNextAmpersand\relax\the\kDGrpTok&\noexpand\kDEnd}%
     \kDAct}
-  \def\kDMitraUnifyNextAmpersand#1&#2\kD{%
+  \def\kDMitraUnifyNextAmpersand#1&#2\kDEnd{%
     \kDMitraTmpTok\expandafter{\kDGobbleHardTok#1}%
     \kDAppend\kDMitraTmpTok\kDGrpTok
     \if\relax\detokenize{#2}\relax\else
       \kDMitraTmpTok\expandafter{\string&}%
       \kDAppend\kDMitraTmpTok\kDGrpTok
-      \kDMitraUnifyNextAmpersand\relax#2\kD
+      \kDMitraUnifyNextAmpersand\relax#2\kDEnd
     \fi}
   \catcode`&=12
 \else
   \catcode`&=4
 \fi
-\def\kDMitraMarkRowEndBefore#1#2\\{#1#2&\kD\\}
+\def\kDMitraMarkRowEndBefore#1#2\\{#1#2&\kDEnd\\}
 \kDRestoreCatcodeOf &
 
 \def\kDMitraParseAllColsThen#1{%
   \def\kDExit{#1}%
-  \kDIfNextHardCh\kD
+  \kDIfNextHardCh\kDEnd
     {\expandafter\kDExit\kDGobbleHardTok}%
     {\kDMitraParseOneColThen{\kDMitraParseAllColsThen{#1}}}}
 
@@ -152,7 +152,7 @@
 \def\kDMitraFetchColOptionsThen#1[#2]{\kDMitraColOptTok={[#2]}#1}
 
 \def\kDMitraMaybePrintColEndThen#1{%
-  \kDIfNextHardCh\kD
+  \kDIfNextHardCh\kDEnd
     {#1}%
     {% NOTE: we use \pgfmatrixnextcell instead of & to avoid catcode juggling
       \edef\kDAct{\noexpand\kDMitraTmpTok={\noexpand\pgfmatrixnextcell\the\kDMitraColOptTok}}%
@@ -191,7 +191,7 @@
 \kDRestoreCatcodeOf &
 
 \def\kDMitraMaybeDoCellThen#1{%
-  \kDIfNextHardCh\kD
+  \kDIfNextHardCh\kDEnd
     {#1}%
     {\kDMitraParseOneColThen{#1}}}
 

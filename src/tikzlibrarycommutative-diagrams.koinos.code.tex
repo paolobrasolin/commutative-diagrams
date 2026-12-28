@@ -32,6 +32,15 @@
    \csname kDRestoreCatcodeOf\string#1\endcsname
    \kDEscapecharEnable}
 
+%==[ end mark ]=================================================================
+
+% This macro marks the end of what a parser reads. The parsers compare it with the
+% next token, and for TeX all the macros with no definition are equal. So it needs a
+% definition that no other macro has, or a typo in the content of an object would be
+% an end mark too. No code should run it. If some does, TeX names the undefined macro
+% in the error.
+\def\kDEnd{\kDUnexpectedEnd}
+
 %==[ forward checks and gobbling ]==============================================
 
 % This macro is the blank space token.
@@ -117,20 +126,20 @@
 \def\kDTrimTrailingSpace#1{%
   \kDDetectTrailingSpace#1
   \ifkDDTSHasTrail
-    \def\kDRTS##1 \kD{#1={##1}}%
-    \edef\kDRTSAct{\noexpand\kDRTS\the#1\noexpand\kD}
+    \def\kDRTS##1 \kDEnd{#1={##1}}%
+    \edef\kDRTSAct{\noexpand\kDRTS\the#1\noexpand\kDEnd}
     \kDRTSAct
   \fi}
 
 \def\kDDetectTrailingSpace#1{%
   \kDDTSPrevSpacefalse
-  \edef\kDAct{\noexpand\kDDTSGob\the#1\noexpand\kD}%
+  \edef\kDAct{\noexpand\kDDTSGob\the#1\noexpand\kDEnd}%
   \kDAct}
 
 \newif\ifkDDTSHasTrail
 
 \def\kDDTSGob%
-  {\kDIfNextSoftCh\kD
+  {\kDIfNextSoftCh\kDEnd
     {\ifkDDTSPrevSpace\kDDTSHasTrailtrue\else\kDDTSHasTrailfalse\fi\kDGobbleHardTok}
     {\kDIfNextSoftCh\kDBlankSpace
       {\kDDTSPrevSpacetrue\expandafter\kDDTSGob\kDGobbleSoftTok}
@@ -140,9 +149,9 @@
 
 % This macro removes leading whitespace from token list #1.
 \def\kDTrimLeadingSpace#1{%
-  \def\kDAct##1\kD{#1={##1}}%
+  \def\kDAct##1\kDEnd{#1={##1}}%
   \expandafter\kDGobbleSpaceThen
-  \expandafter\kDAct\the#1\kD}
+  \expandafter\kDAct\the#1\kDEnd}
 
 \def\kDGobbleSpaceThen#1%
   {\kDIfNextHardCh\bgroup

@@ -3,9 +3,8 @@
 \USE{tikz}
 \usetikzlibrary{commutative-diagrams.mitra}
 
-% NOTE: the parser stops at undefined macros, so define the ones in the cells.
-\let\FOO\relax
-\let\BAR\relax
+% NOTE: the macros in the cells have no definition while the parser reads them, as a typo has none. They get one before TikZ draws the cells, so there is no error.
+\pgfkeys{/mitra/every matrix/.append code={\let\FOO\relax\let\BAR\relax}}
 
 % The library calls \kDDump three times in each cell, with its position, its options and its content. Log them in one line.
 % NOTE: each cell is a group, so the next one starts from this definition again.
