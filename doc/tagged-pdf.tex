@@ -1,0 +1,21 @@
+In \LaTeX, commutative-diagrams works in documents with tagging on.
+It is tested with \LaTeX\ 2025-11-01.
+Describe each diagram with the key \lstinline|alt|, which \LaTeX\ adds to \TikZ:
+
+\begin{lstlisting}[gobble=2]
+  \DocumentMetadata{tagging=on, lang=en}
+  \documentclass{article}
+  \usepackage{commutative-diagrams}
+  \begin{document}
+  \begin{codi}[alt={An arrow f from A to B.}]
+    \obj { A & B \\ };
+    \mor A f:-> B;
+  \end{codi}
+  \end{document}
+\end{lstlisting}
+
+\LaTeX\ then tags the diagram as a figure with this description.
+Without \lstinline|alt|, it marks the lines of the diagram as decoration, and tags the objects and the labels as text, not as formulas.
+To mark the whole diagram as decoration, use the key \lstinline|artifact|.
+
+Without \lstinline|\DocumentMetadata|, both keys are errors.

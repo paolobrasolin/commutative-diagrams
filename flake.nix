@@ -324,6 +324,39 @@
                 mkdir $out
               '';
 
+            # NOTE: with tagging on, LaTeX collects each formula whole, but an object or a label opens its formula in one place and closes it in another.
+            tagging =
+              pkgs.runCommand "commutative-diagrams-tagging" {
+                nativeBuildInputs = [
+                  (pkgs.texliveBasic.withPackages (ps: [commutative-diagrams ps.latex-lab ps.tagpdf ps.pdfmanagement-testphase ps.lm]))
+                  pkgs.writableTmpDirAsHomeHook
+                ];
+              } ''
+                cat > tagged.tex <<'EOF'
+                \DocumentMetadata{tagging=on, lang=en}
+                \documentclass{article}
+                \usepackage{lmodern}
+                \usepackage{commutative-diagrams}
+                \begin{document}
+                \begin{codi}
+                  \obj (A) at (0,0) {A};
+                  \obj (B) at (3,0) {B};
+                  \mor A f:-> B;
+                \end{codi}
+
+                \begin{codi}[alt={a square with the arrows f, g and h}]
+                  \obj{ A & |[draw] (X)| B \\ C & D \\ };
+                  \mor A f:-> X g:-> D;
+                  \mor[swap] A -> C h:-> D;
+                \end{codi}
+                \end{document}
+                EOF
+                for tex in pdflatex lualatex; do
+                  $tex -interaction=nonstopmode -halt-on-error tagged.tex
+                done
+                mkdir $out
+              '';
+
             # NOTE: the flat upload and the TDS zip must hold the same files, with the version and the date filled in.
             ctan-files = pkgs.runCommand "commutative-diagrams-ctan-files" {nativeBuildInputs = [pkgs.unzip];} ''
               mkdir ctan tds

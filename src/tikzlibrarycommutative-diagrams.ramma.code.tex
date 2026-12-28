@@ -36,6 +36,10 @@
 
 % Some mischief with handlers and baseline math/labeling functionality.
 
+% NOTE: in a tagged PDF, LaTeX collects each formula from its opening $ to its
+% closing one. It can't do so for objects and labels, which have the two in
+% different places, so \MathCollectFalse turns this off where LaTeX defines it.
+
 \pgfqkeys{/codi}{
   .search also=/bapto,
   .search also=/katharizo,
@@ -57,7 +61,7 @@
   every object/.style={% NOTE: needed when inside matrices
     /codi/every thing,
     /ektropi/add=/codi/objects,
-    execute at begin node=$,%
+    execute at begin node=\csname MathCollectFalse\endcsname$,%
     execute at end node=$,%
     /codi/self naming
   },
@@ -68,7 +72,7 @@
   every label/.style={% NOTE: restore needed because inside edge
     /codi/every thing,
     /ektropi/add=/codi/labels,
-    execute at begin node=$,%
+    execute at begin node=\csname MathCollectFalse\endcsname$,%
     execute at end node=$,%
     /codi/self naming
   }

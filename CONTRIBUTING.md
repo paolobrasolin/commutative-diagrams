@@ -77,6 +77,8 @@ When you fix the bug or make the decision, remove the prefix and update the `.tl
 
 The tests read the package from their own folder. So `nix flake check` also draws a diagram with the package as it is installed, with every flavour of TeX.
 
+The tests don't run with the tagging of LaTeX on. So `nix flake check` also draws diagrams in a tagged PDF, with pdfLaTeX and LuaLaTeX.
+
 When you add a test or change what one logs, read the new log, then save it:
 
 1. Run `l3build save -c config-tex <test>`. This writes the `.tlg` file that all the formats share.

@@ -61,6 +61,10 @@
     \mor A \STYLES:-> B;
     \SHAPE{STYLES}
   }
+  % NOTE: in a tagged PDF, LaTeX can't collect the formulas of objects and labels, so \MathCollectFalse must come before each one. The check `tagging` of the flake makes such a PDF.
+  \def\MathCollectFalse{\TYPE{\ifmmode in\else before\fi\space a formula}}
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \TYPE{a label:} \mor A \f:-> B; }
+  \DRAW{}{ \obj {\A}; }
 }
 
 \TEST{a label is next to its arrow, and mid puts it over the arrow}{

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Draw objects and labels in documents with the tagging of LaTeX on, as with `\DocumentMetadata{tagging=on}`, where each of them was an error. The manual has a new section on tagged PDF
+
 ### Fixed
 - Draw the right label when a document has its own macros `\cS`, `\cT` or `\Act`: the labels took the names of the objects instead
 - In ConTeXt, make objects and layouts work in `\starttikzpicture[codi]`, where any `\obj` was an error

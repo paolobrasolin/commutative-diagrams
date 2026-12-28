@@ -51,6 +51,14 @@ TEST 4: the objects are formulas in text style, and the labels in script style
 STYLES: codi baseline centered rectangle, center (55.0,0.5), base (55.0,-2.0), south west (36.5,-5.5), north east (73.5,5.5)
 stroke (-56.5,0.5) -- (-20.5,0.5), width 0.4
 STYLES: rectangle, center (-37.5,4.7), base (-37.5,2.7), south west (-49.7,0.5), north east (-25.3,8.9)
+[square=60pt]
+before a formula
+before a formula
+a label:
+before a formula
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[]
+before a formula
 ============================================================
 ============================================================
 TEST 5: a label is next to its arrow, and mid puts it over the arrow
