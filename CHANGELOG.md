@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Make `prompter`, which shows the names of nodes, work with plain TeX and ConTeXt too
 - Correct the objects of the associahedron in the gallery of the manual, which had `x` in place of `z`, and three typos
 - Name the unknown command in the error, when a cell of a layout has one
+- Let a document use a macro `\kD` of its own in a diagram
 
 ## [1.1.2] - 2024-04-22
 

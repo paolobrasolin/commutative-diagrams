@@ -53,12 +53,12 @@
 
 % \kDKatharizoReplace{<key>}{<example>}{<value>}: pass the value on to `<key> checked`, or report an error if it doesn't have the form of the example.
 \long\def\kDKatharizoReplace#1#2#3{%
-  \kDKatharizoIfReplacement#3\kD{} with \kD\relax
+  \kDKatharizoIfReplacement#3\kDEnd{} with \kDEnd\relax
     {\pgfkeys{/katharizo/#1 checked={#3}}}%
     {\tikzerror{The key '#1' needs a value like '#2', not '\detokenize{#3}'. I am going to ignore this key}}}
 
 % NOTE: if the value has no ` with `, TeX finds the one after it, and #3 is empty. Without that one, it would read the rest of the file.
-\long\def\kDKatharizoIfReplacement#1 with #2\kD#3\relax{%
+\long\def\kDKatharizoIfReplacement#1 with #2\kDEnd#3\relax{%
   \let\kDAct\pgfutil@firstoftwo
   \if\relax\detokenize{#1}\relax\let\kDAct\pgfutil@secondoftwo\fi
   \if\relax\detokenize{#3}\relax\let\kDAct\pgfutil@secondoftwo\fi
@@ -73,11 +73,11 @@
   },
   remove charcode/.code={\kDKatharizoIfValue{\ifx\relax#1\else\pgfkeys{/katharizo/replace charcode={{#1} with {}}}\fi}},
   % NOTE: pgfkeys ignores a space at the start of a value, so without {} the loop would find no space when #1 is empty.
-  remove charcodes/.code={\kDKatharizoIfValue{\pgfkeys{/katharizo/remove charcodes loop={#1 {} \kD}}}},
-  remove charcodes loop/.code args={#1 #2\kD}{%
+  remove charcodes/.code={\kDKatharizoIfValue{\pgfkeys{/katharizo/remove charcodes loop={#1 {} \kDEnd}}}},
+  remove charcodes loop/.code args={#1 #2\kDEnd}{%
     % \message{|||#1|#2|||}
     \pgfkeys{/katharizo/remove charcode={#1}}%
-    \ifx\relax#2\else\pgfkeys{/katharizo/remove charcodes loop={#2\kD}}\fi
+    \ifx\relax#2\else\pgfkeys{/katharizo/remove charcodes loop={#2\kDEnd}}\fi
   },
   replace character/.code={\kDKatharizoReplace{replace character}{F with G}{#1}},
   replace character/.default=,
@@ -100,8 +100,8 @@
 \pgfqkeys{/katharizo}{
   sanitizer/.code={
     % TODO: token replacement routine? Would that be useful?
-    \kDKatharizoStringify#1\kD
-    \expandafter\kDKatharizoSanitize\the\kDKatharizoStringified\kD
+    \kDKatharizoStringify#1\kDEnd
+    \expandafter\kDKatharizoSanitize\the\kDKatharizoStringified\kDEnd
     \pgfkeysalso{/katharizo/sanitized/.expanded=\the\kDKatharizoSanitized}
     % \message{^^J:::\the\kDKatharizoSanitized:::^^J}
   }
@@ -120,7 +120,7 @@
 
 \newtoks\kDKatharizoStringified
 
-\def\kDKatharizoStringify#1\kD{
+\def\kDKatharizoStringify#1\kDEnd{
   % NOTE: \detokenize writes each # twice. The definition reads ## as one #, so the string has as many # as the content.
   \def\kDFoo{#1}
   \edef\kDFoo{\detokenize\expandafter{\kDFoo}}
@@ -129,30 +129,30 @@
 
 \newtoks\kDKatharizoSanitized
 
-\def\kDKatharizoSanitize#1\kD{
+\def\kDKatharizoSanitize#1\kDEnd{
   \pgfkeysifdefined{/katharizo/replacements/characters/32}%
     {\edef\kDKatharizoSSpace{\pgfkeysvalueof{/katharizo/replacements/characters/32}}}%
     {\edef\kDKatharizoSSpace{\space}}%
   \def\kDKatharizoSAppendSpace
     {\edef\kDAct{\noexpand\kDKatharizoSanitized={\the\kDKatharizoSanitized\kDKatharizoSSpace}}\kDAct}
   \kDKatharizoSanitized={}
-  \kDKatharizoSString#1 \kD}% NOTE: the whitespace is a mandatory string terminator
+  \kDKatharizoSString#1 \kDEnd}% NOTE: the whitespace is a mandatory string terminator
 
-\def\kDKatharizoSString#1 #2\kD{%
+\def\kDKatharizoSString#1 #2\kDEnd{%
   \ifx\relax#1\else                       % if string head word is not empty
-    \kDKatharizoSWord#1\kD                % parse string head word
+    \kDKatharizoSWord#1\kDEnd                % parse string head word
     \if#2\space\else                      % if string tail is not the space terminator
       \ifx\relax#2\else                   %   if string tail is not empty
         \kDKatharizoSAppendSpace\fi\fi\fi %     append space substitute to output
   \ifx\relax#2\else                       % if string tail is not empty
-    \kDKatharizoSString#2\kD\fi}          %   recurse on string tail
+    \kDKatharizoSString#2\kDEnd\fi}       %   recurse on string tail
 
-\def\kDKatharizoSWord#1#2\kD{%
-  \kDKatharizoSCharacter#1\kD   % parse word head character
+\def\kDKatharizoSWord#1#2\kDEnd{%
+  \kDKatharizoSCharacter#1\kDEnd   % parse word head character
   \ifx\relax#2\else             % if word tail is not empty
-    \kDKatharizoSWord#2\kD\fi}  %   recurse on word tail
+    \kDKatharizoSWord#2\kDEnd\fi}  %   recurse on word tail
 
-\def\kDKatharizoSCharacter#1\kD{%
+\def\kDKatharizoSCharacter#1\kDEnd{%
   \pgfkeysifdefined{/katharizo/replacements/characters/\number`#1}%
     {\edef\kDFoo{\pgfkeysvalueof{/katharizo/replacements/characters/\number`#1}}}%
     {\edef\kDFoo{#1}}%

@@ -103,6 +103,11 @@
   \NAMES{}{ \obj {\alpha X}; }{alpha X, \alpha X}
   \NAMES{}{ \obj {A & B \\}; \mor A f:-> B; }{f}
   \NAMES{}{ \obj {A & B \\}; \mor A ["\hat g"]:-> B; }{hat {g}, hat g}
+  % NOTE: a document can have a macro with a name like those of the package, such as this one.
+  \def\kD{Z}
+  \NAMES{}{ \obj {\kD}; }{kD}
+  \NAMES{}{ \obj {A\kD X & \kD \\}; }{A, AkD X, kD}
+  \NAMES{}{ \obj {A & B \\}; \mor A f\kD:-> B; }{f, fkD}
 }
 
 \TEST{expand}{

@@ -143,6 +143,15 @@ TEST 10: objects and labels take their names from their contents
 []  \obj {A & B \\}; \mor A ["\hat g"]:-> B; 
   hat {g}: no node
   hat g: node
+[]  \obj {\kD }; 
+  kD: node
+[]  \obj {A\kD X & \kD \\}; 
+  A: no node
+  AkD X: node
+  kD: node
+[]  \obj {A & B \\}; \mor A f\kD :-> B; 
+  f: no node
+  fkD: node
 ============================================================
 ============================================================
 TEST 11: expand
