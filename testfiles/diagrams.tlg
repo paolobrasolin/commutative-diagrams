@@ -324,5 +324,25 @@ TEST 22: the options of a cell, outside of all macros
 ============================================================
 A: codi baseline centered rectangle, center (-21.7,-1.5), base (-21.7,-4.0), south west (-36.9,-14.2), north east (-6.5,14.2)
 ============================================================
+============================================================
+TEST 23: objects, layouts and arrows in the cells of a table
+============================================================
+[\obj {\A & \B \\}; \mor A \f :-> B; \SHAPE {A} \SHAPE {B} \SHAPE {f}]
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+A: codi baseline centered rectangle, center (-32.5,0.5), base (-32.5,-2.0), south west (-41.0,-5.5), north east (-24.0,9.5)
+B: codi baseline centered rectangle, center (27.5,0.5), base (27.5,-2.0), south west (14.0,-9.5), north east (41.0,9.5)
+f: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-10.2,0.5), north east (0.2,8.9)
+the next cell
+[\obj [draw] {\A };]
+stroke (-8.3,-7.3) rectangle +(16.7,14.7), width 0.4
+the next cell
+[\obj [draw] {\OPENTABLE \A & \B \SHUTTABLE };]
+stroke (-18.3,-9.3) rectangle +(36.7,18.7), width 0.4
+the next cell
+[\obj {\A & \B \\}; \mor A [name=X, "\OPENTABLE \f & \f \SHUTTABLE "]:-> B; \SHAPE {X}]
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+X: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-13.2,0.5), north east (3.2,8.9)
+the next cell
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

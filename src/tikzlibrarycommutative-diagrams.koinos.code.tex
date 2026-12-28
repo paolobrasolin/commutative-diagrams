@@ -69,6 +69,13 @@
 % Restore catcode of @.
 \kDRestoreCatcodeOf @
 
+% The next two macros hide the & of a diagram from a table around it, and show it
+% again. TeX takes an & for the table only if no brace is open in the cell. So for
+% the table the first macro is an opening brace, and the second one is a closing
+% brace. They don't make a group.
+\def\kDTableHide{\iffalse{\fi\ifnum0=`}\fi}
+\def\kDTableShow{\ifnum0=`{\fi\iffalse}\fi}
+
 %==[ token lists parsing and manipulation ]=====================================
 
 % This macro appends token list #1 to token list #2.

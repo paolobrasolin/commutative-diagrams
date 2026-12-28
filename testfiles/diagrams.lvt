@@ -236,4 +236,24 @@
 \egroup
 \ENDTEST
 
+% NOTE: braces hide the & of a diagram from the table, and the box of \DRAW has braces. So this test can't use \DRAW.
+% NOTE: tables need an & with the category code 4, and in the text of ConTeXt it has another one.
+% NOTE: the second cell of each row shows that the table still finds its own & after a diagram.
+
+\BEGINTEST{objects, layouts and arrows in the cells of a table}
+\begingroup
+\catcode`\&=4
+\def\CELL#1{\TYPE{[\detokenize{#1}]}\LOGPATHS\INSIDE{codi}{[square=60pt]}#1\OUTSIDE{codi}}
+\def\NEXTCELL{\TYPE{the next cell}}
+\def\OPENTABLE{\vbox\bgroup\halign\bgroup##&##\cr}
+\def\SHUTTABLE{\cr\egroup\egroup}
+\setbox0\vbox{\halign{#&#\cr
+  \CELL{\obj {\A & \B \\}; \mor A \f:-> B; \SHAPE{A} \SHAPE{B} \SHAPE{f}}&\NEXTCELL\cr
+  \CELL{\obj [draw] {\A};}&\NEXTCELL\cr
+  \CELL{\obj [draw] {\OPENTABLE\A & \B\SHUTTABLE};}&\NEXTCELL\cr
+  \CELL{\obj {\A & \B \\}; \mor A [name=X, "\OPENTABLE\f & \f\SHUTTABLE"]:-> B; \SHAPE{X}}&\NEXTCELL\cr
+}}
+\endgroup
+\ENDTEST
+
 \END
