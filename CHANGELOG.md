@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Correct the objects of the fourth associahedron and three typos in the manual
+
 ## [1.1.2] - 2024-04-22
 
 ### Fixed
