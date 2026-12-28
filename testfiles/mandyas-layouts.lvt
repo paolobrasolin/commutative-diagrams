@@ -72,13 +72,23 @@
   \LAYOUT{}{hexagonal=horizontal side {40pt} angle {60}}
 }
 
-% BUG: the styles multiply the length as it is, so in a sum they multiply only one part of it: the height of the rows of golden=20pt+30pt is 0.618*20pt+30pt. They must multiply the whole sum, so that these grids are the same as with 50pt and 40pt. See issue #61.
+% NOTE: these grids are the same as with 40pt and 50pt. The angle is not 45, because its tangent is 1: a wrong product with it would not show.
 
-\TEST{BUG: a length that is a sum}{
+\def\SUM{20pt+30pt}
+
+\TEST{the lengths can be sums}{
   \LAYOUT{}{square=20pt+20pt}
   \LAYOUT{}{golden=20pt+30pt}
-  \LAYOUT{}{hexagonal=horizontal side 20pt+20pt angle 45}
-  \LAYOUT{}{hexagonal=vertical side 20pt+20pt angle 45}
+  \LAYOUT{}{hexagonal=horizontal side 20pt+20pt angle 60}
+  \LAYOUT{}{hexagonal=vertical side 20pt+20pt angle 60}
+  \LAYOUT{}{hexagonal=horizontal side 60pt-20pt angle 15+45}
+  \LAYOUT{}{golden=2em+30pt}
+  \LAYOUT{}{golden=\SUM}
+  \LAYOUT{}{golden=(20pt+30pt)}
+  \LAYOUT{}{golden=2*(10pt+15pt)}
+  \LAYOUT{golden=20pt+30pt}{}
+  \LAYOUT{hexagonal=horizontal side 20pt+20pt angle 60}{}
+  \LAYOUT{hexagonal=vertical side 20pt+20pt angle 60}{}
 }
 
 \END

@@ -71,9 +71,12 @@
   \GRID{hexagonal=horizontal side 40pt angle 45, on grid=false}
 }
 
-\TEST{the lengths can be products}{
+\TEST{the lengths can be products and sums}{
   \GRID{tetragonal=base 0.5*80pt height 2*15pt}
   \GRID{hexagonal=horizontal side 0.5*80pt angle 45}
+  \GRID{golden=20pt+30pt}
+  \GRID{hexagonal=horizontal side 20pt+20pt angle 60}
+  \GRID{hexagonal=vertical side 20pt+20pt angle 60}
 }
 
 \END

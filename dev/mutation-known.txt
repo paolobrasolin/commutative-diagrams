@@ -123,3 +123,6 @@
 
 # If #2 is empty, \if finds \else in the place of this \relax, and TeX puts a \relax before it.
 1 mitra token \if\relax\detokenize{#2}[-\relax-]\else
+
+# pgf closes a parenthesis that is still open at the end of a formula.
+4 mandyas token *(#1[-)-]}*

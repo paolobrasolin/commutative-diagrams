@@ -91,11 +91,11 @@
       \pgfkeys{/codi/layouts/#1hexagonal=side {#2} angle {#3}}%
     },
     horizontal hexagonal/.style args={side #1 angle #2}{
-      /codi/layouts/tetragonal=base {#1} height {tan(#2)*#1*0.5},
+      /codi/layouts/tetragonal=base {#1} height {tan(#2)*(#1)*0.5},
       /tikz/every odd row/.append style={/tikz/xshift=(#1)*0.5},
     },
     vertical hexagonal/.style args={side #1 angle #2}{
-      /codi/layouts/tetragonal=base {tan(#2)*#1*0.5} height {#1},
+      /codi/layouts/tetragonal=base {tan(#2)*(#1)*0.5} height {#1},
       /tikz/every odd column/.append style={/tikz/yshift=-1*(#1)*0.5},
     },
     hexagonal/.default=horizontal side 4.5em angle 60,
@@ -110,7 +110,7 @@
       /codi/layouts/tetragonal=base {#1} height {#1},
     },
     golden/.style={
-      /codi/layouts/tetragonal=base {#1} height {0.618*#1},
+      /codi/layouts/tetragonal=base {#1} height {0.618*(#1)},
     },
     square/.default=4.5em,
     golden/.default=4.5em,
@@ -135,14 +135,15 @@
     hexagonal/.code args={#1side #2 angle #3}{%
       \pgfkeys{/codi/diagrams/#1hexagonal=side #2 angle #3}%
     },
+    % NOTE: TikZ reads a value of x or y that starts with a parenthesis as a coordinate, so (#1) is never the first factor in these grids.
     horizontal hexagonal/.style args={side #1 angle #2}{
       /codi/every layout/.append style={/codi/layouts/hexagonal=horizontal side {#1} angle {#2}},
-      /codi/diagrams/grid={#1*0.5}{#1*tan(#2)*0.5},
+      /codi/diagrams/grid={0.5*(#1)}{tan(#2)*(#1)*0.5},
       /codi/diagrams/metric={2}{0.5},
     },
     vertical hexagonal/.style args={side #1 angle #2}{
       /codi/every layout/.append style={/codi/layouts/hexagonal=vertical side {#1} angle {#2}},
-      /codi/diagrams/grid={#1*tan(#2)*0.5}{#1*0.5},
+      /codi/diagrams/grid={tan(#2)*(#1)*0.5}{0.5*(#1)},
       /codi/diagrams/metric={2}{0.5},
     },
     hexagonal/.default=horizontal side 4.5em angle 60,
@@ -160,7 +161,7 @@
     },
     golden/.style={
       /codi/every layout/.append style={/codi/layouts/golden=#1},
-      /codi/diagrams/tetragonal=base {#1} height {0.618*#1},
+      /codi/diagrams/tetragonal=base {#1} height {0.618*(#1)},
     },
     square/.default=4.5em,
     golden/.default=4.5em,
