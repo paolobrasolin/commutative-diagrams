@@ -65,11 +65,11 @@ The remainder of the text is just commented examples.
 %   \newunicodechar{×}{\otimes}
 
   \foreach [count=\n] \o in {
-      ((w×x)×y)×x,
-      (w×(x×y))×x,
-      w×((x×y)×x),
-      w×(x×(y×x)),
-      (w×x)×(y×x)
+      ((w×x)×y)×z,
+      (w×(x×y))×z,
+      w×((x×y)×z),
+      w×(x×(y×z)),
+      (w×x)×(y×z)
     } \obj (\n) at (72*\n:7em) {\o};
 
   \mor 1 "a_{w,x,y}×ı_z": -> 2
