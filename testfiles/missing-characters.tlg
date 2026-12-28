@@ -8,5 +8,17 @@ TEST 1: no missing characters from objects and layouts
 TEST 2: no missing characters from arrows
 ============================================================
 ============================================================
+============================================================
+TEST 3: no text from the grids, outside of a diagram
+============================================================
+/codi/layouts/hexagonal: 0.0pt
+/codi/layouts/tetragonal: 0.0pt
+/codi/layouts/square: 0.0pt
+/codi/layouts/golden: 0.0pt
+/codi/diagrams/hexagonal: 0.0pt
+/codi/diagrams/tetragonal: 0.0pt
+/codi/diagrams/square: 0.0pt
+/codi/diagrams/golden: 0.0pt
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0

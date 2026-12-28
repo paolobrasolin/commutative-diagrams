@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept an empty value in `remove characters` and `remove charcodes`, which made TeX read the rest of the file and stop
 - Report an incomplete value of `replace character` and `replace charcode`, such as `=a with`, which made TeX read the rest of the file and stop, and accept an empty value in `remove character` and `remove charcode`
 - Accept a space or a line break at the start of the options of a diagram, as in `\begin{codi}[ square=4em]`, which made the first option an unknown key
+- Remove the warnings "Missing character: There is no , in font nullfont!" of the `hexagonal` grids, and the comma and the spaces that these grids and the `/kD/...` keys of `kodi.sty` left in the text outside of a diagram
 
 ## [1.1.2] - 2024-04-22
 

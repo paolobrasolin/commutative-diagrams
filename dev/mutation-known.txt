@@ -36,7 +36,7 @@
 2 koinos token *`[-\string-]#1*
 
 # These spaces and commas are at the end of an item, where TeX or pgf ignore them.
-3 * token *[-,-]*
+2 * token *[-,-]*
 1 * token *,[- -]*
 1 * token *}[- -]{
 

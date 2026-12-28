@@ -87,8 +87,8 @@
     % golden/.default=4em,
 %=[ lattice styles ]============================================================
   /codi/layouts/.cd,
-    hexagonal/.code args={#1side #2 angle #3}{
-      \pgfkeys{/codi/layouts/#1hexagonal=side {#2} angle {#3}},
+    hexagonal/.code args={#1side #2 angle #3}{%
+      \pgfkeys{/codi/layouts/#1hexagonal=side {#2} angle {#3}}%
     },
     horizontal hexagonal/.style args={side #1 angle #2}{
       /codi/layouts/tetragonal=base {#1} height {tan(#2)*#1*0.5},
@@ -132,8 +132,8 @@
       /tikz/below right/.code={\tikz@lib@place@handle@{##1}{north west}{1}{-1}{south east}{#2}},
     },
     %
-    hexagonal/.code args={#1side #2 angle #3}{
-      \pgfkeys{/codi/diagrams/#1hexagonal=side #2 angle #3}
+    hexagonal/.code args={#1side #2 angle #3}{%
+      \pgfkeys{/codi/diagrams/#1hexagonal=side #2 angle #3}%
     },
     horizontal hexagonal/.style args={side #1 angle #2}{
       /codi/every layout/.append style={/codi/layouts/hexagonal=horizontal side {#1} angle {#2}},

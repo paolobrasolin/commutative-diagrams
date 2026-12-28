@@ -1,4 +1,4 @@
-% The parsers leave no characters behind. TikZ typesets with a font that has no characters, so TeX would warn about them, as version 1.1.1 did.
+% The parsers and the styles leave no characters behind. TikZ typesets with a font that has no characters, so TeX would warn about them, as version 1.1.1 did.
 % NOTE: LuaTeX and ConTeXt don't log these warnings here, but the other engines do.
 \input cd-test.tex\relax
 \USE{commutative-diagrams}
@@ -10,10 +10,32 @@
 
 \TEST{no missing characters from objects and layouts}{
   \setbox0\hbox{\INSIDE{codi}{}\obj {X}; \obj [red] (Y) at (1,1) {X}; \obj {A & B \\ C & D \\}; \obj {A &[1em] B \\[1em] C & D \\};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{}\obj [hexagonal] {A & B \\ C & D \\}; \obj [hexagonal=vertical side 40pt angle 60] {A & B \\ C & D \\}; \obj [tetragonal] {A & B \\}; \obj [square] {A & B \\}; \obj [golden] {A & B \\};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{[hexagonal]}\obj {A & B \\ C & D \\}; \obj [above left=of A] {X}; \obj [below right=of D] {Y};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{[hexagonal=vertical side 40pt angle 60]}\obj {A & B \\ C & D \\};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{[tetragonal]}\obj {A & B \\};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{[square]}\obj {A & B \\};\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{[golden]}\obj {A & B \\};\OUTSIDE{codi}}
 }
 
 \TEST{no missing characters from arrows}{
   \setbox0\hbox{\INSIDE{codi}{}\obj {A & B \\ C & D \\}; \mor A -> B; \mor A f:-> B g:-> D; \mor * -> C -> *; \mor [mid]:[red] A ["f", red]["g"]:[->] C;\OUTSIDE{codi}}
+  \setbox0\hbox{\INSIDE{codi}{}\obj {A & B \\ C & D \\}; \mor A [->, crossing over] D; \mor A [->, shove=3pt] B; \mor A [->, slide=3pt] C;\OUTSIDE{codi}}
+}
+
+% NOTE: outside of a diagram the font has characters, so this shows what a style leaves behind with all the engines, and the spaces too.
+
+\def\WIDTH#1{\setbox0\hbox{\pgfkeys{#1}}\TYPE{#1: \the\wd0}}
+
+\TEST{no text from the grids, outside of a diagram}{
+  \WIDTH{/codi/layouts/hexagonal}
+  \WIDTH{/codi/layouts/tetragonal}
+  \WIDTH{/codi/layouts/square}
+  \WIDTH{/codi/layouts/golden}
+  \WIDTH{/codi/diagrams/hexagonal}
+  \WIDTH{/codi/diagrams/tetragonal}
+  \WIDTH{/codi/diagrams/square}
+  \WIDTH{/codi/diagrams/golden}
 }
 
 \END

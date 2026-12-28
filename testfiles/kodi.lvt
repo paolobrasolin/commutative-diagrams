@@ -31,6 +31,8 @@
   \pgfkeys{/codi/test/.code={\TYPE{test: [\detokenize{#1}]}}, /codi/test/.default=default}
   \pgfkeys{/kD/test=value}
   \pgfkeys{/kD/test}
+  \setbox0\hbox{\pgfkeys{/kD/test}}
+  \TYPE{width of the text: \the\wd0}
 }
 
 % BUG: a value with a comma loses its braces, so only what comes before the comma gets to the key, and the rest becomes another key. The key must get the whole value. See issue #57.

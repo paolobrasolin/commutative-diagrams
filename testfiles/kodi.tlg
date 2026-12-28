@@ -24,6 +24,9 @@ Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'.
 test: [value]
 Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'. Please switch to the latter on input line ....
 test: [default]
+Package kodi Warning: automatically remapped key '/kD/test' to key '/codi/test'. Please switch to the latter on input line ....
+test: [default]
+width of the text: 0.0pt
 ============================================================
 ============================================================
 TEST 5: BUG: a key /kD/... with a comma in its value
