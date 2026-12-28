@@ -110,6 +110,13 @@ stroke (-22.8,0.5) -- (14.0,0.5), width 0.4, dash {3.0pt,3.0pt}
 [square=60pt]
 stroke (-10.0,0.7) rectangle +(10.0,8.0), width 0.4
 stroke (-24.0,0.5) -- (12.0,0.5), width 0.4, dash {3.0pt,3.0pt}
+[square=60pt]
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+cS: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-10.2,0.5), north east (0.2,8.9)
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+cT: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-10.2,0.5), north east (0.2,8.9)
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+Act: rectangle, center (-5.0,4.7), base (-5.0,2.7), south west (-10.2,0.5), north east (0.2,8.9)
 ============================================================
 ============================================================
 TEST 10: objects and labels take their names from their contents

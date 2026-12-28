@@ -85,6 +85,8 @@
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A \f:-> B; \SHAPE{f} }
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [>-, dashed] B; }
   \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor [draw]:[dashed] A \f:-> B; }
+  % NOTE: the library had macros with these names, and the labels took their contents from there. Documents use such names too, so all the labels must have the size of \f.
+  \DRAW{square=60pt}{ \def\cS{\f}\def\cT{\f}\def\Act{\f} \obj {\A & \B \\}; \mor A \cS:-> B; \SHAPE{cS} \mor A \cT:-> B; \SHAPE{cT} \mor A \Act:-> B; \SHAPE{Act} }
 }
 
 \TEST{objects and labels take their names from their contents}{

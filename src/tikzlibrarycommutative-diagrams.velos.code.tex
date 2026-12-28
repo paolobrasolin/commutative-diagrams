@@ -155,8 +155,8 @@
   #1}
 
 \def\kDVelosFEEdgePrepend#1{%
-  \edef\Act{\noexpand\kDVelosEdge={#1,\the\kDVelosEdge}}%
-  \Act}
+  \edef\kDVelosAct{\noexpand\kDVelosEdge={#1,\the\kDVelosEdge}}%
+  \kDVelosAct}
 
 \def\kDVelosFEEdgePrependNode#1%
   {\kDVelosFEEdgePrepend{edge node={node[every edge quotes][/velos/install quote handler,#1]}}}
@@ -226,15 +226,15 @@
 \newtoks\kDVelosDerefTar
 
 \def\kDVelosDrawFetchedEdgeThen#1{
-  \edef\cS{\the\kDVelosSource}%
+  \edef\kDVelosSourceName{\the\kDVelosSource}%
   \kDVelosDerefSrc\expandafter{\the\kDVelosSource}%
-  \ifx\cS\kDVelosAlias\kDVelosDerefSrc\expandafter{\the\kDVelosPrvFstSrc}\fi
-  \ifx\cS\kDVelosSaila\kDVelosDerefSrc\expandafter{\the\kDVelosPrvLstTar}\fi
-  \edef\cT{\the\kDVelosTarget}%
+  \ifx\kDVelosSourceName\kDVelosAlias\kDVelosDerefSrc\expandafter{\the\kDVelosPrvFstSrc}\fi
+  \ifx\kDVelosSourceName\kDVelosSaila\kDVelosDerefSrc\expandafter{\the\kDVelosPrvLstTar}\fi
+  \edef\kDVelosTargetName{\the\kDVelosTarget}%
   \kDVelosDerefTar\expandafter{\the\kDVelosTarget}%
-  \ifx\cT\kDVelosAlias\kDVelosDerefTar\expandafter{\the\kDVelosPrvLstTar}\fi
-  \ifx\cT\kDVelosSaila\kDVelosDerefTar\expandafter{\the\kDVelosPrvFstSrc}\fi
-  \edef\Act{%
+  \ifx\kDVelosTargetName\kDVelosAlias\kDVelosDerefTar\expandafter{\the\kDVelosPrvLstTar}\fi
+  \ifx\kDVelosTargetName\kDVelosSaila\kDVelosDerefTar\expandafter{\the\kDVelosPrvFstSrc}\fi
+  \edef\kDVelosAct{%
     \noexpand\path
       [/velos/every path]%
       [%
@@ -246,7 +246,7 @@
       (\the\kDVelosDerefSrc)%
       edge[\the\kDVelosEdge]%
       (\the\kDVelosDerefTar);}%
-  \Act%
+  \kDVelosAct%
   #1}
 
 %==[ high level ]===============================================================
@@ -259,16 +259,16 @@
 \def\kDVelosMaybeChainEdge{%
   \kDIfNextHardCh;%
     {%
-    \edef\cS{\the\kDVelosCurFstSrc}%
-    \ifx\cS\kDVelosAlias
+    \edef\kDVelosSourceName{\the\kDVelosCurFstSrc}%
+    \ifx\kDVelosSourceName\kDVelosAlias
       \kDVelosCurFstSrc\expandafter{\the\kDVelosPrvFstSrc}%
-    \else\ifx\cS\kDVelosSaila
+    \else\ifx\kDVelosSourceName\kDVelosSaila
       \kDVelosCurFstSrc\expandafter{\the\kDVelosPrvLstTar}%
     \fi\fi
-    \edef\cT{\the\kDVelosCurLstTar}%
-    \ifx\cT\kDVelosAlias
+    \edef\kDVelosTargetName{\the\kDVelosCurLstTar}%
+    \ifx\kDVelosTargetName\kDVelosAlias
       \kDVelosCurLstTar\expandafter{\the\kDVelosPrvLstTar}%
-    \else\ifx\cT\kDVelosSaila
+    \else\ifx\kDVelosTargetName\kDVelosSaila
       \kDVelosCurLstTar\expandafter{\the\kDVelosPrvFstSrc}%
     \fi\fi
     \kDVelosPrvFstSrc\expandafter{\the\kDVelosCurFstSrc}%
