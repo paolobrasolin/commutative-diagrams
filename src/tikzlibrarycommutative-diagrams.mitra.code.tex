@@ -195,13 +195,17 @@
     {#1}%
     {\kDMitraParseOneColThen{#1}}}
 
+% NOTE: pgfkeys removes the braces around the content, so hide an & in it from the layout.
+%   TeX expands the first macro of a cell before the cell starts, and the \relax stops it.
 \def\kDMitraPrintCellThen#1{%
   \edef\kDAct{%
     \noexpand\kDMitraTmpTok={%
+      \relax\noexpand\kDTableHide
       \noexpand\node
         [/mitra/every node]
         \the\kDMitraCelOptTok
         [node contents={\the\kDMitraCelCntTok},/mitra/matrix coordinates alias];
+      \noexpand\kDTableShow
       \kDMitraMaybeDumpCell}}%
   \kDAct
   \kDAppend\kDMitraTmpTok\kDMitraMatOutTok

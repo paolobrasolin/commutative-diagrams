@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Draw the right label when a document has its own macros `\cS`, `\cT` or `\Act`: the labels took the names of the objects instead
 - In ConTeXt, make objects and layouts work in `\starttikzpicture[codi]`, where any `\obj` was an error
 - Make layouts, and objects and labels with a matrix inside, work in the cells of a table, such as `tabular`, `gather*` and `align*`
+- Accept a matrix, in braces, in a cell of a layout
 
 ## [1.1.2] - 2024-04-22
 
