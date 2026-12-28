@@ -126,3 +126,6 @@
 
 # pgf closes a parenthesis that is still open at the end of a formula.
 4 mandyas token *(#1[-)-]}*
+
+# Only plain TeX takes the other branch. The tests notice this mutant there, but this check runs the library with LaTeX and ConTeXt only.
+1 mandyas always-true \ifdefined\contextversion

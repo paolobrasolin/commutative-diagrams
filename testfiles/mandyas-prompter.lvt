@@ -10,17 +10,33 @@
 % NOTE: ConTeXt makes the bar active in the text. The diagrams undo that, but here TeX reads them as arguments of macros, before they start.
 \ifdefined\contextversion \catcode`\|=12 \fi
 
-% NOTE: the font of the names has no characters here, since each format has other fonts. So log the names from the key label of TikZ.
+% NOTE: log the names from the key label of TikZ, since their characters are lost below.
 \tikzset{label/.append code={\TYPE{label: [\detokenize{#1}]}}, text/.append code={\TYPE{color: #1}}}
-\def\ttfamily{\TYPE{ttfamily}}
-\def\bfseries{\TYPE{bfseries}}
-\def\tiny{\TYPE{tiny}\nullfont}
+
+% \FONT: log what the fonts of the names have in common in all the formats, then take a font with no characters, so that the boxes of the names have the same size. In a typewriter font, all the letters have the same width. Ten letters are about 52pt wide in the typewriter font of the text, and less than 40pt in a small one.
+% NOTE: \SERIES is the weight of the font, and starts with b if the font is bold. Plain TeX has no bold typewriter font, so the test doesn't check the weight there.
+\ifdefined\contextversion
+  \def\SERIES{\fontalternative}
+\else\ifdefined\documentclass
+  \def\SERIES{\csname f@series\endcsname}
+\else
+  \def\SERIES{b}
+\fi\fi
+\def\IFBOLD#1#2\relax{\if b#1\else, not bold\fi}
+\def\FONT{%
+  \setbox0\hbox{iiiiiiiiii}\setbox2\hbox{mmmmmmmmmm}%
+  \edef\WEIGHT{\SERIES}%
+  \TYPE{font: \ifdim\wd0=\wd2 typewriter\else not typewriter\fi, \ifdim\wd2<40pt small\else not small\fi\expandafter\IFBOLD\WEIGHT\relax}%
+  \nullfont
+}
+\pgfkeys{/codi/prompter label/.append style={/tikz/execute at begin node=\FONT}}
+
+% NOTE: LaTeX logs the font of the names when it first uses it, so use it before \START.
+\setbox0\hbox{\INSIDE{codi}{[prompter]}\obj {\A};\OUTSIDE{codi}}
 
 \START
 
-% BUG: the font of the names is \ttfamily\bfseries\tiny, and only LaTeX has these macros. So prompter is an error in plain TeX and in ConTeXt, unless the document defines them, as this test does. It must work with all the formats. See issue #56.
-
-\TEST{BUG: prompter draws a frame around each node, and its name in a box at its corner}{
+\TEST{prompter draws a frame around each node, and its name in a box at its corner}{
   \DRAW{prompter, square=60pt}{ \obj {\A & \B \\}; }
   \DRAW{prompter, square=60pt}{ \obj {\A}; }
 }

@@ -303,7 +303,13 @@
   prompter label/.style={
     /tikz/.cd,
     inner sep=0sp,
-    font=\ttfamily\bfseries\tiny,
+    % NOTE: the names need a typewriter font. The small roman font of plain TeX has a dot in the place of the underscore, so it shows a name such as X_1 wrong. Each format has its own way to get a small typewriter font.
+    font={%
+      \ifdefined\ttfamily \ttfamily\bfseries\tiny
+      \else\ifdefined\contextversion \tt\bfxx
+      \else \font\kDTmp=cmtt8 at 5pt \kDTmp
+      \fi\fi
+    },
     line width=1pt,
     draw=violet,
     fill=violet,

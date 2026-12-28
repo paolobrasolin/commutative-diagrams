@@ -1,30 +1,24 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: BUG: prompter draws a frame around each node, and its name in a box at its corner
+TEST 1: prompter draws a frame around each node, and its name in a box at its corner
 ============================================================
 [prompter, square=60pt]
 label: [[/codi/prompter label]:A]
 stroke (-8.3,-3.3) rectangle +(16.7,14.7), width 0.0, stroke violet, stroke violet
 color: white
-ttfamily
-bfseries
-tiny
+font: typewriter, small
 fill and stroke (6.8,-4.8) rectangle +(1.0,1.0), width 1.0, stroke violet, fill violet, stroke violet, fill violet
 label: [[/codi/prompter label]:B]
 stroke (-13.3,-7.3) rectangle +(26.7,18.7), width 0.0, stroke violet, stroke violet
 color: white
-ttfamily
-bfseries
-tiny
+font: typewriter, small
 fill and stroke (11.8,-8.8) rectangle +(1.0,1.0), width 1.0, stroke violet, fill violet, stroke violet, fill violet
 [prompter, square=60pt]
 label: [[/codi/prompter label]:A]
 stroke (-8.3,-7.3) rectangle +(16.7,14.7), width 0.0, stroke violet, stroke violet
 color: white
-ttfamily
-bfseries
-tiny
+font: typewriter, small
 fill and stroke (6.8,-8.8) rectangle +(1.0,1.0), width 1.0, stroke violet, fill violet, stroke violet, fill violet
 ============================================================
 ============================================================
@@ -34,9 +28,7 @@ TEST 2: prompter also works on some nodes only
 label: [[/codi/prompter label]:B]
 stroke (-13.3,-7.3) rectangle +(26.7,18.7), width 0.0, stroke violet, stroke violet
 color: white
-ttfamily
-bfseries
-tiny
+font: typewriter, small
 fill and stroke (11.8,-8.8) rectangle +(1.0,1.0), width 1.0, stroke violet, fill violet, stroke violet, fill violet
 ============================================================
 ***************
