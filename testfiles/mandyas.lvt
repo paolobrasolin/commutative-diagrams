@@ -29,6 +29,16 @@
     \obj {\A & \B \\};
     \mor A [->, crossing over] B;
   }
+  \DRAW{square=60pt}{
+    \obj {\A & \B \\};
+    \mor A [->, crossing over, crossing over/clearance=3pt, crossing over/color=black] B;
+    \mor A [->, crossing over] B;
+  }
+  \DRAW{square=60pt, /codi/every arrow/.append style={crossing over/clearance={max(3pt,5pt)}}}{ \obj {\A & \B \\}; \mor A [->, crossing over] B; }
+  \pgfkeys{/codi/arrows/far/.style={crossing over, crossing over/clearance=3pt}}
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [->, far] B; }
+  \LOGERRORS
+  \DRAW{square=60pt}{ \obj {\A & \B \\}; \mor A [->, crossing over/unknown=3pt] B; }
 }
 
 \TEST{slide moves an arrow forward, and shove to its right}{

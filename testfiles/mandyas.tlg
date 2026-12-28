@@ -18,6 +18,20 @@ stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
 [square=60pt]
 stroke (-24.0,0.5) -- (14.0,0.5), width 3.0, stroke black
 stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 3.0, stroke black
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+stroke (-24.0,0.5) -- (14.0,0.5), width 2.0, stroke white
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt, /codi/every arrow/.append style={crossing over/clearance={max(3pt,5pt)}}]
+stroke (-24.0,0.5) -- (14.0,0.5), width 5.0, stroke white
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+stroke (-24.0,0.5) -- (14.0,0.5), width 3.0, stroke white
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
+[square=60pt]
+ERROR: I do not know the key '/codi/arrows/crossing over/unknown', to which you passed '3pt', and I am going to ignore it. Perhaps you misspelled it
+stroke (-24.0,0.5) -- (12.0,0.5), width 0.4
 ============================================================
 ============================================================
 TEST 3: slide moves an arrow forward, and shove to its right

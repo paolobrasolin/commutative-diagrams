@@ -42,6 +42,8 @@
   /codi/arrows/.cd,
     crossing over/clearance/.initial=0.5ex,
     crossing over/color/.initial=white,
+    % NOTE: /ektropi/add never sees a key with a slash in its name, since pgfkeys looks for the handler of an unknown key in the path of that key. So the two keys above need a handler here.
+    /tikz/crossing over/.unknown/.code={\pgfkeysalso{/codi/arrows/crossing over/\pgfkeyscurrentname={#1}}},
     crossing over/.style={
       /tikz/preaction={
         -,

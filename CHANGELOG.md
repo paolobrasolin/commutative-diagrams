@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Let a document use a macro `\kD` of its own in a diagram
 - Correct three more slips in the manual
 - Let the styles that you define in `/codi/arrows/` and the other style libraries use the keys of TikZ, such as `ultra thick`, and the other styles of the same library. A path in such a style now needs its first slash: write `/codi/arrows/fat`, not `codi/arrows/fat`
+- Make `crossing over/clearance` and `crossing over/color` work without their whole path
 
 ## [1.1.2] - 2024-04-22
 
