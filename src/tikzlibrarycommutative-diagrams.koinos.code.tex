@@ -94,9 +94,17 @@
   \def\kDExit{#1}%
   \def\kDLoop{\kDFetchTilGrpThen{#1}}%
   \kDTmpTok={{#2}}%
+  \kDIfNextSoftCh\kDBlankSpace
+    {\def\kDGroupEnd{ }\kDFetchGrpEnd}%
+    {\def\kDGroupEnd{}\kDFetchGrpEnd}}
+
+% NOTE: the search for the semicolon skips the space after a group. In the options
+%   the space can matter, as in side {20pt} angle 60, so put it back.
+\def\kDFetchGrpEnd{%
   \kDIfNextHardCh;
     {\kDGrpTok\the\kDTmpTok\expandafter\kDExit\kDGobbleHardTok}
-    {\kDAppend\kDTmpTok\kDOptTok\kDLoop}}
+    {\edef\kDAct{\kDTmpTok={\the\kDTmpTok\kDGroupEnd}}\kDAct
+     \kDAppend\kDTmpTok\kDOptTok\kDLoop}}
 
 \newtoks\kDTmpTok
 

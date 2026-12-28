@@ -87,7 +87,9 @@ TEST 10: kDFetchOptAndGrpThen reads options and a group, up to a semicolon
 \relax {foo}{bar}; -> [{foo}] [bar]
 \relax foo{bar}baz{qux}; -> [foo{bar}baz] [qux]
 \relax {foo} ; -> [] [foo]
-\relax {foo} {bar} ; -> [{foo}] [bar]
+\relax {foo} {bar} ; -> [{foo} ] [bar]
+\relax [{foo} bar]{baz}; -> [[{foo} bar]] [baz]
+\relax [{foo}bar] {baz} ; -> [[{foo}bar] ] [baz]
 ============================================================
 ============================================================
 TEST 11: kDFetchOptAndGrpThen runs the macro

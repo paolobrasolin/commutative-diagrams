@@ -69,6 +69,7 @@
   \LAYOUT{}{golden=0.5*100pt}
   \LAYOUT{}{hexagonal=horizontal side 0.5*80pt angle 45}
   \LAYOUT{}{hexagonal=vertical side 0.5*80pt angle 45}
+  \LAYOUT{}{hexagonal=horizontal side {40pt} angle {60}}
 }
 
 % BUG: the styles multiply the length as it is, so in a sum they multiply only one part of it: the height of the rows of golden=20pt+30pt is 0.618*20pt+30pt. They must multiply the whole sum, so that these grids are the same as with 50pt and 40pt. See issue #61.

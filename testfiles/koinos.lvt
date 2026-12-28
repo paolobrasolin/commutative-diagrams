@@ -139,6 +139,8 @@
   \FETCH{\relax foo{bar}baz{qux};}
   \FETCH{\relax{foo} ;}
   \FETCH{\relax{foo} {bar} ;}
+  \FETCH{\relax[{foo} bar]{baz};}
+  \FETCH{\relax[{foo}bar] {baz} ;}
 }
 
 \TEST{kDFetchOptAndGrpThen runs the macro}{
