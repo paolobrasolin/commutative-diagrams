@@ -44,31 +44,53 @@
 
 %==[ sanitation stage ]=========================================================
 
+% \kDKatharizoIfValue{<code>}: run the code of a key, or report an error if the key has no value.
+% NOTE: `.value required` can't do this. The options of a diagram run with `.try`, which ignores it, and then TeX never stops.
+\def\kDKatharizoIfValue#1{%
+  \ifx\pgfkeyscurrentvalue\pgfkeysnovalue@text
+    \edef\kDAct{\noexpand\pgfkeys{/errors/value required={\pgfkeyscurrentkey}{}}}\kDAct
+  \else#1\fi}
+
+% \kDKatharizoReplace{<key>}{<example>}{<value>}: pass the value on to `<key> checked`, or report an error if it doesn't have the form of the example.
+\long\def\kDKatharizoReplace#1#2#3{%
+  \kDKatharizoIfReplacement#3\kD{} with \kD\relax
+    {\pgfkeys{/katharizo/#1 checked={#3}}}%
+    {\tikzerror{The key '#1' needs a value like '#2', not '\detokenize{#3}'. I am going to ignore this key}}}
+
+% NOTE: if the value has no ` with `, TeX finds the one after it, and #3 is empty. Without that one, it would read the rest of the file.
+\long\def\kDKatharizoIfReplacement#1 with #2\kD#3\relax{%
+  \let\kDAct\pgfutil@firstoftwo
+  \if\relax\detokenize{#1}\relax\let\kDAct\pgfutil@secondoftwo\fi
+  \if\relax\detokenize{#3}\relax\let\kDAct\pgfutil@secondoftwo\fi
+  \kDAct}
+
 \pgfqkeys{/katharizo}{
-  replace charcode/.code args={#1 with #2}{%
+  replace charcode/.code={\kDKatharizoReplace{replace charcode}{70 with G}{#1}},
+  replace charcode/.default=,
+  replace charcode checked/.code args={#1 with #2}{%
     % TODO: would a \string be of any use? or at least a stringification?
     \pgfkeys{/katharizo/replacements/characters/#1/.initial={#2}}%
   },
-  remove charcode/.style={/katharizo/replace charcode={{#1} with {}}},
+  remove charcode/.code={\kDKatharizoIfValue{\ifx\relax#1\else\pgfkeys{/katharizo/replace charcode={{#1} with {}}}\fi}},
   % NOTE: pgfkeys ignores a space at the start of a value, so without {} the loop would find no space when #1 is empty.
-  remove charcodes/.style args={#1}{%
-    /katharizo/remove charcodes loop={#1 {} \kD},
-  },
+  remove charcodes/.code={\kDKatharizoIfValue{\pgfkeys{/katharizo/remove charcodes loop={#1 {} \kD}}}},
   remove charcodes loop/.code args={#1 #2\kD}{%
     % \message{|||#1|#2|||}
-    \ifx\relax#1\else\pgfkeys{/katharizo/remove charcode={#1}}\fi
+    \pgfkeys{/katharizo/remove charcode={#1}}%
     \ifx\relax#2\else\pgfkeys{/katharizo/remove charcodes loop={#2\kD}}\fi
   },
-  replace character/.code args={#1 with #2}{%
+  replace character/.code={\kDKatharizoReplace{replace character}{F with G}{#1}},
+  replace character/.default=,
+  replace character checked/.code args={#1 with #2}{%
     \edef\kDFoo{\number`#1}% TODO: can I inline this?
     % TODO: would a \string be of any use? or at least a stringification?
     \pgfkeys{/katharizo/replacements/characters/\kDFoo/.initial={#2}}%
   },
-  remove character/.style={/katharizo/replace character={{#1} with {}}},
+  remove character/.code={\kDKatharizoIfValue{\ifx\relax#1\else\pgfkeys{/katharizo/replace character={{#1} with {}}}\fi}},
   % NOTE: if the value is empty, the first \relax is #1 of the loop, and the second one ends #2. If not, the first one ends #2, and the second one is #3.
-  remove characters/.style={/katharizo/remove characters loop={#1\relax\relax}},
+  remove characters/.code={\kDKatharizoIfValue{\pgfkeys{/katharizo/remove characters loop={#1\relax\relax}}}},
   remove characters loop/.code args={#1#2\relax#3}{%
-    \ifx\relax#1\else\pgfkeys{/katharizo/remove character={#1}}\fi
+    \pgfkeys{/katharizo/remove character={#1}}%
     \ifx\relax#2\else\pgfkeys{/katharizo/remove characters={#2}}\fi
   },
   remove characters={(),.:},

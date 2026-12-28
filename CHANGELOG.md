@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept a matrix, in braces, in a cell of a layout
 - Keep the space after a group in the options of `\obj`, as in `hexagonal=horizontal side {20pt} angle 60`, which made TeX read the rest of the file
 - Accept an empty value in `remove characters` and `remove charcodes`, which made TeX read the rest of the file and stop
+- Report an incomplete value of `replace character` and `replace charcode`, such as `=a with`, which made TeX read the rest of the file and stop, and accept an empty value in `remove character` and `remove charcode`
 
 ## [1.1.2] - 2024-04-22
 

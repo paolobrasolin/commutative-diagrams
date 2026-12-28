@@ -70,7 +70,12 @@
     replace character=. with {5},
     replace character=: with {6},
     replace charcode=92 with {7},
-    replace character=_ with {8}
+    replace character=_ with {8},
+    replace character=\# with {9},
+    replace character=u with v with w,
+    replace character={ {x} with y },
+    replace character={p with r=s,t},
+    replace character=q with \par,
   }
   \CLEAN{A Z}
   \CLEAN{(}
@@ -80,6 +85,8 @@
   \CLEAN{:}
   \CLEAN{\foo}
   \CLEAN{_}
+  \CLEAN{a##b}
+  \CLEAN{auxpb}
 }
 
 \TEST{remove character, charcode, characters and charcodes}{
@@ -96,9 +103,13 @@
     remove characters=,
     remove characters={ },
     remove characters={{ }},
+    remove character=,
+    remove character={ },
     remove charcodes=,
     remove charcodes={ },
     remove charcodes={{ }},
+    remove charcode=,
+    remove charcode={ },
   }
   \CLEAN{a z}
   \CLEAN{abz}
@@ -110,6 +121,8 @@
   \CLEAN{ADEFZ}
   \CLEAN{ajklz}
   \CLEAN{am\#nz}
+  \pgfqkeys{/katharizo}{remove character={{ }}}
+  \CLEAN{a z}
 }
 
 \TEST{the same character twice}{
@@ -158,6 +171,43 @@
   \CLEAN{\X\Y}
   \CLEAN{\X \Y}
   \CLEAN{\X  \Y}
+}
+
+% \TRY{<keys>}: log these keys and their errors, and the string that they make of `a F`.
+\def\TRY#1{%
+  \begingroup
+  \TYPE{\detokenize{#1}}%
+  \pgfqkeys{/katharizo}{#1}%
+  \CLEAN{a F}%
+  \endgroup
+}
+
+\TEST{a value that is missing, or only a part of one}{
+  \LOGERRORS
+  \TRY{replace character}
+  \TRY{replace character=}
+  \TRY{replace character=F}
+  \TRY{replace character=F with}
+  \TRY{replace character= with G}
+  \TRY{replace character={} with G}
+  \TRY{replace character=\foo}
+  \TRY{replace charcode}
+  \TRY{replace charcode=}
+  \TRY{replace charcode=70}
+  \TRY{replace charcode=70 with}
+  \TRY{replace charcode= with G}
+  \TRY{replace charcode={} with G}
+  \TRY{remove character}
+  \TRY{remove characters}
+  \TRY{remove charcode}
+  \TRY{remove charcodes}
+  % NOTE: the options of a diagram run with .try.
+  \TRY{replace character/.try}
+  \TRY{replace charcode/.try}
+  \TRY{remove character/.try}
+  \TRY{remove characters/.try}
+  \TRY{remove charcode/.try}
+  \TRY{remove charcodes/.try}
 }
 
 \END

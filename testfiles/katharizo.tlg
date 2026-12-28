@@ -36,6 +36,8 @@ TEST 4: replace charcode and replace character
 [:] -> [6]
 [\foo ] -> [7foo]
 [_] -> [8]
+[a####b] -> [a99b]
+[auxpb] -> [av with wyr=s,tb]
 ============================================================
 ============================================================
 TEST 5: remove character, charcode, characters and charcodes
@@ -50,6 +52,7 @@ TEST 5: remove character, charcode, characters and charcodes
 [ADEFZ] -> [AZ]
 [ajklz] -> [az]
 [am\#nz] -> [az]
+[a z] -> [az]
 ============================================================
 ============================================================
 TEST 6: the same character twice
@@ -94,6 +97,79 @@ TEST 9: spaces and control words
 [\X \Y ] -> [X Y]
 [\X \Y ] -> [X Y]
 [\X \Y ] -> [X Y]
+============================================================
+============================================================
+TEST 10: a value that is missing, or only a part of one
+============================================================
+replace character
+ERROR: The key 'replace character' needs a value like 'F with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+replace character=
+ERROR: The key 'replace character' needs a value like 'F with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+replace character=F
+ERROR: The key 'replace character' needs a value like 'F with G', not 'F'. I am going to ignore this key
+[a F] -> [a F]
+replace character=F with
+ERROR: The key 'replace character' needs a value like 'F with G', not 'F with'. I am going to ignore this key
+[a F] -> [a F]
+replace character= with G
+ERROR: The key 'replace character' needs a value like 'F with G', not 'with G'. I am going to ignore this key
+[a F] -> [a F]
+replace character={} with G
+ERROR: The key 'replace character' needs a value like 'F with G', not '{} with G'. I am going to ignore this key
+[a F] -> [a F]
+replace character=\foo 
+ERROR: The key 'replace character' needs a value like 'F with G', not '\foo '. I am going to ignore this key
+[a F] -> [a F]
+replace charcode
+ERROR: The key 'replace charcode' needs a value like '70 with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+replace charcode=
+ERROR: The key 'replace charcode' needs a value like '70 with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+replace charcode=70
+ERROR: The key 'replace charcode' needs a value like '70 with G', not '70'. I am going to ignore this key
+[a F] -> [a F]
+replace charcode=70 with
+ERROR: The key 'replace charcode' needs a value like '70 with G', not '70 with'. I am going to ignore this key
+[a F] -> [a F]
+replace charcode= with G
+ERROR: The key 'replace charcode' needs a value like '70 with G', not 'with G'. I am going to ignore this key
+[a F] -> [a F]
+replace charcode={} with G
+ERROR: The key 'replace charcode' needs a value like '70 with G', not '{} with G'. I am going to ignore this key
+[a F] -> [a F]
+remove character
+ERROR: The key '/katharizo/remove character' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove characters
+ERROR: The key '/katharizo/remove characters' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove charcode
+ERROR: The key '/katharizo/remove charcode' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove charcodes
+ERROR: The key '/katharizo/remove charcodes' requires a value. I am going to ignore this key
+[a F] -> [a F]
+replace character/.try
+ERROR: The key 'replace character' needs a value like 'F with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+replace charcode/.try
+ERROR: The key 'replace charcode' needs a value like '70 with G', not ''. I am going to ignore this key
+[a F] -> [a F]
+remove character/.try
+ERROR: The key '/katharizo/remove character' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove characters/.try
+ERROR: The key '/katharizo/remove characters' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove charcode/.try
+ERROR: The key '/katharizo/remove charcode' requires a value. I am going to ignore this key
+[a F] -> [a F]
+remove charcodes/.try
+ERROR: The key '/katharizo/remove charcodes' requires a value. I am going to ignore this key
+[a F] -> [a F]
 ============================================================
 ***************
 Compilation 1 of test file completed with exit status 0
