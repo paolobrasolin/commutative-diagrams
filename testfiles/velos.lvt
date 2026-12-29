@@ -108,4 +108,21 @@
   }
 }
 
+\TEST{user macros named cS, cT and Act}{
+  \begingroup
+  \def\ARROWCODE{user macros}
+  \def\cS{\TYPE{cS}}%
+  \def\cT{\TYPE{cT}}%
+  \def\Act{\TYPE{Act}}%
+  \setbox0\hbox{%
+    \tikzpicture
+    \path node (A) {A} node (Z) {Z};
+    \kDVelos A \cS:-> Z \cT:-> A;
+    \kDVelos A \Act:-> Z;
+    \cS\cT\Act
+    \endtikzpicture
+  }%
+  \endgroup
+}
+
 \END

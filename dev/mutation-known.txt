@@ -25,7 +25,7 @@
 1 katharizo token \ifx[-\relax-]#2\else*
 
 # The register then holds \the and the name of another register, and TikZ expands them when it reads the name of the node, before that register changes.
-4 velos token \ifx\c*\kDVelos*[-\expandafter-]{\the\kDVelosPrv*
+4 velos token \ifx\kDVelosCur*\kDVelos*[-\expandafter-]{\the\kDVelosPrv*
 
 # What follows can't expand, or it is a length or a character already.
 14 * token *[-\noexpand-]*

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Rename internal `velos` macros `\cS`, `\cT` and `\Act` to `\kDVelosCurSrc`, `\kDVelosCurTar` and `\kDVelosAct` so they do not overwrite user macros in arrow labels.
+
 ## [1.1.2] - 2024-04-22
 
 ### Fixed

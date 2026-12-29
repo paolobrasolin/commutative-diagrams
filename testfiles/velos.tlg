@@ -119,5 +119,21 @@ a label of 10pt by 6pt: draws (A) to (Z)
 a label of 10pt by 6pt: draws the label [\BOX {10pt}{6pt}{0pt}]
 f: rectangle, center (50.0,3.0), base (50.0,0.0), south west (45.0,0.0), north east (55.0,6.0)
 ============================================================
+============================================================
+TEST 9: user macros named cS, cT and Act
+============================================================
+user macros: draws (A) to (Z)
+user macros: draws the label [\cS ]
+cS
+user macros: draws (Z) to (A)
+user macros: draws the label [\cT ]
+cT
+user macros: draws (A) to (Z)
+user macros: draws the label [\Act ]
+Act
+cS
+cT
+Act
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0
