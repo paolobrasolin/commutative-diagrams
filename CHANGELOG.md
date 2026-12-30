@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Make `crossing over/clearance` and `crossing over/color` work without their whole path
 - Make diagrams work with `babel` in French, also in the argument of a macro. Any diagram was an error, since `;` and `:` are active there
 - Draw `prompter` in violet in ConTeXt too, not in black
+- Say in the manual what to do when a package makes characters such as `"` or `|` active
 
 ## [1.1.2] - 2024-04-22
 

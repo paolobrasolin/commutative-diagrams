@@ -14,6 +14,7 @@ The package is not `tikz-cd`: do not use `\arrow`, `\ar` or the `tikzcd` environ
 - Plain TeX: `\input{commutative-diagrams}`, then `\codi ... \endcodi`.
 - ConTeXt: `\usemodule[commutative-diagrams]`, then `\startcodi ... \stopcodi`.
 - As a TikZ library: load TikZ, then `\usetikzlibrary{commutative-diagrams}`, and give the `codi` key to a picture, as in `\begin{tikzpicture}[codi]`. Use this form with the `external` library of TikZ.
+- If a package makes `"` or `|` active, as `babel` does with `"` in German and `\MakeShortVerb` with the bar, add `\usetikzlibrary{babel}`. It does not help when a diagram is in the argument of a macro, such as `\footnote`: there, use `\shorthandoff` or `\DeleteShortVerb` before the macro. French needs nothing.
 - `\usepackage{kodi}` loads the package under its old name, with warnings. Do not use it in new documents.
 
 ### Objects

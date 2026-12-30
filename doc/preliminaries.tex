@@ -116,6 +116,11 @@ Below are minimal working examples for the main dialects.
     \end{tikzpicture}
     \end{document}
   \end{lstlisting}
+  \medskip
+  \scriptsize\raggedright
+  If a package makes \lstinline-"- or \lstinline-|- active, as \lstinline|babel| does in German or \lstinline|\MakeShortVerb| with the bar, load the \TikZ\ library \lstinline|babel|.
+  It has no effect in the argument of a macro, such as \lstinline|\footnote|.
+  There, use \lstinline|\shorthandoff| or \lstinline|\DeleteShortVerb| before the macro.
 \end{marginfigure}
   
 A useful \TikZ\ feature exclusive to \LaTeX\ is
