@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Let the styles that you define in `/codi/arrows/` and the other style libraries use the keys of TikZ, such as `ultra thick`, and the other styles of the same library. A path in such a style now needs its first slash: write `/codi/arrows/fat`, not `codi/arrows/fat`
 - Make `crossing over/clearance` and `crossing over/color` work without their whole path
 - Make diagrams work with `babel` in French, also in the argument of a macro. Any diagram was an error, since `;` and `:` are active there
+- Draw `prompter` in violet in ConTeXt too, not in black
 
 ## [1.1.2] - 2024-04-22
 

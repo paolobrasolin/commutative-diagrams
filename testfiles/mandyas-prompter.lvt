@@ -31,6 +31,17 @@
 }
 \pgfkeys{/codi/prompter label/.append style={/tikz/execute at begin node=\FONT}}
 
+% \LOGCOLORS: from here on, in a group, log how much red, green and blue there is in the colors of the paths. The names of the colors don't show this: in ConTeXt, a name that it doesn't know gives black.
+\catcode`\@=11
+\def\LOGCOLORS{%
+  \let\SETSTROKE\pgfsetstrokecolor
+  \let\SETFILL\pgfsetfillcolor
+  \def\pgfsetstrokecolor##1{{\def\pgfsys@color@rgb@stroke{\RGB{stroke}}\SETSTROKE{##1}}\SETSTROKE{##1}}%
+  \def\pgfsetfillcolor##1{{\def\pgfsys@color@rgb@fill{\RGB{fill}}\SETFILL{##1}}\SETFILL{##1}}%
+}
+\catcode`\@=12
+\def\RGB#1#2#3#4{\TYPE{#1 color: red \ROUND{#2pt}, green \ROUND{#3pt}, blue \ROUND{#4pt}}}
+
 % NOTE: LaTeX logs the font of the names when it first uses it, so use it before \START.
 \setbox0\hbox{\INSIDE{codi}{[prompter]}\obj {\A};\OUTSIDE{codi}}
 
@@ -43,6 +54,10 @@
 
 \TEST{prompter also works on some nodes only}{
   \DRAW{square=60pt}{ \obj {\A & |[prompter]| \B \\}; }
+}
+
+\TEST{prompter draws in the same color with all the formats}{
+  {\LOGCOLORS \DRAW{square=60pt}{ \obj [prompter] {\A}; }}
 }
 
 \END

@@ -301,6 +301,9 @@
 
 % This key is meant for visual assistance with the node labeling automation.
 
+% NOTE: this is the violet of the other formats. ConTeXt has no color with that name, and pgf draws in black there.
+\pgfutil@definecolor{kDPrompter}{rgb}{0.5,0,0.5}
+
 \pgfqkeys{/codi}{
   prompter label/.style={
     /tikz/.cd,
@@ -313,8 +316,8 @@
       \fi\fi
     },
     line width=1pt,
-    draw=violet,
-    fill=violet,
+    draw=kDPrompter,
+    fill=kDPrompter,
     text=white,
     overlay,
     label anchor/.style={tikz@label@post/.append style={anchor=##1}},
@@ -322,7 +325,7 @@
     label position=south east
   },
   prompter pinner/.style={
-    /tikz/draw=violet,
+    /tikz/draw=kDPrompter,
     /tikz/line width=1sp,
     /tikz/label={[/codi/prompter label]:#1},
   },
