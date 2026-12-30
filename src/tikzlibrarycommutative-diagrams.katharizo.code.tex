@@ -72,6 +72,7 @@
     \pgfkeys{/katharizo/replacements/characters/#1/.initial={#2}}%
   },
   remove charcode/.code={\kDKatharizoIfValue{\ifx\relax#1\else\pgfkeys{/katharizo/replace charcode={{#1} with {}}}\fi}},
+  % NOTE: the manual leaves out remove charcodes on purpose. It works, and it stays in case it becomes useful. Spaces separate the codes.
   % NOTE: pgfkeys ignores a space at the start of a value, so without {} the loop would find no space when #1 is empty.
   remove charcodes/.code={\kDKatharizoIfValue{\pgfkeys{/katharizo/remove charcodes loop={#1 {} \kDEnd}}}},
   remove charcodes loop/.code args={#1 #2\kDEnd}{%
