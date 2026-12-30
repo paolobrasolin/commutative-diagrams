@@ -210,4 +210,14 @@
   \TRY{remove charcodes/.try}
 }
 
+% \LEFT{<keys>}: log the width of what these keys leave in the text.
+\def\LEFT#1{\setbox0\hbox{\pgfqkeys{/katharizo}{#1}}\TYPE{\detokenize{#1}: \the\wd0}}
+
+\TEST{the error for an incomplete value leaves nothing in the text}{
+  \LOGERRORS
+  \LEFT{replace character=F}
+  \LEFT{replace character={} with G}
+  \LEFT{replace charcode={} with G}
+}
+
 \END

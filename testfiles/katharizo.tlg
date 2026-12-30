@@ -171,5 +171,15 @@ remove charcodes/.try
 ERROR: The key '/katharizo/remove charcodes' requires a value. I am going to ignore this key
 [a F] -> [a F]
 ============================================================
+============================================================
+TEST 11: the error for an incomplete value leaves nothing in the text
+============================================================
+ERROR: The key 'replace character' needs a value like 'F with G', not 'F'. I am going to ignore this key
+replace character=F: 0.0pt
+ERROR: The key 'replace character' needs a value like 'F with G', not '{} with G'. I am going to ignore this key
+replace character={} with G: 0.0pt
+ERROR: The key 'replace charcode' needs a value like '70 with G', not '{} with G'. I am going to ignore this key
+replace charcode={} with G: 0.0pt
+============================================================
 ***************
 Compilation 1 of test file completed with exit status 0
