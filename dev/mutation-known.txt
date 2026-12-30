@@ -14,14 +14,15 @@
 
 # \pgfkeys starts from /, so the first / of a path changes nothing.
 7 * token *{[-/-]*
-17 * token *=[-/-]*
+9 * token *=[-/-]*
 
 # In the pattern of an argument, this leaves a space at the start or at the end of the value, and pgf ignores it.
-17 * token *.* args={*[- -]*
+11 * token *.* args={*[- -]*
 
 # The end of a number, the "by" of \advance and the first \relax of \ifx are optional here.
 8 * token *[-by-]*
 1 koinos token \catcode`@=11[-\relax-]
+1 koinos token \catcode`;=13\catcode`:=13[-\relax-]
 1 katharizo token \ifx[-\relax-]#2\else*
 
 # The register then holds \the and the name of another register, and TikZ expands them when it reads the name of the node, before that register changes.
@@ -34,6 +35,7 @@
 1 ektropi delete [-\expandafter\expandafter-]
 2 * token *\pgfmathreturn[-\the-]*
 2 koinos token *`[-\string-]#1*
+1 koinos token \csname kDLetActive[-\string-]#1\endcsname
 
 # These spaces and commas are at the end of an item, where TeX or pgf ignore them.
 2 * token *[-,-]*
@@ -48,16 +50,19 @@
 2 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kDEnd
 1 mitra change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}|
 1 ramma change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kDEnd
-6 velos change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}*
+1 koinos change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}\kDActiveCh*
+3 velos change *[-\kDIfNextHardCh-]{+\kDIfNextSoftCh+}*
 
 # These set a value that is already there, or that something else sets before it is used.
 1 koinos * *\kDGrpTok*={}*
 1 koinos delete [-\kDDumpingfalse-]
 1 koinos token *[-\ConTeXtfalse-]*
 2 mandyas empty the key /codi/every layout/.append style
-2 mandyas token *.append style={/codi/layouts/*=[-#1-]}*
+2 mandyas token *.append style={/codi/layouts/*=[-{#1}-]}*
+2 mandyas token *.append style={/codi/layouts/*={[-#1-]}}*
 2 velos * *\kDVelosGlobalLabelOptions*={}*
 1 mitra empty the macro \kDExit
+1 mitra token {\expandafter[-\kDExit-]\kDGobbleHardTok}
 1 mitra token *{\kDMitraParseAllRowsThen{[-#1-]}}}}
 
 # These macros only put back what they read, so the other branch gives the same.
@@ -89,7 +94,7 @@
 1 diorthono token \ifdim*pt[-\relax-]
 
 # pgf reads a ) that closes nothing as if the ( were at the start, and here it is.
-1 mandyas token *xshift=[-(-]#1)*
+1 mandyas token *xshift={[-(-]#1)*
 
 # A change of 1sp is too small for the logs.
 1 mandyas change inner sep=[-0-]{+1+}sp,
@@ -129,3 +134,10 @@
 
 # Only plain TeX takes the other branch. The tests notice this mutant there, but this check runs the library with LaTeX and ConTeXt only.
 1 mandyas always-true \ifdefined\contextversion
+
+# \iffalse is always false, and no character here has the code 0 or 1.
+2 koinos always-false \iffalse
+1 koinos change *\ifnum[-0-]{+1+}=`{*
+
+# Without this mark, only a value with a \relax reads in another way, and no name can have a \relax.
+1 katharizo token \long\def\kDKatharizoIfReplacement#1 with #2[-\kDEnd-]#3\relax{
