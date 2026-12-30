@@ -1,0 +1,49 @@
+% Diagrams in which ; and : are active: \obj and \mor read them as the usual characters. babel makes both active in French.
+% NOTE: babel is only for LaTeX, so this test makes the characters active by itself. The bar has a test of its own, diagrams-bar.
+\input cd-test.tex\relax
+\USE{commutative-diagrams}
+
+\def\A{\BOX{10pt}{8pt}{2pt}}
+\def\B{\BOX{20pt}{8pt}{2pt}}
+\def\f{\BOX{6pt}{4pt}{0pt}}
+
+% \MOR{<code>}: draw the objects A and B and this code, in the argument of a macro. Log the arrows, and the content of the labels.
+\def\MOR#1{%
+  \DRAW{}{%
+    \obj { \A & \B \\ };%
+    \tikzset{node contents/.append code={\TYPE{label: \detokenize{##1}}}}%
+    \TYPE{\detokenize{#1}}#1%
+  }%
+}
+
+\BODY
+
+\START
+
+\TEST{an active character that is not defined does not match other undefined macros}{
+  \kDIfNextMaybeActiveCh;{\TYPE{true}\kDGobbleHardTok}{\TYPE{false}\kDGobbleHardTok}\UNDEFINED
+}
+
+\catcode`\;=13
+\catcode`\:=13
+
+% NOTE: like babel, give the active characters a meaning. A label or an object logs it when it uses them.
+\def;{\TYPE{active semicolon}}
+\def:{\TYPE{active colon}}
+
+\BEGINTEST{active semicolons and colons}
+\TYPE{outside of all macros}
+\setbox0\hbox{\LOGPATHS\INSIDE{codi}{}\obj { \A & \B \\ };\mor A \f:-> B;\NODE{A}\NODE{B}\NODE{f}\OUTSIDE{codi}}
+\TYPE{in the argument of a macro}
+\MOR{\mor A \f:-> B;}
+\MOR{\mor A "\f":-> B;}
+\MOR{\mor A \f :-> (B) ["\f", red]:[->, dashed] A;}
+\MOR{\mor [name=foo]:[dashed] A \f:-> B; \NODE{foo}}
+\ENDTEST
+
+\BEGINTEST{active characters in the content of objects and labels keep the meaning that the document gives them}
+\DRAW{}{ \obj {\hbox{\A:;}}; }
+\MOR{\mor A "\hbox{\f:;}":-> B;}
+\ENDTEST
+
+\END

@@ -1,0 +1,52 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: an active character that is not defined does not match other undefined macros
+============================================================
+false
+============================================================
+============================================================
+TEST 2: active semicolons and colons
+============================================================
+outside of all macros
+fill (2.0,0.0) -- (-1.2,1.6) -- (0.0,0.0) -- (-1.2,-1.6), width 0.4
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4
+A: node
+B: node
+f: node
+in the argument of a macro
+[]
+\mor A \f :-> B;
+label: \f 
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4
+[]
+\mor A "\f ":-> B;
+label: \f 
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4
+[]
+\mor A \f :-> (B) ["\f ", red]:[->, dashed] A;
+label: \f 
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4
+label: \f 
+stroke (6.5,-0.5) -- (-14.5,-0.5), width 0.4, dash {3.0pt,3.0pt}
+[]
+\mor [name=foo]:[dashed] A \f :-> B; \NODE {foo}
+label: \f 
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4, dash {3.0pt,3.0pt}
+foo: node
+============================================================
+============================================================
+TEST 3: active characters in the content of objects and labels keep the meaning that the document gives them
+============================================================
+[]
+active colon
+active semicolon
+[]
+\mor A "\hbox {\f :;}":-> B;
+label: \hbox {\f :;}
+active colon
+active semicolon
+stroke (-16.5,-0.5) -- (4.5,-0.5), width 0.4
+============================================================
+***************
+Compilation 1 of test file completed with exit status 0

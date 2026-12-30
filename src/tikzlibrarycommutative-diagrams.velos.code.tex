@@ -67,7 +67,7 @@
 \def\kDVelosGOThinkThen#1{%
   \def\kDVelosGOLoop{\kDVelosGOThinkThen{#1}}%
   \def\kDVelosGOBreak{#1}%
-  \kDIfNextHardCh:%
+  \kDIfNextMaybeActiveCh:%
     {%
       \kDVelosGOAfterColontrue
       \kDVelosGlobalLabelOptions\expandafter{\the\kDVelosTemp}%
@@ -146,7 +146,7 @@
 \def\kDVelosFETOThen#1%
   {\kDIfNextSoftCh\kDBlankSpace
     {#1}%
-    {\kDIfNextHardCh:%
+    {\kDIfNextMaybeActiveCh:%
       {#1}
       {\kDVelosFEAppendThen{\kDVelosFETOThen{#1}}}}}
 
@@ -169,7 +169,7 @@
       \kDVelosFEEdgePrependNode{\the\kDVelosTemp}%
       \kDVelosFEThen\kDVelosFELoop
     }{%
-      \kDIfNextHardCh:%
+      \kDIfNextMaybeActiveCh:%
         {%
           \ifkDVelosTempIsKeysList
             \kDVelosFEEdgePrependNode{\the\kDVelosTemp}\else
@@ -209,7 +209,7 @@
     #1}%
   \kDIfNextSoftCh\kDBlankSpace
     {\kDVelosFTTOExit}%
-    {\kDIfNextHardCh;%
+    {\kDIfNextMaybeActiveCh;%
       {\kDVelosFTTOExit}%
       {\kDVelosFTAppendThen\kDVelosFTTOLoop}}}
 
@@ -258,7 +258,7 @@
    \kDVelosMaybeChainEdge}}
 
 \def\kDVelosMaybeChainEdge{%
-  \kDIfNextHardCh;%
+  \kDIfNextMaybeActiveCh;%
     {%
     \edef\kDVelosSourceName{\the\kDVelosCurFstSrc}%
     \ifx\kDVelosSourceName\kDVelosAlias

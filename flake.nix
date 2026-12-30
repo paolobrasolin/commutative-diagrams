@@ -277,7 +277,7 @@
             with-packages =
               pkgs.runCommand "commutative-diagrams-with-packages" {
                 nativeBuildInputs = [
-                  ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams] ++ map (name: ps.${name}) devTLPackages)).withPackages (_: [commutative-diagrams]))
+                  ((pkgs.texliveBasic.withPackages (ps: [ps.commutative-diagrams ps.babel-french] ++ map (name: ps.${name}) devTLPackages)).withPackages (_: [commutative-diagrams]))
                   pkgs.writableTmpDirAsHomeHook
                 ];
               } ''
@@ -307,6 +307,10 @@
                   $tex -interaction=nonstopmode -halt-on-error latex.tex
                   grep -F "Package: commutative-diagrams ${lib.replaceStrings ["-"] ["/"] date} ${version}" latex.log
                 done
+
+                # NOTE: with pdfLaTeX, babel makes ; and : active in French. No regression test loads babel.
+                sed 's/{article}/[french]&\\usepackage{babel}/' latex.tex > babel.tex
+                pdflatex -interaction=nonstopmode -halt-on-error babel.tex
 
                 cat > context.tex <<'EOF'
                 \usemodule[commutative-diagrams]

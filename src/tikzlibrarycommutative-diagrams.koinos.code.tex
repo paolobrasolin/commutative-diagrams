@@ -75,6 +75,21 @@
 
 \def\kDINC{\ifx\kDINCTok\kDINCToken\let\kDINCFalse\kDINCTrue\fi\kDINCFalse}
 
+% This "hard" version also accepts the character #1 when it is active: one of ; and :.
+% NOTE: babel makes both active in French. For TeX an active character is another
+%   token. If it is undefined, it would match any undefined macro, so look only for
+%   the usual one.
+\def\kDIfNextMaybeActiveCh#1#2#3{%
+  \csname kDLetActive\string#1\endcsname
+  \ifdefined\kDActiveCh\else\let\kDActiveCh#1\fi
+  \kDIfNextHardCh#1{#2}{\kDIfNextHardCh\kDActiveCh{#2}{#3}}}
+
+\begingroup
+\catcode`;=13\catcode`:=13\relax
+\def\kDAct#1{\expandafter\gdef\csname kDLetActive\string#1\endcsname{\let\kDActiveCh#1}}
+\kDAct;\kDAct:
+\endgroup
+
 % Restore catcode of @.
 \kDRestoreCatcodeOf @
 
@@ -110,7 +125,7 @@
 % NOTE: the search for the semicolon skips the space after a group. In the options
 %   the space can matter, as in side {20pt} angle 60, so put it back.
 \def\kDFetchGrpEnd{%
-  \kDIfNextHardCh;
+  \kDIfNextMaybeActiveCh;
     {\kDGrpTok\the\kDTmpTok\expandafter\kDExit\kDGobbleHardTok}
     {\edef\kDAct{\kDTmpTok={\the\kDTmpTok\kDGroupEnd}}\kDAct
      \kDAppend\kDTmpTok\kDOptTok\kDLoop}}
